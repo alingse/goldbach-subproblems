@@ -135,7 +135,7 @@ flowchart LR
   n_single_octave_prime_rows["条件推论 · 50.10 · 在一段余弧窗读出两个原端的真权"]:::conditional
   n_quartic_row_cost["已证 · 50.11 · 独立四次和下界怎样与逐格人数合用"]:::proved
   n_expanded_arc_remainder["待证 · 50.12 · 独立下估扩充主弧外的四次加权净额"]:::open
-  n_outer_positive_window_complement["待证 · 极外正窗的补区"]:::open
+  n_outer_positive_window_complement["待证 · 扣除非目标相消后，极外表还保留多少原目标权"]:::open
   n_signed_matched_near_lines["待证 · 匹配后保留的有符号和线"]:::open
   n_major_arc["已证 · 冻结窄主弧已有统一正下界"]:::proved
   n_endpoint_weights["已证 · 第 10 项 · 两端可用不同的筛选多项式"]:::proved
@@ -206,7 +206,7 @@ flowchart LR
 - [50.10 · 在一段余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows)
 - [50.11 · 独立四次和下界怎样与逐格人数合用](https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost)
 - [50.12 · 独立下估扩充主弧外的四次加权净额](https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder)
-- [极外正窗的补区](https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement)
+- [扣除非目标相消后，极外表还保留多少原目标权](https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement)
 - [匹配后保留的有符号和线](https://alingse.github.io/goldbach-subproblems/#proof-signed-matched-near-lines)
 - [冻结窄主弧已有统一正下界](https://alingse.github.io/goldbach-subproblems/#proof-major-arc)
 - [第 10 项 · 两端可用不同的筛选多项式](https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights)
