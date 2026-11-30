@@ -4,7 +4,35 @@ from fractions import Fraction
 from math import gcd, lcm, prod
 
 from check_common_half_shift import primes_through
-from check_square_window_pairs import certified_prime_ratio
+
+
+
+def upper_singular_series(target, primes, twin_upper):
+    remainder = target
+    bound = 2 * twin_upper
+    for p in primes:
+        if p*p > remainder:
+            break
+        if remainder % p == 0:
+            if p > 2:
+                bound *= Fraction(p-1, p-2)
+            while remainder % p == 0:
+                remainder //= p
+    if remainder > 2:
+        bound *= Fraction(remainder-1, remainder-2)
+    return bound
+
+
+def certified_prime_ratio(target, primes, weights, twin_upper):
+    ordered = 0
+    for p in primes:
+        if p > target//2:
+            break
+        partner = target-p
+        ordered += (1 if partner == p else 2) * weights[p] * weights.get(partner, 0)
+    singular = upper_singular_series(target, primes, twin_upper)
+    # log 2 > 2(1/3 + (1/3)^3 / 3) = 56/81.
+    return Fraction(56, 81)**2 * ordered / (target * singular)
 
 
 def mobius_table(limit):
