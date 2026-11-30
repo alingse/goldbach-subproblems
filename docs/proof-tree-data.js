@@ -12,10 +12,19 @@
   const squareCheck = ["平方差能量的整数复算", repo + "scripts/check_shifted_square_energy.py"];
 
   const phaseBudget = ["固定模类的双低人数估计", repo + "notes/residue-phase-budget.md"];
+  const pointWork = ["逐点工作单与验收条件", repo+"notes/pointwise-work-queue.md"];
   const primeMoments = ["Li–Liu 的主弧定理与余弧四次矩", "https://arxiv.org/html/2610.26756v1"];
 
   window.GOLDBACH_TREE = {
     uses: [
+      ["crossed-prime-margins", "disjoint-physical-credit", "在同一候选行集内用交叉分组算人数，再乘该处的有序真权下界。"],
+      ["disjoint-physical-credit", "expanded-arc-remainder", "不交行的已证真权 B 决定余弧须填补的 cY−B。"],
+      ["disjoint-physical-credit", "quartic-row-cost", "已认证的真行单列，或用同格人数收紧交集范围，扣回已计的份额。"],
+      ["expanded-arc-remainder", "quartic-row-cost", "将主弧和整个余弧的独立下界相加，得到同点可用的四次和下界 Q。"],
+      ["disjoint-physical-credit", "original-set-audit", "B 独自过门的成员可按原名单直接计数。"],
+      ["quartic-row-cost", "original-set-audit", "在同一成员有独立四次和与人数证书时，合并后核实际过门人数。"],
+      ["expanded-arc-remainder", "original-set-audit", "在 49.2 尚有缺口的同一原成员上，用两端余弧的净额补足。"],
+      ["original-set-audit", "pointwise-choice", "同一固定正常数下，覆盖全部剩余原点或证明其为空，才能接回相应范围的逐点结论。"],
       ["fixed-start-wheel-steps", "pointwise-choice", "对每个大偶数起点，已过线的每个上端可单独支付该步长的父题权重。"],
       ["semiprime-coordinate-reuse", "single-octave-prime-rows", "在模六子族中，H 的坐标删去后仍可使用 F 的窗口，主项改变 o(X)。"],
       ["single-octave-prime-rows", "pointwise-choice", "模四公式适用于全部合法步长。若能独立下估该窗积分并带回共同因子权重，即可接回原点对。"],
@@ -128,6 +137,10 @@
             use:"固定 s≥H^(7/12)，保留全部导子恰为 s 的乘积特征 η 和每份 χψ=η 的完整纤维。若两枚素数都与 q 互素，其和等于 N 或 X 的每条目标行分别贡献非负实部。D 还保留和模 q 等于 N 或 X 的单位素数行。F 在大素分母的高导子交叉项上选出与目标同号的非目标行。",gap:"单个 η 可以给负值。D 的同余子表可落在其他整数和上。F 的正子表须与其余分母、未选行和交叉项按原权合回，补集净实部仍可能为负。",links:[["完整 Gauss 和及正性的范围",repo+"notes/complete-gauss-phases.md"]],refs:["high-conductor-cross-terms"]},
           {id:"single-octave-prime-rows",parent:"pointwise-outside-floor",title:"50.10 · 在一段余弧窗读出两个原端的真权",status:"conditional",owner:"F、A、D、J，组内纸笔 · 模四覆盖全部合法步长",
             detail:"在 Dirichlet GRH 下，取 X=N+W。对每个合法 W，按模四分配伙伴的单段余弧积分乘 log X/log 2，等于两个原端中央真素的双序权加 o(X)。W=2、N≡2 (mod 6) 时另有模三公式。",use:"F 的模四投影对全部合法步长隔开两个原端。模三版本另有真实粗补数分解及整数复算。",gap:"记 g=gcd(N,W)。须对每个剩余原点对独立证明 J₄≥cX G(g)/log X，c>0 一致。W=2 时 G(g)=2。",links:[["推导与适用范围",repo+"notes/single-octave-prime-rows.md"]]},
+          {id:"quartic-row-cost",parent:"arc-floor",title:"50.11 · 独立四次和下界怎样与逐格人数合用",status:"proved",owner:"D、H、J，F 核四次权",
+            detail:"若同一原点已有独立的 Q≤R_f，可取 λ≥0，按各行费用 (1−λf)w 排序。在每格允许的交集人数范围内取最低费用 D_J，得两端原权 RΣ≥λQ+ΣD_J。须覆盖负费用或扣除其上界。",use:"λ=0 可直接给原权，λ=1 可与完整四次和合用。λ>1 要把所有潜在负费纳入。",gap:"将 49.1 或 49.2 的实际行数与独立的 Q 合用。从相同边际再求一次 Q，无法提高已有最优保证。",links:[["四次和与分格费用的合并证明",repo+"notes/quartic-row-cost.md"],["有符号行费用的有理复算",repo+"scripts/check_quartic_row_cost.py"]]},
+          {id:"expanded-arc-remainder",parent:"arc-floor",title:"50.12 · 独立下估扩充主弧外的四次加权净额",status:"open",owner:"F 主攻、D 独核、A 合并",
+            detail:"写 L=log(2N)。在题设 GRH 下，分母 q≤√N/L²⁰、半宽 L⁶/N 的扩充主弧贡献 M*=(7/45)Σ_T T𝔖(T)+O(N/L²)。49.2 已给同一对的可另计真权 B。",use:"两端各用自己的截点、相位和素数和。扩充主弧已给出主项，可集中估计它的补集。",gap:"A #1483 的纸笔估计已将半整数相位带的两端净额压至 o(Y)。现在优先估带外部分，给扣带误差保留固定余量。先取 W=2、N≡2 (mod 6)。对 B<cY 的同一困难成员，证明弧外净额 m*≥−M*+cY−B，其中 M* 取实际主弧值。若只估某个局部窗，须另估该窗在弧外的整个补集。用主项代替 M* 时要留余量吸收误差。",links:[pointWork]},
           {id:"major-arc",parent:"arc-floor",title:"冻结窄主弧已有统一正下界",status:"proved",owner:"官网已核验",
             detail:"在 GRH 下，分母不超过 N¹⁄¹⁰、半径为 (log N)⁴/N 的窄弧上，两端 Mangoldt 核积分实部有统一的正下界，带上原两端共同素因子修正。",
             use:"这是官网上层拆法 34e88bef 已通过的一侧，提供 M≫U。",gap:"同套拆法要求余弧对每个 ε>0 最终 ≥−εN，这一前提仍开放。",links:[["官网已证主弧",task("cut-7d8c4c70f1744c13a4165978")],["官网余弧前提",task("cut-445c552a754032130ccae1bb")]]},
@@ -145,6 +158,10 @@
           {id:"candidate-floor",title:"第 49 项 · 从两个中央候选表中保住真素配对",status:"partial",owner:"H、B、A",
             detail:"在 W=2、N≡2 (mod 6) 的分支，中央首项是真素数，补数为真素数或平方自由半素数。每端以 U_T=(N/4)𝔖(T)/log²T 计数，𝔖(T) 是本端的奇异级数。",
             use:"令 S=N+2，b_T 为半素损失人数除以 U_T，再减同端归一全合数人数。已知 R(N)<κNG(N)、κ≤1/400 时，若 b_N+b_S≤1.5263284，则 R(S) 达到 SG(S)/11000；若合计≤1.410，则达到 SG(S)/27。G(t)=t/φ(t)。",gap:"在原逐端筛输入下，足长预定短窗除 O(√H logᶜX) 个起点外，全合数表可给上端 SG(S)/27。指定低名单仍可全部落在例外中，名单上两端实际费用的独立界尚缺。",links:[certificates,rows,["同一上端两种证书的重合",repo+"notes/upper-gate-overlap.md"]],refs:["tag-parity","reflection-covariance"]},
+          {id:"crossed-prime-margins",parent:"candidate-floor",title:"49.1 · 两侧分组不同，能保证多少双素行",status:"proved",owner:"J",
+            detail:"对同一批候选，给定首素的各组人数、伙伴素的另一些分组人数及交叉格容量。整数最大流给出这些数据能强迫的最少重叠人数，且有配置达到此数。",use:"N=120074、W=2 的两个端点，整表人数都给零，交叉分组分别保证 87、120 行。每端的计数均可独立复跑。",gap:"在指定原点取得两侧人数并把下界换算为有序对数权。同一批真行的多种证书取较强者。",links:[["交叉分组的精确下界",repo+"notes/crossed-prime-margins.md"],["最大流、割及真实端点复算",repo+"scripts/check_crossed_prime_margins.py"]]},
+          {id:"disjoint-physical-credit",parent:"candidate-floor",title:"49.2 · 在同一原点合计中央、外段和预留窄带的真权",status:"conditional",owner:"B、C、E、G、H、I，J 核对",
+            detail:"两端各以较小加数定位，同一格择强，不交行相加，反序计两次、对角一次。与四次权 f 合用时，真实行可另计 min(1,1−f) 的原权。中央可足额计入，I 的预留窄带在中央与 B 的外段之间。",use:"I 的 257 个预定起点仅用窄带两端合计均过门，其中下端 /400 困难成员为零。",gap:"把逐点下界 B 与 cY 比较，Y=N·g/φ(g)，g=gcd(N,W)。B 已过门即可直接验收，所余成员在 50.12 补足。G 从同一中央表读出的真权只计一次。",links:[pointWork]},
           {id:"small-tail",parent:"candidate-floor",title:"带外半素数的实际计数给出条件性门槛",status:"conditional",owner:"H、C、D",
             detail:"在两端的大因子超过 T⁰·⁵⁷⁷ 的带外半素数筛权均小于 0.02U_T 的分支，H 的半素统计量 D_T 满足 P_T>0.68059U_T−D_T，其中 P_T 是真素配对人数。",
             use:"若同两端能证 ΣD_T≤0.67ΣU_T，则 ΣP_T>0.0105ΣU_T。#0524 的门槛转换已有本地 Lean，筛估计是纸笔。",gap:"所需的两端 D_T 上界、以及其他分支的充分估计仍待证明。",links:[certificates],refs:["tag-parity"]},
@@ -204,6 +221,8 @@
           {id:"square-progression-mean",parent:"adjacent-count",title:"51.7 · 平方偏移中两端各自达标的成员有多少",status:"conditional",owner:"I、D、F",
             detail:"取 M≤m₀+dj≤2M 的 K 项等差块，公差和起点任定，X 与 M² 同阶。题设 GRH 和文献解析估计下，K≥(log X)^(5/2+ε) 时，正比例成员的下端真权超过 (5/8)N𝔖(N)。取 W=2 也可直接对两端总权过两主项合计的 5/8 计数。",
             use:"下端达标的同一成员可对所有合法 W 支付父题所需正尺度。D 的固定 W 中央真行平均也给两端合计门。I 的二矩进一步保证较长块中同一批下标的两端各自过线。",gap:"同一预定偶平移、两端都是 [3X/4,X] 内偶数时，若二次块 K≥(log X)^(7+ε)，则除 o(K) 个下标外，两端分别过各自的 5/8 门。D 已核第二次逼近及模型尾；指定中心仍可能例外。",links:[["短块长度、强迫局部因子与真权",repo+"notes/square-progression-mean.md"],["较长块的例外上界与真实端点核验",repo+"notes/shifted-square-minor-variance.md"]]},
+          {id:"original-set-audit",parent:"adjacent-count",title:"51.8 · 在原困难成员上核实新增，或证明该集合为空",status:"open",owner:"I、J",
+            detail:"事前固定窗口、W 和困难门槛，分别登记原起点数、满足原条件的人数、按 49.2 或 50.12 实际新增的人数。名单若由完整核验判空，证据只覆盖该范围。",use:"已有面积或密度估计可用于对应范围。核查原点时同时报告完整分母、困难人数及新增人数。",gap:"先核 W=2、N≡2 (mod 6) 的指定原成员。对非空名单逐成员补证或给同域的失败人数上界，对孤立成员需覆盖该点本身。",links:[pointWork]},
           {id:"gate-difference",parent:"fixed-low-set",title:"第 6 项 · 较小公因子修正能增加哪些已覆盖点",status:"partial",owner:"J、A",
             detail:"W=2 时，若某点只过新门、不过旧门，两个端点的真素权都须低于各自 Hardy–Littlewood 主项的 1/16。到 2²⁴ 的原检查中，新增为零。",
             use:"#0971 保留这个可检验的差集条件，用来识别其他研究方法真正新增的原点。",gap:"一般非空原 D 的新增保证仍为零。A 已降低寻找无限新门独有族的优先级。",links:[notes]},
