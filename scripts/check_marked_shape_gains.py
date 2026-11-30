@@ -43,8 +43,8 @@ def mark_level(t):
                1 - (theta + 3 * t) / 2) - F(1, 10000)
 
 
-@lru_cache(maxsize=1)
-def credit_tails():
+@lru_cache(maxsize=2)
+def credit_tails(step=100):
     # Fixed H/C lower sieve on x/P^-(x), summed from beta to .198.
     grid = 100000
     tail = 0
@@ -58,7 +58,7 @@ def credit_tails():
             log_floor = 2 * (t + t**3 / 3)
             credit = 2 * (b - a) * log_floor / (b * (level - a))
             tail += credit.numerator * MASS_SCALE // credit.denominator
-        if i % 100 == 0:
+        if i % step == 0:
             result[a] = F(tail, MASS_SCALE)
     return result
 

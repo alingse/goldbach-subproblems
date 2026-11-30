@@ -132,7 +132,7 @@ flowchart LR
   n_residual_rational_windows["条件推论 · 50.7 · 每个原端点可移去的有理窗口"]:::conditional
   n_high_conductor_cross_terms["条件推论 · 50.8 · 两个原端点只剩高导子特征的交叉项"]:::conditional
   n_complete_gauss_phases["条件推论 · 50.9 · 完整高导子层的目标行与非目标行"]:::conditional
-  n_single_octave_prime_rows["条件推论 · 50.10 · 在一段模三对称的余弧窗读出两个原端的真权"]:::conditional
+  n_single_octave_prime_rows["条件推论 · 50.10 · 在一段余弧窗读出两个原端的真权"]:::conditional
   n_major_arc["已证 · 冻结窄主弧已有统一正下界"]:::proved
   n_endpoint_weights["已证 · 第 10 项 · 两端可用不同的筛选多项式"]:::proved
   n_phase_slices["已结项 · 只改相位区间，净额仍按整段固定比例分配"]:::closed
@@ -190,7 +190,7 @@ flowchart LR
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows)
 - [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms)
 - [50.9 · 完整高导子层的目标行与非目标行](https://alingse.github.io/goldbach-subproblems/#proof-complete-gauss-phases)
-- [50.10 · 在一段模三对称的余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows)
+- [50.10 · 在一段余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows)
 - [冻结窄主弧已有统一正下界](https://alingse.github.io/goldbach-subproblems/#proof-major-arc)
 - [第 10 项 · 两端可用不同的筛选多项式](https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights)
 - [只改相位区间，净额仍按整段固定比例分配](https://alingse.github.io/goldbach-subproblems/#proof-phase-slices)
@@ -274,7 +274,7 @@ flowchart LR
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
   n_selected_nearby_tables["已证 · 多少张合法近邻表能恢复原端点已有的真素行"]:::proved
   n_finite_neighbor_interval["已证 · 第 26 项 · 两张旁表在 524,292 个指定端点上给出真权"]:::proved
-  n_high_d_partner_count["已证 · 第 49 项 · 高 d 的原端点取得足量真素权"]:::proved
+  n_high_d_partner_count["已证 · 第 49 项 · 用原端点的合数表判定真素权"]:::proved
   n_semiprime_coordinate_reuse["已结项 · 第 49 项 · 直接复用半素数表的坐标能找到多少双素权"]:::closed
   n_paired_cost_on_low_list["部分交付 · 第 51 项 · 原低名单中有多少成员还能双端失败"]:::partial
   n_shift_obstruction["已结项 · 第 30 项 · 一个邻近好目标传不回线性原权"]:::closed
@@ -346,7 +346,7 @@ flowchart LR
 - [第 6 项 · 较小公因子修正能增加哪些已覆盖点](https://alingse.github.io/goldbach-subproblems/#proof-gate-difference)
 - [多少张合法近邻表能恢复原端点已有的真素行](https://alingse.github.io/goldbach-subproblems/#proof-selected-nearby-tables)
 - [第 26 项 · 两张旁表在 524,292 个指定端点上给出真权](https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval)
-- [第 49 项 · 高 d 的原端点取得足量真素权](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count)
+- [第 49 项 · 用原端点的合数表判定真素权](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count)
 - [第 49 项 · 直接复用半素数表的坐标能找到多少双素权](https://alingse.github.io/goldbach-subproblems/#proof-semiprime-coordinate-reuse)
 - [第 51 项 · 原低名单中有多少成员还能双端失败](https://alingse.github.io/goldbach-subproblems/#proof-paired-cost-on-low-list)
 - [第 30 项 · 一个邻近好目标传不回线性原权](https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction)
@@ -355,8 +355,8 @@ flowchart LR
 ## 各结果的直接用途
 
 - [2.1 · 固定每个起点，几乎所有合法步长的上端各自达标](https://alingse.github.io/goldbach-subproblems/#proof-fixed-start-wheel-steps) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（对每个大偶数起点，已过线的每个上端可单独支付该步长的父题权重。）。
-- [第 49 项 · 直接复用半素数表的坐标能找到多少双素权](https://alingse.github.io/goldbach-subproblems/#proof-semiprime-coordinate-reuse) → [50.10 · 在一段模三对称的余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows)（在模六子族中，H 的坐标删去后仍可使用 F 的窗口，主项改变 o(X)。）。
-- [50.10 · 在一段模三对称的余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（在指定模六类，若能独立下估这段余弧积分，中央双素真权即可接回原点对。）。
+- [第 49 项 · 直接复用半素数表的坐标能找到多少双素权](https://alingse.github.io/goldbach-subproblems/#proof-semiprime-coordinate-reuse) → [50.10 · 在一段余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows)（在模六子族中，H 的坐标删去后仍可使用 F 的窗口，主项改变 o(X)。）。
+- [50.10 · 在一段余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（模四公式适用于全部合法步长。若能独立下估该窗积分并带回共同因子权重，即可接回原点对。）。
 - [第 50 项 · 在每个原双低点给余弧留下正余量](https://alingse.github.io/goldbach-subproblems/#proof-arc-floor) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（余弧下界给出逐点三选一中的两条路径。）。
 - [第 49 项 · 从两个中央候选表中保住真素配对](https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（同端真素人数乘回对数可给直接真权。）。
 - [十二次幂附近短窗中，小模数的每个首素类都有真权下界](https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes) → [真实边界大模数中，固定正比例的类有足量真权](https://alingse.github.io/goldbach-subproblems/#proof-large-wheel-classes)（在已有小模类的提升中，用逐类上筛把真权总量转成达标类的比例。）。
@@ -364,7 +364,7 @@ flowchart LR
 - [十二次幂附近的整段偶数同时满足真权渐近式](https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。）。
 - [第 42 项 · 用另一加数作底数，限制三素因子误报](https://alingse.github.io/goldbach-subproblems/#proof-fermat-base) → [第 50 项 · 在每个原双低点给余弧留下正余量](https://alingse.github.io/goldbach-subproblems/#proof-arc-floor)（在原端点和原权下替换带外积分的系数。）。
 - [第 26 项 · 两张旁表在 524,292 个指定端点上给出真权](https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（在六的十二次幂附近，每个合法点对的两个端点都取得了实际真素权。）。
-- [第 49 项 · 高 d 的原端点取得足量真素权](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count) → [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)（在原端点一旦满足高 d 条件，该端的真权就足以支付这一对的下界。）。
+- [第 49 项 · 用原端点的合数表判定真素权](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count) → [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)（在原端点一旦满足高 d 条件，该端的真权就足以支付这一对的下界。）。
 - [预定步长附近，两外端可共用同一批好类](https://alingse.github.io/goldbach-subproblems/#proof-nearby-classes) → [第 30 项 · 一个邻近好目标传不回线性原权](https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction)（检验邻近目标的保证能否传回原点。）。
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows) → [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms)（在平方根附近的完整单元内展开原素数幂和。）。
 - [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（在每个原双低点控制剩余实部，即可达到冻结积分的门槛。）。
