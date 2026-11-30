@@ -377,7 +377,7 @@ flowchart LR
 ## 各结果的直接用途
 
 - [49.1 · 两侧分组不同，能保证多少双素行](https://alingse.github.io/goldbach-subproblems/#proof-crossed-prime-margins) → [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit)（在同一候选行集内用交叉分组算人数，再乘该处的有序真权下界。）。
-- [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit) → [50.12 · 独立下估扩充主弧外的四次加权净额](https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder)（不交行的已证真权 B 决定余弧须填补的 cY−B。）。
+- [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit) → [50.12 · 独立下估扩充主弧外的四次加权净额](https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder)（在同一预定等差类的每个原点对上，已认证的剩余真权 B 可抵扣光滑补权所需的下界。）。
 - [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit) → [50.11 · 独立四次和下界怎样与逐格人数合用](https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost)（已认证的真行单列，或用同格人数收紧交集范围，扣回已计的份额。）。
 - [50.12 · 独立下估扩充主弧外的四次加权净额](https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder) → [50.11 · 独立四次和下界怎样与逐格人数合用](https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost)（将主弧和整个余弧的独立下界相加，得到同点可用的四次和下界 Q。）。
 - [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit) → [51.8 · 在原困难成员上核实新增，或证明该集合为空](https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit)（B 独自过门的成员可按原名单直接计数。）。

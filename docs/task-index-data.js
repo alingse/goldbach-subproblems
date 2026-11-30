@@ -1005,13 +1005,13 @@ window.GOLDBACH_TASKS = [
         "state": "开放 · 当前主卡点",
         "owner": "F 主攻、D 独核、A 合并",
         "node": "expanded-arc-remainder",
-        "result": "写 L=log(2N)。在题设 GRH 下，分母 q≤√N/L²⁰、半宽 L⁶/N 的扩充主弧贡献 M*=(7/45)Σ_T T𝔖(T)+O(N/L²)。49.2 已给同一对的可另计真权 B。",
-        "next": "A #1483 的纸笔估计已将半整数相位带的两端净额压至 o(Y)。G 另控制一段完整分母窗，J 给出其与相位带交集的绝对上界。现在集中估两块并集以外的净额，并给误差保留固定余量。先取 W=2、N≡2 (mod 6)。对 B<cY 的同一困难成员，证明弧外净额 m*≥−M*+cY−B，其中 M* 取实际主弧值。若只估某个局部窗，须另估该窗在弧外的整个补集。用主项代替 M* 时要留余量吸收误差。",
-        "evidence": "A #1454、#1464 给出两端逐点归约及扩充弧之间的纸笔估计。F 的局部积分、非空窗或高密度的步长结论均留有指定原点的例外。",
+        "result": "在题设 GRH 下，扩充主弧贡献 M*=(7/45)Σ_T T𝔖(T)+O(N/log²N)。W=2 时取 m=131+2730k、z=log X/logloglog X，以 D_z 记不超过 z 的素数之积。N≡−2m (mod 2D_z) 的窗内人数 K=H·X⁻ᵒ⁽¹⁾，主弧除以 Y=2N 一致趋于 κₘ=(7/90)(𝔖(2m)+𝔖(2m−2))。",
+        "next": "先选 m，使两端合用的固定光滑权 bₘ 在余弧内的净额至多花费 εY。F、D 需证明可能例外的同一成员满足 (I_N(1−bₘ)+B)/Y≥c−κₘ+2ε，其中 B 为独立认证的剩余真权。I、J 核原困难名单在此进程的实际人数。",
+        "evidence": "A #1464、#1506 给出扩充主弧和带内消频的纸笔估计。G、J、D 已控制一段完整分母窗与窄相位带的重叠。H 的任意公差估计给进程中 K−o(K) 个成员两端分别过门。对其余成员，补权的逐点有符号下界仍开放。",
         "links": [
           [
-            "逐点工作单与验收条件",
-            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/pointwise-work-queue.md"
+            "预定等差类上的余弧缺额",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/pointwise-work-queue.md#预定等差类上的余弧缺额"
           ]
         ]
       }

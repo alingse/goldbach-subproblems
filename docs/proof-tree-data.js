@@ -18,7 +18,7 @@
   window.GOLDBACH_TREE = {
     uses: [
       ["crossed-prime-margins", "disjoint-physical-credit", "在同一候选行集内用交叉分组算人数，再乘该处的有序真权下界。"],
-      ["disjoint-physical-credit", "expanded-arc-remainder", "不交行的已证真权 B 决定余弧须填补的 cY−B。"],
+      ["disjoint-physical-credit", "expanded-arc-remainder", "在同一预定等差类的每个原点对上，已认证的剩余真权 B 可抵扣光滑补权所需的下界。"],
       ["disjoint-physical-credit", "quartic-row-cost", "已认证的真行单列，或用同格人数收紧交集范围，扣回已计的份额。"],
       ["expanded-arc-remainder", "quartic-row-cost", "将主弧和整个余弧的独立下界相加，得到同点可用的四次和下界 Q。"],
       ["disjoint-physical-credit", "original-set-audit", "B 独自过门的成员可按原名单直接计数。"],
@@ -140,7 +140,7 @@
           {id:"quartic-row-cost",parent:"arc-floor",title:"50.11 · 独立四次和下界怎样与逐格人数合用",status:"proved",owner:"D、H、J，F 核四次权",
             detail:"若同一原点已有独立的 Q≤R_f，可取 λ≥0，按各行费用 (1−λf)w 排序。在每格允许的交集人数范围内取最低费用 D_J，得两端原权 RΣ≥λQ+ΣD_J。须覆盖负费用或扣除其上界。",use:"λ=0 可直接给原权，λ=1 可与完整四次和合用。λ>1 要把所有潜在负费纳入。",gap:"将 49.1 或 49.2 的实际行数与独立的 Q 合用。从相同边际再求一次 Q，无法提高已有最优保证。",links:[["四次和与分格费用的合并证明",repo+"notes/quartic-row-cost.md"],["有符号行费用的有理复算",repo+"scripts/check_quartic_row_cost.py"]]},
           {id:"expanded-arc-remainder",parent:"arc-floor",title:"50.12 · 独立下估扩充主弧外的四次加权净额",status:"open",owner:"F 主攻、D 独核、A 合并",
-            detail:"写 L=log(2N)。在题设 GRH 下，分母 q≤√N/L²⁰、半宽 L⁶/N 的扩充主弧贡献 M*=(7/45)Σ_T T𝔖(T)+O(N/L²)。49.2 已给同一对的可另计真权 B。",use:"两端各用自己的截点、相位和素数和。扩充主弧已给出主项，可集中估计它的补集。",gap:"A #1483 的纸笔估计已将半整数相位带的两端净额压至 o(Y)。G 另控制一段完整分母窗，J 给出其与相位带交集的绝对上界。现在集中估两块并集以外的净额，并给误差保留固定余量。先取 W=2、N≡2 (mod 6)。对 B<cY 的同一困难成员，证明弧外净额 m*≥−M*+cY−B，其中 M* 取实际主弧值。若只估某个局部窗，须另估该窗在弧外的整个补集。用主项代替 M* 时要留余量吸收误差。",links:[pointWork]},
+            detail:"在题设 GRH 下，扩充主弧贡献 M*=(7/45)Σ_T T𝔖(T)+O(N/log²N)。取 W=2、m=131+2730k，预定同一条进程，归一主项 M*/(2N) 一致趋于 κₘ=(7/90)(𝔖(2m)+𝔖(2m−2))。",use:"每个足够长的短窗中保留 H·X⁻ᵒ⁽¹⁾ 名成员。A 的光滑权 bₘ 对两端和全进程固定，H 的任意公差估计覆盖除 o(K) 外的成员。",gap:"在可能例外的同一对上，须使 (I_N(1−bₘ)+B)/(2N)≥c−κₘ+2ε。B 只计已认证的剩余真权。进程中实际有多少原困难点待核。",links:[["预定等差类上的余弧缺额",repo+"notes/pointwise-work-queue.md#预定等差类上的余弧缺额"],pointWork]},
           {id:"major-arc",parent:"arc-floor",title:"冻结窄主弧已有统一正下界",status:"proved",owner:"官网已核验",
             detail:"在 GRH 下，分母不超过 N¹⁄¹⁰、半径为 (log N)⁴/N 的窄弧上，两端 Mangoldt 核积分实部有统一的正下界，带上原两端共同素因子修正。",
             use:"这是官网上层拆法 34e88bef 已通过的一侧，提供 M≫U。",gap:"同套拆法要求余弧对每个 ε>0 最终 ≥−εN，这一前提仍开放。",links:[["官网已证主弧",task("cut-7d8c4c70f1744c13a4165978")],["官网余弧前提",task("cut-445c552a754032130ccae1bb")]]},
