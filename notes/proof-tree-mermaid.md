@@ -369,6 +369,7 @@ flowchart LR
   n_same_start_central_outer["条件推论 · 中央净人数与极外正部在同一起点合过门槛"]:::conditional
   n_rough_fifth_local_factor["已证 · 五次根粗伙伴的候选数保留完整公因数修正"]:::proved
   n_w6_sieve_survivors["部分交付 · 步长六的两张表筛到哪里足以恢复真素数对"]:::partial
+  n_three_prime_complements["部分交付 · 扣清三因子后，各原端还有多少素数或半素数补数"]:::partial
   n_central_first_sieve_loss["待证 · 同一中央半窗的浅筛与首次剥离"]:::open
   n_small_tail["条件推论 · 带外半素数的实际计数给出条件性门槛"]:::conditional
   n_tag_parity["部分交付 · 第 37 项 · 两端在同一候选上估计 Liouville 符号"]:::partial
@@ -387,6 +388,7 @@ flowchart LR
   n_disjoint_physical_credit --- n_same_start_central_outer
   n_disjoint_physical_credit --- n_rough_fifth_local_factor
   n_candidate_floor --- n_w6_sieve_survivors
+  n_w6_sieve_survivors --- n_three_prime_complements
   n_disjoint_physical_credit --- n_central_first_sieve_loss
   n_candidate_floor --- n_small_tail
   n_candidate_floor --- n_tag_parity
@@ -396,6 +398,7 @@ flowchart LR
   n_three_factor_tail --- n_fermat_base
   n_tag_parity --- n_quotient_colors
   n_tag_parity --- n_single_quotient
+  n_three_prime_complements -. 各端在原首素区间扣清三因子和素平方，余下的合数费用集中到实际半素数。 .-> n_w6_sieve_survivors
   n_crossed_prime_margins -. 在同一候选行集内用交叉分组算人数，再乘该处的有序真权下界。 .-> n_disjoint_physical_credit
   n_remote_prime_differences -. 按不重的原位置扣除近平衡半素数误报后，可将检测分数的下界换成双素人数。 .-> n_candidate_floor
   n_semiprime_rescue_offsets -. 固定原端点，从粗半素数位置平移后只以恢复的不同真素数对计权。 .-> n_candidate_floor
@@ -409,6 +412,7 @@ flowchart LR
   click n_same_start_central_outer "https://alingse.github.io/goldbach-subproblems/#proof-same-start-central-outer"
   click n_rough_fifth_local_factor "https://alingse.github.io/goldbach-subproblems/#proof-rough-fifth-local-factor"
   click n_w6_sieve_survivors "https://alingse.github.io/goldbach-subproblems/#proof-w6-sieve-survivors"
+  click n_three_prime_complements "https://alingse.github.io/goldbach-subproblems/#proof-three-prime-complements"
   click n_central_first_sieve_loss "https://alingse.github.io/goldbach-subproblems/#proof-central-first-sieve-loss"
   click n_small_tail "https://alingse.github.io/goldbach-subproblems/#proof-small-tail"
   click n_tag_parity "https://alingse.github.io/goldbach-subproblems/#proof-tag-parity"
@@ -437,6 +441,7 @@ flowchart LR
 - [中央净人数与极外正部在同一起点合过门槛](https://alingse.github.io/goldbach-subproblems/#proof-same-start-central-outer)
 - [五次根粗伙伴的候选数保留完整公因数修正](https://alingse.github.io/goldbach-subproblems/#proof-rough-fifth-local-factor)
 - [步长六的两张表筛到哪里足以恢复真素数对](https://alingse.github.io/goldbach-subproblems/#proof-w6-sieve-survivors)
+- [扣清三因子后，各原端还有多少素数或半素数补数](https://alingse.github.io/goldbach-subproblems/#proof-three-prime-complements)
 - [同一中央半窗的浅筛与首次剥离](https://alingse.github.io/goldbach-subproblems/#proof-central-first-sieve-loss)
 - [带外半素数的实际计数给出条件性门槛](https://alingse.github.io/goldbach-subproblems/#proof-small-tail)
 - [第 37 项 · 两端在同一候选上估计 Liouville 符号](https://alingse.github.io/goldbach-subproblems/#proof-tag-parity)
@@ -606,6 +611,7 @@ flowchart LR
 - [任意对数窗中至多一个偶数缺少足额主弧](https://alingse.github.io/goldbach-subproblems/#proof-log-window-major-arcs) → [任意起点在 N 加一个对数以内能否找到好步长](https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu)（在同一起点的合法上端中至多去掉一个，就有足额主弧总和；尚需同批次弧的单侧下界。）。
 - [单对数窗中有正比例好步长的起点有多少](https://alingse.github.io/goldbach-subproblems/#proof-log-window-exceptions) → [任意起点在 N 加一个对数以内能否找到好步长](https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu)（给出单对数窗口可能失守的起点数，剩余起点须逐点处理。）。
 - [步长六的两张表筛到哪里足以恢复真素数对](https://alingse.github.io/goldbach-subproblems/#proof-w6-sieve-survivors) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（两端各筛到自己的截止后，若合计仍有足量的行，便可兑现固定步长六的真权。）。
+- [扣清三因子后，各原端还有多少素数或半素数补数](https://alingse.github.io/goldbach-subproblems/#proof-three-prime-complements) → [步长六的两张表筛到哪里足以恢复真素数对](https://alingse.github.io/goldbach-subproblems/#proof-w6-sieve-survivors)（各端在原首素区间扣清三因子和素平方，余下的合数费用集中到实际半素数。）。
 - [高阶卷积降低两张名单各自的例外数](https://alingse.github.io/goldbach-subproblems/#proof-convolution-low-count) → [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight)（真实交集人数须与两张名单各自的新卷积上界比较。）。
 - [51.8.1 · 混合不足者必须留下多少逐标签亏损](https://alingse.github.io/goldbach-subproblems/#proof-mixed-label-deficit) → [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight)（每名混合不足者都贡献固定比例的非负亏损。）。
 - [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight) → [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)（条件总量除以每人最低贡献，给双名单交集一个可比较的上界。）。
