@@ -37,4 +37,24 @@ theorem failures_le_two_branches (failed low mixedBad : Finset ι)
     _ ≤ (low ∩ mixedBad).card + (failed \ mixedBad).card :=
       Nat.add_le_add_right (Finset.card_le_card (Finset.inter_subset_inter_right hcover)) _
 
+/-- The quartic weight covers the unit interval for every nonnegative coefficient. -/
+theorem one_le_quartic_weight {a y : ℝ} (ha : 0 ≤ a) (hy : 0 ≤ y) (hy' : y ≤ 1) :
+    1 ≤ (1 + a * y * (1 - y)) ^ 2 :=
+  one_le_pow₀ (le_add_of_nonneg_right (mul_nonneg (mul_nonneg ha hy) (sub_nonneg.mpr hy')))
+
+omit [DecidableEq ι] in
+/-- An outer list bounds the number of its members whose readings lie in the unit interval.
+Readings outside the selected set are unrestricted. -/
+theorem card_le_quartic_sum (selected outer : Finset ι) (y : ι → ℝ) {a : ℝ}
+    (ha : 0 ≤ a) (hcover : selected ⊆ outer)
+    (hselected : ∀ i ∈ selected, 0 ≤ y i ∧ y i ≤ 1) :
+    (selected.card : ℝ) ≤ ∑ i ∈ outer, (1 + a * y i * (1 - y i)) ^ 2 := by
+  calc
+    (selected.card : ℝ) = ∑ _i ∈ selected, (1 : ℝ) := by simp
+    _ ≤ ∑ i ∈ selected, (1 + a * y i * (1 - y i)) ^ 2 :=
+      Finset.sum_le_sum fun i hi =>
+        one_le_quartic_weight ha (hselected i hi).1 (hselected i hi).2
+    _ ≤ ∑ i ∈ outer, (1 + a * y i * (1 - y i)) ^ 2 :=
+      Finset.sum_le_sum_of_subset_of_nonneg hcover fun _ _ _ => sq_nonneg _
+
 end WeightedFailureIntersection
