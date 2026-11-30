@@ -321,6 +321,7 @@ flowchart LR
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
   n_joint_mixed_residual["待证 · 51.8 · 同一个起点上两种失败能重合多少"]:::open
   n_mixed_label_deficit["部分交付 · 51.8.1 · 混合不足者必须留下多少逐标签亏损"]:::partial
+  n_convolution_low_count["条件推论 · 高阶卷积降低两张名单各自的例外数"]:::conditional
   n_low_list_conditional_weight["待证 · 51.8.2 · 在原双低名单上估计这些亏损"]:::open
   n_mixed_enough_net["待证 · 51.8.3 · 混合充足时把中央人数兑现为原真权"]:::open
   n_rest_denominator_loss["待证 · 51.8.4 · 在剩余分母片上排除共同门失守所需的负额"]:::open
@@ -345,6 +346,7 @@ flowchart LR
   n_fixed_low_set --- n_gate_difference
   n_original_set_audit --- n_joint_mixed_residual
   n_joint_mixed_residual --- n_mixed_label_deficit
+  n_joint_mixed_residual --- n_convolution_low_count
   n_joint_mixed_residual --- n_low_list_conditional_weight
   n_original_set_audit --- n_mixed_enough_net
   n_original_set_audit --- n_rest_denominator_loss
@@ -355,6 +357,7 @@ flowchart LR
   n_pointwise_low_recovery --- n_paired_cost_on_low_list
   n_fixed_low_set --- n_shift_obstruction
   n_fixed_low_set --- n_nested_rows
+  n_convolution_low_count -. 真实交集人数须与两张名单各自的新卷积上界比较。 .-> n_low_list_conditional_weight
   n_mixed_label_deficit -. 每名混合不足者都贡献固定比例的非负亏损。 .-> n_low_list_conditional_weight
   n_low_list_conditional_weight -. 条件总量除以每人最低贡献，给双名单交集一个可比较的上界。 .-> n_joint_mixed_residual
   n_mixed_enough_net -. 混合充足的成员扣清中央费用，或加同点极外权后直接验原门。 .-> n_original_set_audit
@@ -381,6 +384,7 @@ flowchart LR
   click n_gate_difference "https://alingse.github.io/goldbach-subproblems/#proof-gate-difference"
   click n_joint_mixed_residual "https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual"
   click n_mixed_label_deficit "https://alingse.github.io/goldbach-subproblems/#proof-mixed-label-deficit"
+  click n_convolution_low_count "https://alingse.github.io/goldbach-subproblems/#proof-convolution-low-count"
   click n_low_list_conditional_weight "https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight"
   click n_mixed_enough_net "https://alingse.github.io/goldbach-subproblems/#proof-mixed-enough-net"
   click n_rest_denominator_loss "https://alingse.github.io/goldbach-subproblems/#proof-rest-denominator-loss"
@@ -415,6 +419,7 @@ flowchart LR
 - [第 6 项 · 较小公因子修正能增加哪些已覆盖点](https://alingse.github.io/goldbach-subproblems/#proof-gate-difference)
 - [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)
 - [51.8.1 · 混合不足者必须留下多少逐标签亏损](https://alingse.github.io/goldbach-subproblems/#proof-mixed-label-deficit)
+- [高阶卷积降低两张名单各自的例外数](https://alingse.github.io/goldbach-subproblems/#proof-convolution-low-count)
 - [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight)
 - [51.8.3 · 混合充足时把中央人数兑现为原真权](https://alingse.github.io/goldbach-subproblems/#proof-mixed-enough-net)
 - [51.8.4 · 在剩余分母片上排除共同门失守所需的负额](https://alingse.github.io/goldbach-subproblems/#proof-rest-denominator-loss)
@@ -428,6 +433,7 @@ flowchart LR
 
 ## 各结果的直接用途
 
+- [高阶卷积降低两张名单各自的例外数](https://alingse.github.io/goldbach-subproblems/#proof-convolution-low-count) → [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight)（真实交集人数须与两张名单各自的新卷积上界比较。）。
 - [51.8.1 · 混合不足者必须留下多少逐标签亏损](https://alingse.github.io/goldbach-subproblems/#proof-mixed-label-deficit) → [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight)（每名混合不足者都贡献固定比例的非负亏损。）。
 - [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight) → [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)（条件总量除以每人最低贡献，给双名单交集一个可比较的上界。）。
 - [51.8.3 · 混合充足时把中央人数兑现为原真权](https://alingse.github.io/goldbach-subproblems/#proof-mixed-enough-net) → [51.8 · 在原困难成员上核实新增，或证明该集合为空](https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit)（混合充足的成员扣清中央费用，或加同点极外权后直接验原门。）。

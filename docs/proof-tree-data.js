@@ -19,6 +19,7 @@
 
   window.GOLDBACH_TREE = {
     uses: [
+      ["convolution-low-count", "low-list-conditional-weight", "真实交集人数须与两张名单各自的新卷积上界比较。"],
       ["mixed-label-deficit", "low-list-conditional-weight", "每名混合不足者都贡献固定比例的非负亏损。"],
       ["low-list-conditional-weight", "joint-mixed-residual", "条件总量除以每人最低贡献，给双名单交集一个可比较的上界。"],
       ["mixed-enough-net", "original-set-audit", "混合充足的成员扣清中央费用，或加同点极外权后直接验原门。"],
@@ -256,8 +257,10 @@
             detail:"A 固定 W=2、X≤N≤2X、模210余8。D 为 N、N+2 分别低于各自单端真权线，F 为两端中央混合合计低于 .025 倍浅筛模型。",use:"旧样本按这条进程回看，39 人中 21 人、146 人中 11 人混合不足，所有原端各过自己的资格线。",gap:"在同一无限子族上，须把 D∩F 上界严格压到两条现有单项上界的较小者以下。共同门失守还可能在 D\\F。",links:[sameStart,["原权与交叉项的复算",repo+"scripts/check_same_start_cross_scores.py"]]},
           {id:"mixed-label-deficit",parent:"joint-mixed-residual",title:"51.8.1 · 混合不足者必须留下多少逐标签亏损",status:"partial",owner:"B、C 提供读数，D 核显式筛费",
             detail:"每个充分大混合不足者的正亏损至少占模型权 .14706。也可读取三个边际合格而双真不足的标签，占比至少 .0522。",use:"单轴可读的三个边际给每个标签下证。取正部后形成实际亏损的上包。",gap:"B 报告的 .000041 倍浅池模型的显式少计上界为纸笔筛估计，仍待独立复核。",links:[sameStart]},
+          {id:"convolution-low-count",parent:"joint-mixed-residual",title:"高阶卷积降低两张名单各自的例外数",status:"conditional",owner:"F 推导，I、J 核验",
+            detail:"题设 GRH、局部均方和所有子进程的统一人数估计下，模 210 余 8 的 K 个原起点上，两个单项各有 √K exp(−c√log K) 的人数上界。",use:"形成 51.8.2 的新比较基准，两个常数按各自名单取值。",gap:"共同失守能否严格少于两项之小，仍待同点算术输入。",links:[["高阶矩与凸进程推导",repo+"notes/same-start-convolution-bound.md"],sameStart]},
           {id:"low-list-conditional-weight",parent:"joint-mixed-residual",title:"51.8.2 · 在原双低名单上估计这些亏损",status:"open",owner:"I 主估，E 核局部因子，G 核留出样本，J 比较旧界",
-            detail:"先确定包含全部原双低点的名单，再用同端局部因子估该名单上的非负亏损总量。",use:"若总量小于 .14706 倍旧较小界且有固定余量，交集人数有严格改善。",gap:"完整 4993 人中，整数窗外名单的同点四矩把代理交集上界由 1615 压至 1382。原双低为零。充分大区间的独立算术上界待证。",links:[sameStart,["有限交集计数的 Lean 证明",repo+"examples/WeightedFailureIntersection.lean"]]},
+            detail:"先确定包含全部原双低点的名单，再用同端局部因子估该名单上的非负亏损总量。",use:"若总量小于 .14706 倍旧较小界且有固定余量，交集人数有严格改善。",gap:"4993 人的移动外名单上，三次多项式把代理交集上界压至 1342，实交 678。另加两条互斥邻带可核清整批资格。无限进程的额外节省待证。",links:[sameStart,["有限交集计数的 Lean 证明",repo+"examples/WeightedFailureIntersection.lean"]]},
           {id:"mixed-enough-net",parent:"original-set-audit",title:"51.8.3 · 混合充足时把中央人数兑现为原真权",status:"open",owner:"H 核中央费用，D 核极外补差",
             detail:"在原双低且混合充足者上，求两端浅池减左右真素边际的费用占比 b。",use:"同人 b≤.02375 可由中央独自过门；b≤.02446 且重读极外矩≥.012 时，两段互斥的真权合计过门。",gap:"在指定子族证明所需读数，或控制未达者人数。",refs:["same-start-central-outer"],links:[sameStart]},
           {id:"rest-denominator-loss",parent:"original-set-audit",title:"51.8.4 · 在剩余分母片上排除共同门失守所需的负额",status:"open",owner:"F 独立估计，A 核同点原权",
