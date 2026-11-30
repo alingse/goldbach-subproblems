@@ -136,6 +136,7 @@ flowchart LR
   n_quartic_row_cost["已证 · 50.11 · 独立四次和下界怎样与逐格人数合用"]:::proved
   n_expanded_arc_remainder["待证 · 50.12 · 独立下估扩充主弧外的四次加权净额"]:::open
   n_outer_positive_window_complement["待证 · 扣除非目标相消后，极外表还保留多少原目标权"]:::open
+  n_periodic_prime_margins["条件推论 · 同余格中的单侧人数能保证多少原配对"]:::conditional
   n_signed_matched_near_lines["待证 · 匹配后保留的有符号和线"]:::open
   n_major_arc["已证 · 冻结窄主弧已有统一正下界"]:::proved
   n_endpoint_weights["已证 · 第 10 项 · 两端可用不同的筛选多项式"]:::proved
@@ -154,6 +155,7 @@ flowchart LR
   n_arc_floor --- n_quartic_row_cost
   n_arc_floor --- n_expanded_arc_remainder
   n_expanded_arc_remainder --- n_outer_positive_window_complement
+  n_outer_positive_window_complement --- n_periodic_prime_margins
   n_expanded_arc_remainder --- n_signed_matched_near_lines
   n_arc_floor --- n_major_arc
   n_arc_floor --- n_endpoint_weights
@@ -179,6 +181,7 @@ flowchart LR
   click n_quartic_row_cost "https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost"
   click n_expanded_arc_remainder "https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder"
   click n_outer_positive_window_complement "https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement"
+  click n_periodic_prime_margins "https://alingse.github.io/goldbach-subproblems/#proof-periodic-prime-margins"
   click n_signed_matched_near_lines "https://alingse.github.io/goldbach-subproblems/#proof-signed-matched-near-lines"
   click n_major_arc "https://alingse.github.io/goldbach-subproblems/#proof-major-arc"
   click n_endpoint_weights "https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights"
@@ -207,6 +210,7 @@ flowchart LR
 - [50.11 · 独立四次和下界怎样与逐格人数合用](https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost)
 - [50.12 · 独立下估扩充主弧外的四次加权净额](https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder)
 - [扣除非目标相消后，极外表还保留多少原目标权](https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement)
+- [同余格中的单侧人数能保证多少原配对](https://alingse.github.io/goldbach-subproblems/#proof-periodic-prime-margins)
 - [匹配后保留的有符号和线](https://alingse.github.io/goldbach-subproblems/#proof-signed-matched-near-lines)
 - [冻结窄主弧已有统一正下界](https://alingse.github.io/goldbach-subproblems/#proof-major-arc)
 - [第 10 项 · 两端可用不同的筛选多项式](https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights)
