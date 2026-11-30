@@ -154,6 +154,19 @@
         ['用在哪里', node.use], ['证明边界', node.gap]]) {
         if (value) fields.append(el('dt', '', label), el('dd', '', value));
       }
+      const taskLinks = el('dd', 'pt-sources');
+      function taskLink(code) {
+        const a = el('a', '', '第 ' + code + ' 项');
+        a.href = '#task-' + code;
+        taskLinks.append(a);
+      }
+      for (const task of window.GOLDBACH_TASKS || []) {
+        if (task.node === node.id) taskLink(task.id);
+        for (const sub of task.subtasks || []) {
+          if (sub.node === node.id) taskLink(sub.code);
+        }
+      }
+      if (taskLinks.childElementCount) fields.append(el('dt', '', '原编号目录'), taskLinks);
       if (refs.has(node.id)) {
         const related = el('dd', 'pt-related');
         for (const id of refs.get(node.id)) {
@@ -276,8 +289,8 @@
       showAll.setAttribute('aria-pressed', String(!filtered));
       showPending.setAttribute('aria-pressed', String(filtered));
       count.textContent = filtered
-        ? '待证明或部分完成 ' + pending + ' 个，另列关联背景 ' + (shown - pending) + ' 个'
-        : '共 ' + shown + ' 个子命题，待证明或部分完成 ' + pending + ' 个';
+        ? '图中待证明或部分完成 ' + pending + ' 个节点，另列关联背景 ' + (shown - pending) + ' 个'
+        : '图中 ' + shown + ' 个子节点，待证明或部分完成 ' + pending + ' 个';
     }
     showAll.addEventListener('click', () => { filtered = false; draw(); });
     showPending.addEventListener('click', () => { filtered = true; draw(); });

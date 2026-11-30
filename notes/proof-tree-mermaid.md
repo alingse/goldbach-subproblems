@@ -95,20 +95,35 @@ flowchart LR
 flowchart LR
   n_arcs["主弧贡献与余弧的负贡献"]:::branch
   n_arc_floor["部分交付 · 第 50 项 · 在每个原双低点给余弧留下正余量"]:::partial
+  n_zero_band["已证 · 50.1 · 相位零带内的负部小于 M/16"]:::proved
+  n_target_free_block["已结项 · 50.2 · 避开两条目标线的正块可以任意大，余块承担差额"]:::closed
+  n_square_fixed_shift["已证 · 50.3 · 平方起点固定步长的两端，及下端对全部步长的覆盖"]:::proved
+  n_square_all_shifts["已证 · 50.4 · 平方起点的两个端点同时覆盖全部合法步长"]:::proved
+  n_small_cutoff_cancellation["已结项 · 50.5 · 小截点的同一合数标签正负两项逐行相消"]:::closed
+  n_pointwise_outside_floor["待证 · 50.6 · 在每个指定双低点独立下估带外净额"]:::open
   n_major_arc["已证 · 冻结窄主弧已有统一正下界"]:::proved
   n_endpoint_weights["已证 · 第 10 项 · 两端可用不同的筛选多项式"]:::proved
-  n_zero_band["已证 · 共同多项式在相位零带内的负部小于 M/16"]:::proved
   n_phase_slices["已结项 · 只改相位区间，净额仍按整段固定比例分配"]:::closed
   n_arcs --- n_arc_floor
+  n_arc_floor --- n_zero_band
+  n_arc_floor --- n_target_free_block
+  n_arc_floor --- n_square_fixed_shift
+  n_arc_floor --- n_square_all_shifts
+  n_arc_floor --- n_small_cutoff_cancellation
+  n_arc_floor --- n_pointwise_outside_floor
   n_arc_floor --- n_major_arc
   n_arc_floor --- n_endpoint_weights
-  n_arc_floor --- n_zero_band
   n_zero_band --- n_phase_slices
   click n_arcs "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-arcs"
   click n_arc_floor "https://alingse.github.io/goldbach-subproblems/#proof-arc-floor"
+  click n_zero_band "https://alingse.github.io/goldbach-subproblems/#proof-zero-band"
+  click n_target_free_block "https://alingse.github.io/goldbach-subproblems/#proof-target-free-block"
+  click n_square_fixed_shift "https://alingse.github.io/goldbach-subproblems/#proof-square-fixed-shift"
+  click n_square_all_shifts "https://alingse.github.io/goldbach-subproblems/#proof-square-all-shifts"
+  click n_small_cutoff_cancellation "https://alingse.github.io/goldbach-subproblems/#proof-small-cutoff-cancellation"
+  click n_pointwise_outside_floor "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor"
   click n_major_arc "https://alingse.github.io/goldbach-subproblems/#proof-major-arc"
   click n_endpoint_weights "https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights"
-  click n_zero_band "https://alingse.github.io/goldbach-subproblems/#proof-zero-band"
   click n_phase_slices "https://alingse.github.io/goldbach-subproblems/#proof-phase-slices"
   classDef open fill:#fff0e8,stroke:#a74d26,color:#20332d
   classDef partial fill:#fff5d9,stroke:#98721c,color:#20332d
@@ -121,9 +136,14 @@ flowchart LR
 在交互图查看本支各命题的适用范围和证明。
 
 - [第 50 项 · 在每个原双低点给余弧留下正余量](https://alingse.github.io/goldbach-subproblems/#proof-arc-floor)
+- [50.1 · 相位零带内的负部小于 M/16](https://alingse.github.io/goldbach-subproblems/#proof-zero-band)
+- [50.2 · 避开两条目标线的正块可以任意大，余块承担差额](https://alingse.github.io/goldbach-subproblems/#proof-target-free-block)
+- [50.3 · 平方起点固定步长的两端，及下端对全部步长的覆盖](https://alingse.github.io/goldbach-subproblems/#proof-square-fixed-shift)
+- [50.4 · 平方起点的两个端点同时覆盖全部合法步长](https://alingse.github.io/goldbach-subproblems/#proof-square-all-shifts)
+- [50.5 · 小截点的同一合数标签正负两项逐行相消](https://alingse.github.io/goldbach-subproblems/#proof-small-cutoff-cancellation)
+- [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)
 - [冻结窄主弧已有统一正下界](https://alingse.github.io/goldbach-subproblems/#proof-major-arc)
 - [第 10 项 · 两端可用不同的筛选多项式](https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights)
-- [共同多项式在相位零带内的负部小于 M/16](https://alingse.github.io/goldbach-subproblems/#proof-zero-band)
 - [只改相位区间，净额仍按整段固定比例分配](https://alingse.github.io/goldbach-subproblems/#proof-phase-slices)
 
 <a id="branch-candidates"></a>

@@ -8,6 +8,9 @@
   const rows = ["同一候选表上的有限恒等式", repo + "GoldbachSubproblems/PrimeRows.lean"];
   const reflected = ["反射筛权与两种窗口", repo + "notes/reflected-vaughan-weight.md"];
 
+  const squareEstimates = ["平方起点的估计与适用范围", repo + "notes/shifted-square-neighborhoods.md"];
+  const squareCheck = ["平方差能量的整数复算", repo + "scripts/check_shifted_square_energy.py"];
+
   window.GOLDBACH_TREE = {
     root: {
       id: "two-shift-floor", title: "两个指定偶数的素数配对总权有统一正下界", status: "open",
@@ -50,16 +53,32 @@
         nodes:[
           {id:"arc-floor",title:"第 50 项 · 在每个原双低点给余弧留下正余量",status:"partial",owner:"F、A",
             detail:"用 B 的共同权，令 J外 为相位零带之外的带符号实部，β=1−α，α=1/16−sin(π/16)/π。#0968 核得 J外+βM=β[R(N)+R(N+W)]+o(N)。",
-            use:"若独立证明 J外+βM≥κU，固定 κ>0，就能取 c=κ/(2β)。另一条充分条件是 J外≥−7M/16。",gap:"F 在 #0977 报告一组完整交叉行贡献 +βM/8+o(N)，其互补块仍含原真权，正块尚在复核。仍缺 U 尺度的独立带外下界。",links:[reflected,certificates],refs:["tag-parity","fermat-base"]},
+            use:"若独立证明 J外+βM≥κU，固定 κ>0，就能取 c=κ/(2β)。另一条充分条件是 J外≥−7M/16。",gap:"50.3、50.4 已覆盖平方起点中除量化例外外的成员。50.6 仍须给每个指定双低点独立的带外下界。",links:[reflected,certificates],refs:["tag-parity","fermat-base"]},
+          {id:"zero-band",parent:"arc-floor",title:"50.1 · 相位零带内的负部小于 M/16",status:"proved",owner:"B、A、J、F",
+            detail:"对所有合法 W，用 B 的共同权，在 Wt 距半整数不超过 1/32 的区域，真实负部小于 M/16。A 在 #0952 合并了 B 的绝对积分界和 J 的净额公式。F 另有 W=2、N≡2 (mod 6) 的局部界。",
+            use:"只要同一权的带外净额 ≥−7M/16，就能过冻结 −M/2 门槛。渐近估计为纸笔，负部常数和有限推论已验 Lean。",gap:"带外贡献还没有逐点独立下界。",links:[certificates],refs:["endpoint-weights"]},
+          {id:"target-free-block",parent:"arc-floor",title:"50.2 · 避开两条目标线的正块可以任意大，余块承担差额",status:"closed",owner:"F、A",
+            detail:"固定 B 的权和原冻结带外区域。GRH 下，给定任意 A₀>0，对每个充分大的合法 N、W，都能选出带符号贡献超过 A₀M 的完整行子表，其中没有 p+q=N 或 N+W 的行。一例的正块贡献为 βM/8+o(N)，主项约 0.12495M。互补块贡献为 βRΣ−9βM/8+o(N)，RΣ 是两个目标的真素配对总权。",
+            use:"A 在 #0994 验收 F 的纸笔推导。这个分组揭示，只观察正块的大小无法下估全部带外净额。",gap:"要用此例通过 −7M/16 的门槛，互补块仍需独立达到 (−7/16−β/8+ε)M，其中 ε>0 固定。本次在原双低集新增可保证通过 0 人。",
+            links:[["分组公式与余额门槛",repo+"notes/two-endpoint-lemmas.md#2-第-1050-项怎样衔接"]]},
+          {id:"square-fixed-shift",parent:"arc-floor",title:"50.3 · 平方起点固定步长的两端，及下端对全部步长的覆盖",status:"proved",owner:"A、D、F、I",
+            detail:"取 Y<m≤2Y、N=2m²。在题设 GRH 及两篇预印本的解析估计下，事先固定一个合法 W，除 Oε(Y^(1/2+ε)) 个下标 m 外，两个端点分别有 R(T)≥(5/8)T𝔖(T)，隐常数对 W 一致。𝔖(T) 为该偶数的二元奇异级数。",
+            use:"两端都达标便超过原带外门槛。若只要求父题的两端总权，单取下端 T=N，另一份同阶例外集对所有合法 W 共同有效。#1014 采用这一纸笔界。",gap:"固定不同 W 得到的双端例外名单可不同。要求对全部 W 的两端同时有效见 50.4。",links:[squareEstimates,squareCheck]},
+          {id:"square-all-shifts",parent:"arc-floor",title:"50.4 · 平方起点的两个端点同时覆盖全部合法步长",status:"proved",owner:"A、D、F、I",
+            detail:"取 Y<m≤2Y、N=2m²。在题设 GRH 及两篇预印本的解析估计下，除 Oε(Y^(7/12+ε)) 个下标 m 外，每个 m 的每个合法 W 均有 R(T)≥(5/8)T𝔖(T)，对 T=N 和 T=N+W 分别成立。",
+            use:"在这批平方起点上，B 的带外实部对全部 W 均超过 −7M/16。A 在 #1014 采用 5/8 门槛，复编有限差计数 Lean，并复跑 D 的 4,096 组配置。渐近界为纸笔结果。",gap:"例外人数按平方下标 m 计，其中可含指定的单个 m。一般偶起点的逐点结论见 50.6。",links:[squareEstimates,squareCheck]},
+          {id:"small-cutoff-cancellation",parent:"arc-floor",title:"50.5 · 小截点的同一合数标签正负两项逐行相消",status:"closed",owner:"F、A",
+            detail:"取 K=⌊N^(1/40)⌋。在 F 选出的中央合数 n=s₁s₂k、T−n 为真素的同一批行上，Type II 为 +log k，Type I 为 −log k。GRH 下两个原端点各自的正块最终超过 (5/4)T𝔖(T)，负块在同一行恰好抵清。",
+            use:"A 在 #0979 指定按同一标签合计，F 在 #0997 完成纸笔下筛，并用 22,757 个素幂标签核对有限公式。两项即使同乘行权或相位仍相消。",gap:"这一分组给原双低集新增的保证人数为零。利用不同标签或目标本身时，仍需独立估计差额。",links:[reflected]},
+          {id:"pointwise-outside-floor",parent:"arc-floor",title:"50.6 · 在每个指定双低点独立下估带外净额",status:"open",owner:"F、A",
+            detail:"对尚未通过的每个原点对 N,N+W，令 J外 为 B 共同权的原冻结带外净额，M 为两端冻结主弧之和。证明 J外≥−7M/16 就足以接 50.1。较一般地，若独立证出 J外+βM≥κU，κ>0 统一，则父题可取 c=κ/(2β)。",
+            use:"F 主攻目标行或其互补块的独立估计。A 允许逐个原点对用其他直接真素证书覆盖；覆盖须保留原 N、W，实际低点去重。",gap:"50.3、50.4 的人数界仍可容许孤点。50.2、50.5 所述分组没有给一般指定双低点提供正的新增保证。",links:[reflected,notes],refs:["fixed-low-set","candidate-floor"]},
           {id:"major-arc",parent:"arc-floor",title:"冻结窄主弧已有统一正下界",status:"proved",owner:"官网已核验",
             detail:"在 GRH 下，分母不超过 N¹⁄¹⁰、半径为 (log N)⁴/N 的窄弧上，两端 Mangoldt 核积分实部有统一的正下界，带上原两端共同素因子修正。",
             use:"这是官网上层拆法 34e88bef 已通过的一侧，提供 M≫U。",gap:"同套拆法要求余弧对每个 ε>0 最终 ≥−εN，这一前提仍开放。",links:[["官网已证主弧",task("cut-7d8c4c70f1744c13a4165978")],["官网余弧前提",task("cut-445c552a754032130ccae1bb")]]},
           {id:"endpoint-weights",parent:"arc-floor",title:"第 10 项 · 两端可用不同的筛选多项式",status:"proved",owner:"J、A、D、F",
             detail:"在原 Vaughan 厚窗余弧上逐端换权，各端带符号平方误差 o(N)。在所有合法参数下，两端绝对费用的首项从 (2/π)N log N 降为 N log N/(1+log 2)，统一省约 7.23%。",
             use:"#0943、#0944 以纸笔结果验收。同一研究另有冻结余弧版本，另一种反射除数权将总绝对费用压到 O(N log log N)。",gap:"两种权的收支各有自己的积分区域。它们的绝对费用还不能判定指定双低点的符号。",links:[reflected]},
-          {id:"zero-band",parent:"arc-floor",title:"共同多项式在相位零带内的负部小于 M/16",status:"proved",owner:"B、A、J、F",
-            detail:"对所有合法 W，用 B 的共同权，在 Wt 距半整数不超过 1/32 的区域，真实负部小于 M/16。A 在 #0952 合并了 B 的绝对积分界和 J 的净额公式。F 另有 W=2、N≡2 (mod 6) 的局部界。",
-            use:"只要同一权的带外净额 ≥−7M/16，就能过冻结 −M/2 门槛。渐近估计为纸笔，负部常数和有限推论已验 Lean。",gap:"带外贡献还没有逐点独立下界。",links:[certificates],refs:["endpoint-weights"]},
           {id:"phase-slices",parent:"zero-band",title:"只改相位区间，净额仍按整段固定比例分配",status:"closed",owner:"J、B、A",
             detail:"对 B、J 的两种共同权、每个固定 Wt 区间 E，区间净额为 J 乘以函数 1+cos(2πθ) 在 E 上的积分+o(N)，J 是整份冻结余弧净额。",
             use:"#0952 已结束仅移动或缩放 Wt 区间的尝试。比较同一带内绝对值和净额仍可控制实际负部。",gap:"需要额外使用原素数配对的信息才能估计尚未控制的净额。",links:[notes]}
@@ -70,7 +89,7 @@
         nodes:[
           {id:"candidate-floor",title:"第 49 项 · 从两个中央候选表中保住真素配对",status:"partial",owner:"H、B、A",
             detail:"在 W=2、N≡2 (mod 6) 的分支，中央首项是真素数，补数为真素数或平方自由半素数。每端以 U_T=(N/4)𝔖(T)/log²T 计数，𝔖(T) 是本端的奇异级数。",
-            use:"同一对端点保住正比例的真素人数，乘回两个对数便得到原权。#0957 已统一首加数、重数和端点单位。H 在 #0974 对 30 对原候选核完半素损失，全部过真素门，实际低点分母为零。",gap:"从全部候选扣掉半素数后，仍需在每个待核原点得到正余量。",links:[certificates,rows],refs:["tag-parity","reflection-covariance"]},
+            use:"同一对端点保住正比例的真素人数，乘回两个对数便得到原权。#0957 已统一首加数、重数和端点单位。H 的有限实表已逐行核算。#1011、#1014 接 C 的固定模移位 Möbius 输入，在普通预定短窗可保住 B 独占的下端中央真权。部分起点已同时过新旧门槛。",gap:"从全部候选扣掉半素数后，仍需在每个待核原点得到正余量。",links:[certificates,rows],refs:["tag-parity","reflection-covariance"]},
           {id:"small-tail",parent:"candidate-floor",title:"带外半素数的实际计数给出条件性门槛",status:"conditional",owner:"H、C、D",
             detail:"在两端的大因子超过 T⁰·⁵⁷⁷ 的带外半素数筛权均小于 0.02U_T 的分支，H 的半素统计量 D_T 满足 P_T>0.68059U_T−D_T，其中 P_T 是真素配对人数。",
             use:"若同两端能证 ΣD_T≤0.67ΣU_T，则 ΣP_T>0.0105ΣU_T。#0524 的门槛转换已有本地 Lean，筛估计是纸笔。",gap:"所需的两端 D_T 上界、以及其他分支的充分估计仍待证明。",links:[certificates],refs:["tag-parity"]},

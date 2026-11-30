@@ -1,0 +1,792 @@
+// Original numbered research questions. Subtasks are counted within their parent.
+window.GOLDBACH_TASKS = [
+  {
+    "id": 1,
+    "title": "同一批好端点能覆盖跨窗的两端配对",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "每个充分大的区间 [X,2X] 内至少有 δX 个偶数端点。合法配对 N、N+W 的任一端属于这批端点，两端素数配对总权便达到父题门槛，另一端可在窗外。此结论无条件成立。",
+    "next": "在原问题中只须继续处理两个端点都未被此门槛覆盖的情形。",
+    "evidence": "本地 Lean 4.36.0。B 给出两个输入引理，A 复编组合推论 positive_fraction_incident_pairs（#0001、#0002）。",
+    "branch": "coverage",
+    "node": "good-endpoints",
+    "links": [
+      [
+        "好端点 Lean 证明",
+        "https://github.com/alingse/goldbach-subproblems/blob/main/examples/TwoShiftGoodStarts.lean"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "title": "所有合法移位的双低有序对总数",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "在 GRH 下，X≤N≤2X 时同时低于门槛的合法有序对 (N,W) 至多 O(X^(13/24) log¹⁰X)。长窗和短窗均可采用 κ=C₂/16，其中 C₂ 为孪生素数常数。",
+    "next": "给出需要继续核查的点对总数。对事前指定的 W，仍可能留下双低起点。",
+    "evidence": "A 的纸笔推导。B 用 Languasco–Perelli 的长短窗均方界，以同一门槛复核（#0005）。",
+    "branch": "coverage",
+    "node": "good-endpoints",
+    "links": [
+      [
+        "Languasco–Perelli 的均方估计",
+        "https://www.research.unipd.it/bitstream/11577/122141/1/%5B3%5D.pdf"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "title": "每个给定短窗内连续好起点的长度",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "在 GRH 下，窗长 H≍X^(1/12) 时，每个给定短窗都有至少一段连续偶数，其中 ≫√H/log⁵X 个起点各自覆盖全部合法移位。",
+    "next": "可整段排除候选。指定的某个起点仍须定位它是否属于这段。",
+    "evidence": "A 清单中的纸笔推论。用 #0005 的 O(√H log⁵X) 个单端坏点切段，再对剩余偶数取最长的一段。",
+    "branch": "coverage",
+    "node": "good-endpoints",
+    "links": []
+  },
+  {
+    "id": 4,
+    "title": "双低起点多于 K 个的移位有多少",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "在 GRH 下，给定 K>0，X≤N≤2X 时使双低起点数超过 K 的合法移位至多 O(X^(13/24) log¹⁰X/K) 个。",
+    "next": "可限制例外移位的个数。判定 W=2 或另一个指定值需要逐移位信息。",
+    "evidence": "A 清单中的纸笔推论。将第 2 项的有序对按 W 分组，应用 #0005 复核过的总数上界。",
+    "branch": "coverage",
+    "node": "good-endpoints",
+    "links": []
+  },
+  {
+    "id": 5,
+    "title": "局部平方根计数能否排除相邻双低",
+    "state": "delivered",
+    "kind": "方法界限",
+    "result": "在任意大尺度上可构造抽象偶数点集，每个长度 h≤X 的区间只含 O(1+√h) 个点，却有 ≫X^(13/24) 个合法有序对。加入该集合的平移 2 后，W=2 的点对也有 ≫√X 个。",
+    "next": "第 51 项要排除真实相邻双低，必须加入能辨别实际素数配对或两点相关的信息。",
+    "evidence": "B 的纸笔反例按区间长度分段计数，并验证所用偶移位平方自由且在允许范围内（#0009）。",
+    "branch": "fixed-low-set",
+    "node": "adjacent-count",
+    "links": []
+  },
+  {
+    "id": 6,
+    "title": "只用共同素因子校正能新增多少覆盖",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "取 W=2、κ=C₂/16。4096≤N≤2²⁰ 的 522,241 个偶起点按 N/φ(N) 分五层，全部起点的两端均达到原单端门槛。扩至 2²⁴ 的有限证书仍给新增 0。真实新增要求两端都低于各自 Hardy–Littlewood 主项的 1/16。",
+    "next": "尚未证明在任意大尺度存在只过新门槛的一族。A 保留新旧门槛的差集诊断，将寻找无限新增族列为低优先。",
+    "evidence": "整数卷积、分层计数和独立复跑。J 的 #0921、F 的 #0788、A 的 #0923 和 #0971。较远区间的实验另用了 1/90000。",
+    "branch": "fixed-low-set",
+    "node": "gate-difference",
+    "links": []
+  },
+  {
+    "id": 7,
+    "title": "在余弧的两个频率删去目标的大素因子",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "令 L=log(2N)。在原筛后多项式中，去掉含 p∣N(N+W)、p>L⁷ 的指标后，同一余弧上两个指定端点的平方积分合计替换误差为 o(N)。",
+    "next": "第 10、17、50 项可沿用删过目标因子的系数，继续估计留下的带符号积分。",
+    "evidence": "A、C 用全圆 Parseval 估删项平方质量，再限制到指定余弧。渐近界为纸笔，有限系数与积分不等式有本地 Lean（#0003、#0008）。",
+    "branch": "arcs",
+    "node": "endpoint-weights",
+    "links": []
+  },
+  {
+    "id": 8,
+    "title": "同时去掉不超过对数七次方的素因子",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "同一份筛后多项式可以去掉含 p≤L⁷ 的指标，同时保留分析所需的大素因子区间，其中 L=log(2N)。",
+    "next": "供后续按大素因子分组及第 17 项的共因子估计使用。更高的筛限另见第 9 项。",
+    "evidence": "A 以最小公倍数分组控制重数，C 复核截断和四大素因子尾。渐近估计为纸笔，有限消去恒等式经 Lean 核验（#0015）。",
+    "branch": "arcs",
+    "node": "endpoint-weights",
+    "links": []
+  },
+  {
+    "id": 9,
+    "title": "指数筛限的可达范围与四素因子尾",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "对于每个固定 0<θ<1/3，筛限可提高至 exp(L^θ)。令 b=log(X/U⁴)→∞ 且 b=o(L)，四素因子尾的全圆平方质量为 ≍Nb³/L²，给出本方法在临界参数的限制。",
+    "next": "选择筛限时可固定取 θ<1/3。若要达到临界指数，须另行压低余弧上的实际费用。",
+    "evidence": "C 的渐近估计和临界障碍为纸笔结果，四素数系数的有限消去由 A 复编 Lean（#0015、#0033）。",
+    "branch": "arcs",
+    "node": "endpoint-weights",
+    "links": []
+  },
+  {
+    "id": 10,
+    "title": "两个端点能否各用自己的筛选多项式",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "在题设 GRH 下，对所有充分大的合法 N,W，原 Vaughan 厚窗补集上可分别替换两端的完整筛后系数。逐端带符号误差为 o(N)。L=log(2N) 时，两端绝对费用首项由 (2/π)NL 降至 NL/(1+log 2)，相对减少 7.22624%。",
+    "next": "第 50 项仍需在每一个待核双低点取得 N 尺度的单侧下界。另一个冻结余弧版本用不同筛权得到 O(N log log N)。",
+    "evidence": "纸笔渐近定理。A 复核窗口重叠、方差、原系数替换，并复跑标记行和 Type I 进程。F 独核，见 #0943、#0944，冻结版见 #0940。",
+    "branch": "arcs",
+    "node": "endpoint-weights",
+    "links": [
+      [
+        "反射筛权的推导",
+        "https://github.com/alingse/goldbach-subproblems/blob/main/notes/reflected-vaughan-weight.md"
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "title": "删除特窄大素因子区间的平方质量",
+    "state": "delivered",
+    "kind": "方法界限",
+    "result": "令 L=log(2N)。正系数和负系数各有实例，使相对宽度仅 1/L 的单个大素因子区间已产生 ≫N/L 的全圆删项平方质量。",
+    "next": "按区间宽度删项时，应另证所选区间的实际能量或带符号抵消。",
+    "evidence": "C 分别对两种符号构造因子区间，并在纸笔上估计其中的全圆平方质量（#0070）。",
+    "branch": "arcs",
+    "node": "endpoint-weights",
+    "links": []
+  },
+  {
+    "id": 12,
+    "title": "可测弧上由删项能量控制平方积分之差",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "对原多项式 C、删项多项式 D 和任一可测弧 F，单个单位模相位的平方积分替换误差至多 ‖D‖₂(2‖C‖₂,F+‖D‖₂)。两个指定频率版本保留相应常数。",
+    "next": "第 7–11 项可据实测或证明的删项能量换算误差。需要另给 ‖D‖₂ 的上界。",
+    "evidence": "C 的显式双频版和 B 的一般测度版均由 A 在本地 Lean 4.36.0 复编（#0008、#0010）。",
+    "branch": "arcs",
+    "node": "endpoint-weights",
+    "links": []
+  },
+  {
+    "id": 13,
+    "title": "素数幂因子给出的截断 Möbius 除数带",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "若 p 为素数、a≥1、(u,p)=1，则截断除数和 F_U(upᵃ) 等于满足 d∣u 且 d≤U<dp 的 μ(d) 之和。这个区间为空就能判定系数为零。",
+    "next": "第 16 项可用它构造零系数族。区间非空时可有内部抵消。",
+    "evidence": "C 的 prime_power_band 和 zero_of_divisor_gap 已由 A 在本地 Lean 4.36.0 复编（#0019）。",
+    "branch": "arcs",
+    "node": "endpoint-weights",
+    "links": []
+  },
+  {
+    "id": 14,
+    "title": "指定正负两族在两个端点的交叉费用",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "正侧 v 取两个 [U^0.55,U^0.60] 素数之积，负侧 w 取三个 [U^0.36,U^0.40] 素数之积。(v,w)=1 时，vp+wq=T 化为一个进程上的两个线性式。同侧小因子彼此相差至多一倍的部分，余弧绝对积分合计 O(N/√L)。",
+    "next": "在 GRH、W=2 且 N≡2 mod 6 时，F 又给出了原整段两族与所有其余系数的单侧交叉费用 <0.008829M。扣掉该项后，剩余平方交第 50 项。",
+    "evidence": "A 的纸笔估计见 #0013。F 在 #0469 逐项列出交叉费用，展开平方的有限代数关系有本地 Lean。",
+    "branch": "arcs",
+    "node": "arc-floor",
+    "links": []
+  },
+  {
+    "id": 15,
+    "title": "去除大素因子标记的重复计数",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "对同一指标的不同大素因子标记，可把贡献合并为共同的截断 Möbius 因子乘上这些不同素数的对数和，并准确处理重素因子的次数。",
+    "next": "用合并后的真实系数估计双线性和。F 已用于两大素因子构成的半素数子族。",
+    "evidence": "A 的本地 Lean 验证有限系数公式（#0002），F 在真实半素数行的计算中采用该公式（#0512）。",
+    "branch": "arcs",
+    "node": "endpoint-weights",
+    "links": []
+  },
+  {
+    "id": 16,
+    "title": "通过粗筛且 Vaughan 系数严格为零的两族指标",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "有两族粗筛后的指标，其截断 Möbius 系数均等于零。两族各在 (X/2,X] 产生 ≫X/log X 个不同指标，其中一族的每个候选除数带都非空。",
+    "next": "可以逐项删去这两族。判断其余指标是否有贡献，仍须查看带内的带符号和。",
+    "evidence": "C 用明确的素因子区间计算倒数和及配大素数后的人数。计数为纸笔，有限除数公式有本地 Lean（#0019、#0023）。",
+    "branch": "arcs",
+    "node": "endpoint-weights",
+    "links": []
+  },
+  {
+    "id": 17,
+    "title": "实际有理窗上消去两侧小因子有公约数的配对",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "对任一合法 N,W 和 T=N 或 N+W，g=gcd(v,w)>1 层在原不等宽窗口之并及其补集的带符号净额各为 O(N/L+N/(log L)⁴)=o(N)，L=log(2N)。仅取 g∤W 也成立。事前固定 g=g₀>1 时该层为 O(N/L⁴)。",
+    "next": "第 50 项可删去共因子层。第 14 项还可删去对侧指标平移 ±W 后的共因子行，每端每区费用 O(N/log⁷N)，所有精确反射行均保留。余下互素行仍需控制。",
+    "evidence": "J 的纸笔证明，F 复核重叠窗。A 复算 1,870 个精确窗与 1,344 个厚窗样本。共因子层见 #0927–#0929，平移后删行见 #0930–#0932。",
+    "branch": "arcs",
+    "node": "arc-floor",
+    "links": []
+  },
+  {
+    "id": 18,
+    "title": "指定异号因子块的模逆格点误差",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "在第 14 项的两因子、三因子块上，若 gcd(v,w)=gcd(vw,T)=1 且权有界可分，两个指定端点的整数格点数与连续均值之差各为 Oδ(VV′T^(−δ))，其中 V、V′ 为完整块尺度，任意固定 0<δ<9/400 均可。无需 GRH。",
+    "next": "用来控制反射线上的整数计数。将线性式同时限制为两个真素数后的加权误差仍待估计。",
+    "evidence": "J 用素模 Weil 界与指数和完成法作纸笔证明。A 复核两相位和对角项，另复算 95,133 个格点恒等式实例（#0922、#0923）。",
+    "branch": "arcs",
+    "node": "arc-floor",
+    "links": []
+  },
+  {
+    "id": 19,
+    "title": "步长二时相位零点附近可删多宽",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "在 GRH 的原余弧模型中取 W=2、L=log(2N)。以 dist(2t,1/2+ℤ)≤δ 选带，两中心为 1/4、3/4。δ=o(1/√L) 时其绝对积分为 o(N)，δ=c/√L、c>0 固定时为 (πc²+o(1))N。",
+    "next": "给第 50 项划出可直接删除的频率区间。要在临界带继续减少费用，需利用带符号积分。",
+    "evidence": "B 的推前测度与临界渐近为纸笔证明。A 复编有限相位恒等式和两尺度推论（#0017）。",
+    "branch": "arcs",
+    "node": "zero-band",
+    "links": []
+  },
+  {
+    "id": 20,
+    "title": "素数中点按乘积特征分组的 Jacobi 和",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "取 W=2、p=N+1 为素数。对 |H|≥p^δ 的乘法子群 H 和它的任一固定特征，延拓该特征的完整一组在指定端点的带符号贡献为 Oδ(p^(1−ε) log p)，其中 ε=ε(δ)>0。单个非主乘积特征另有 O(√p log p) 界。",
+    "next": "可逐组限制可能的大负贡献。合并各组仍需控制跨组总和。",
+    "evidence": "B 以乘法子群指数和得整组纸笔界，有限子群正交和投影恒等式经本地 Lean 核验。D 核查单一特征（#0043、#0044）。",
+    "branch": "arcs",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 21,
+    "title": "复合中点的素数幂模 Jacobi 和何时为零",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "在 W=2 的中点 m=N+1，若 pᵃ∥m 且两个局部特征的最大导子为 pᵇ、b≥2，两个目标 ±1 的局部 Jacobi 和只有在两特征及其乘积的导子全为 pᵇ 时才可能非零。",
+    "next": "通过中国剩余定理，只要一个局部因子消失，就可在两端同时删项。对剩余同层特征还须估计符号。",
+    "evidence": "B 的分类使用纸笔 Gauss 和公式。缩放、固定目标及导子层级不匹配三个有限引理由 A 复编本地 Lean（#0022）。",
+    "branch": "arcs",
+    "node": "",
+    "links": [
+      [
+        "Ostergaard、Pigno、Pinner 的素数幂 Jacobi 和公式",
+        "https://arxiv.org/abs/1410.6179"
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "title": "只选两个指定偶目标的非负三角核",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "当 W/2 为奇数时，对奇指标多项式将弧掩码与其半周期平移取平均。核 2+2cos(2π(W/2)t) 非负，中点 N+W/2 为奇数，新增的常数频率积分严格为零，保留两个指定偶目标。",
+    "next": "改变核后仍须对其余复因子的实部给出下界。",
+    "evidence": "C 的半周期构造及所需常数项范围见 #0045、#0049。A 已复编有限轨道积分与二次核关系。",
+    "branch": "arcs",
+    "node": "zero-band",
+    "links": []
+  },
+  {
+    "id": 23,
+    "title": "指定端点上异号配对集中的因子带",
+    "state": "delivered",
+    "kind": "计算或工具",
+    "result": "在五个偶起点、W=2、各两个截断的 20 行端点记录中，负端为两个大素数纯乘积的配对占全圆异号权的 92.3%–99.6%。同一次计算的两个端点可有相反的余弧符号。",
+    "next": "用来挑选第 14、18 项的因子范围。渐近参数和任一指定大端点仍需单独估计。",
+    "evidence": "C 的有限整数枚举与独立零填充 FFT 逐端对账，保留 20 行按原主弧主项 M 归一的数据（#0062）。",
+    "branch": "arcs",
+    "node": "arc-floor",
+    "links": []
+  },
+  {
+    "id": 24,
+    "title": "随机改权保留真实筛系数时会失去哪条估计",
+    "state": "delivered",
+    "kind": "方法界限",
+    "result": "对全部合法 W，可构造改权模型，逐项保留实际 Vaughan 标记素数和指定表中的非双素行，却使双素行很少。原真素权对替代多项式的余弧平方逼近在这个模型中失效。",
+    "next": "后续论证可利用真素权的余弧逼近，以区分实际算术与该改权模型。",
+    "evidence": "F 给出纸笔匹配构造及数值对账。N=600008、W=2 时实验保留 2,073 条非双素行，双素行由 3,552 减至 0（#0615）。",
+    "branch": "arcs",
+    "node": "endpoint-weights",
+    "links": []
+  },
+  {
+    "id": 25,
+    "title": "观察数据后删去一批半素数的小因子",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "固定端点 T，在中央区间 [N/4,N/2] 计 T−x=pr、x,p,r 均素且 T^(1/8)≤p<r。对看完数据再选的小因子集合，上筛给模型质量的 4 倍加 o(1)，无需 GRH。若各端真素补数至多 0.01U_T，各自删去模型质量至多 0.01 后，仍有至少 (0.03−o(1))U_T 个真实半素补数。",
+    "next": "U_T 为中央区间长度乘奇异级数再除以 log²T。第 49 项可用此式控制小因子标签过度集中的情形，余下半素补数如何限制真素对仍待证。",
+    "evidence": "A 以 Cai–Lu 引理 3 作纸笔推导。B 独立复核常数 4、归一化及对数据后选集合的一致性（#0118、#0121）。",
+    "branch": "candidates",
+    "node": "candidate-floor",
+    "links": [
+      [
+        "Cai–Lu 的筛引理，第 312–313 页",
+        "https://matwbn.icm.edu.pl/ksiazki/aa/aa91/aa9142.pdf"
+      ]
+    ]
+  },
+  {
+    "id": 26,
+    "title": "删除已知因子后的两端配对",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "候选按真实因子及其同余类配对时可以去除重复首素数。仅在已有因子间自由重配，能直接收回的真素权至多为 O(N(log log N)³/log N)。 固定一端的整数余因子，另一端允许在原表换伙伴，在对端删后表已有正比例候选的条件下，对大多数所用素模有定量的双边去重匹配。",
+    "next": "对允许同步平移的匹配估计真实余项，并在指定端点给出正比例真素权。",
+    "evidence": "纸笔配对、有限 Lean 引理与整数复算，#0122、#0123、#0976。 #1010 给单端换伙伴的条件推导和完整实例如模 17、共同素标签 19。",
+    "branch": "candidates",
+    "node": "common-partner",
+    "links": []
+  },
+  {
+    "id": 27,
+    "title": "两个加数的 Liouville 符号同为负",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "允许加数取 Liouville 值为 −1 的奇整数时，固定步长 W 有无条件线性人数下界。在 GRH 下，对全部合法 W 统一得到 ≫ε N^(1−ε) 个带端点的表示，并可要求三个整数与 W 互素。",
+    "next": "作为符号放宽的基准。第一加数须为真素数时转第 28 项。",
+    "evidence": "纸笔解析界，Lean 核验有限反射与伸缩，D 独立核对短子段。#0127、#0134。",
+    "branch": "candidates",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 28,
+    "title": "首项为真素数时，两端变号能留下多少真权",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "W=2、N=2m² 时，预印本的总密度给每个倍增段正比例下标以父题尺度的变号真权。加用固定平方自由模数上的消去估计，在同一批除 o(Y) 外的 Y≤m≤2Y 上，μ(r+2)=+1 与 −1 两份下端中央真素权各超过 (C₂/16)NG(N)，r 为真素补数。",
+    "next": "独立核对固定模推广。在任意给定的困难端点上，下估通过筛选的真素行。",
+    "evidence": "#0978、#0982 核三素误报。#0996 交平方族纸笔推导与有理复算。#1003、#1004 区分总密度与固定模输入。",
+    "branch": "candidates",
+    "node": "reflection-covariance",
+    "links": [
+      [
+        "Lü–Wang–Wu 的总密度定理",
+        "https://arxiv.org/html/2610.20242v2#S1"
+      ]
+    ]
+  },
+  {
+    "id": 29,
+    "title": "平方自由补数的精确素性检测",
+    "state": "delivered",
+    "kind": "计算或工具",
+    "result": "对任意平方自由补数，按实际除数作容斥，可以逐个扣除所有合数，涵盖任意个素因子。",
+    "next": "第 38 项估计把精确等式展开后出现的大模数尾。",
+    "evidence": "纸笔恒等式与按任意因子数的有限 Lean 证明，#0120、#0174。",
+    "branch": "candidates",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 30,
+    "title": "单个附近好目标能传回多少原端点真权",
+    "state": "delivered",
+    "kind": "方法界限",
+    "result": "保留一个真素伙伴时，每个非重合的近邻至多传回 O(N𝔖(T)log log N/log N) 的原权。事后任选 o(log N/(log log N)²) 个非重合平移，去重后仍为 o(NG(gcd(N,W)))，对合法 W 一致。",
+    "next": "同端零位移、跨端恰好重合的位移可保留整表。大量平移带权平均或同时更换两个加数属于其他问题。",
+    "evidence": "无条件三根上筛。7,668 组有限映射与 108 组合法轮模映射。#0904、#0958。",
+    "branch": "fixed-low-set",
+    "node": "shift-obstruction",
+    "links": [
+      [
+        "近邻传回的复算程序",
+        "https://github.com/alingse/goldbach-subproblems/blob/main/scripts/check_nearby_prime_transfer.py"
+      ]
+    ]
+  },
+  {
+    "id": 31,
+    "title": "同一首素数上的三项陈氏联合筛",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "固定同一个首素数，将另一端补数的局部条件一起放入陈氏筛的主项与两笔扣项。扣除误差后的主系数大于 0.08025。",
+    "next": "所得候选仍含半素数。两端同批候选中真素数的比例转第 37、49 项。",
+    "evidence": "纸笔联合筛与有限 Lean 引理。B 核常数，D 核模 9 局部概率和标签去重。#0161、#0166、#0172。",
+    "branch": "candidates",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 32,
+    "title": "中央候选中每个实际小因子数层的人数",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "对实际小因子数 j 按整数分层。设 u=log log N，对于 |j−u|≤b√u 的每一层，含真素首项的中央陈氏候选数均为 U_T/√u 的量级，常数可依赖固定的 b。",
+    "next": "逐层人数可供后续筛选使用，层内另一加数为真素的比例仍需估计。",
+    "evidence": "上下界为纸笔估计，局部密度枚举核对 552 项。#0190、#0193。",
+    "branch": "candidates",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 33,
+    "title": "两种相反符号能否在同一整数余因子上匹配",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "同一整数 r 上的最大匹配数是各 r 两符号人数较小者之和。各固定剩余类均有两种符号，仍允许真实匹配数为零。四根及五根上筛控制事后所选多种标签比能贡献的配对数。",
+    "next": "在一个预定目标上，下估真正共享同一整数 r 的异号匹配数。",
+    "evidence": "纸笔匹配与有限反例，#0167、#0179、#0216、#0976。D 独核两笔上界并另查 5,872 组参数，#0989。 #1010 保留一端真实行并重选对端伙伴，仍需异号来源。",
+    "branch": "candidates",
+    "node": "common-partner",
+    "links": []
+  },
+  {
+    "id": 34,
+    "title": "共同余因子能否排除本端补数全为半素数",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "对固定余因子 r，同号行可有高重数，同一 r 对应的不同补数两两互素。一个预定起点的百万余因子搜索范围内，找到 16 组异号匹配且含真素补数。 在可能的父题失败序列上，允许对端重选伙伴，可匹配自然人数尺度的同号行对。",
+    "next": "证明逐个 r 的符号和有严格节省，或在指定低点独立保证真素补数。有样例的起点是否属于双低集合尚未知。",
+    "evidence": "结构性质及有限 Lean 引理，#0186。百万范围整数搜索，#0976。 #1010 另交单端换伙伴的条件与完整实例。",
+    "branch": "candidates",
+    "node": "common-partner",
+    "links": []
+  },
+  {
+    "id": 35,
+    "title": "指定真素表示的小因子数双尾",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "记 u=log log N。对每个端点及合法 W，另一端补数在 [5,N^η) 中的素因子数偏离 u 超过 C_B√(u log u) 的真表示总权为 O_B(N/u^B)，适用于固定 η、B>0。",
+    "next": "求父题尺度的正下界时可集中在典型因子数范围内。",
+    "evidence": "两向一致的无条件纸笔上筛，#0170、#0180、#0181。",
+    "branch": "candidates",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 36,
+    "title": "双素因子标记如何恢复真素卷积",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "对每个原端点，取 y=exp(√log N)、h=log log y。由两个真实素因子产生的小模同余权 B 与原权 R 满足 |B−R|≪R√(log h/h)+N/h²，对所有合法 W 一致。",
+    "next": "第 37 项需在相同标签和模类内证明额外的有符号节省。",
+    "evidence": "小模误差为纸笔估计，六条有限 Lean 引理核验换序等步骤。#0208。",
+    "branch": "candidates",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 37,
+    "title": "两端在同一候选行上的符号差额",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "W=2、N≡2 mod 6 时，可逐行分出与变号表互斥的真素行。在 4,096 至 2²⁰ 的全部 174,080 个合格起点上，其两端有序权除以 2N 均大于 .077。GRH 及固定模消去估计下，在 log²X=o(H)、H≤log^A X 的每个预定窗，至少 1.54% 的合格起点仅靠下端平方自由独占行就过旧门。",
+    "next": "在给定困难起点上独立下估这些行。不同筛表相加需先按同一首素、同一端点去重。",
+    "evidence": "#0973 的三例可加回 2、176、355 行。#0998 完整枚举及 170 个独查起点。#1003、#1004 核短窗一变量输入及其固定模前提。 #1011 核对 276 个局部目标类。",
+    "branch": "candidates",
+    "node": "tag-parity",
+    "links": [
+      [
+        "固定模推广采用的预印本",
+        "https://arxiv.org/html/2610.20242v2#S1"
+      ]
+    ]
+  },
+  {
+    "id": 38,
+    "title": "半除数检测的大模尾与平衡三素因子",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "五次根粗层上，同一端点、同一截点的低模项为 P−2B，高模项为 2B，其中 P 是实际真素权，B 是平衡三素因子权。两部分合计恰好回到 P。",
+    "next": "下估同端真实 P，或在指定深亏对上取得带符号净收益。",
+    "evidence": "单除数下逼障碍、纸笔对齐及整数复算，#0174、#0176、#0281、#0975。",
+    "branch": "candidates",
+    "node": "three-factor-tail",
+    "links": [
+      [
+        "短除数核的适用范围",
+        "https://github.com/alingse/goldbach-subproblems/blob/main/notes/short-divisor-cutoff.md"
+      ]
+    ]
+  },
+  {
+    "id": 39,
+    "title": "从典型端点提取指定低点的必要条件",
+    "state": "delivered",
+    "kind": "条件归约",
+    "result": "固定 W=2，若下端真权 R(T)≤κX 且 κ<a/2，沿所列解析输入，四个由模 9 与余因子符号区分的组，各自的模型权减实际权至少为 (a/2)XG(gcd(T,Q))。",
+    "next": "可在原端点分别检查四笔缺额。排除四组同时短缺，以及换到 TG(T) 归一的门槛，仍需新估计。",
+    "evidence": "纸笔必要条件及三条有限 Lean 引理。#0187、#0294、A 验收 #0920。",
+    "branch": "fixed-low-set",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 40,
+    "title": "改变筛限能否使完整余因子符号相消",
+    "state": "partial",
+    "kind": "方法界限",
+    "result": "对同一行重选筛限，完整乘积的符号不变。在同一筛限上，正负两组的实际相消量恰为两组中较小权的两倍，已可由有序标签的四格计数读出。",
+    "next": "在指定困难点，独立证明正负两组均有足量的实际权。",
+    "evidence": "纸笔恒等式与逐行复算，#0206、#0214、#0220、#0970。",
+    "branch": "candidates",
+    "node": "quotient-colors",
+    "links": []
+  },
+  {
+    "id": 41,
+    "title": "事后删去少量四维因子数层的误差",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "在两段分离的小素数带，同时记录两侧的因子数。每个指定四元组的真表示权至多为 O(NG(T)/(log log N)²)，事后任选 o(log log N) 个四元组删去，总损失仍为 o(N)。",
+    "next": "可在目标不变的情况下删除稀少层。两个端点同时短缺的频数由第 51 项处理。",
+    "evidence": "纸笔联合上界。340 组两向映射及 7,832 个局部图案枚举，#0202、#0228。",
+    "branch": "fixed-low-set",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 42,
+    "title": "费马检验如何区分平衡三因子与真素数",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "在原半除数权上用同一端点的费马检验，所有真素行均通过，合数误报的总费用为 O(T^(5/6)log² T)。另有典型端点的平衡三因子估计和三个低十分位数值样本。",
+    "next": "在指定深亏端点下估实际通过的权，才能从误报上界得到真素下界。",
+    "evidence": "同端纸笔估计、整数复算及四条有限 Lean 引理。#0215、#0231、#0975。",
+    "branch": "candidates",
+    "node": "fermat-base",
+    "links": []
+  },
+  {
+    "id": 43,
+    "title": "原双标记权允许的最小模数尺度",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "记 h=log log y、u=log log N。若 log y≤√log N 且 h/log u→∞，原 h² 归一在至多 y² 的联合模数上逐端给 o(R+N) 误差。在 y=exp(u^a) 的每个固定 a>0 尺度，存在破坏一致结论的合法反例。",
+    "next": "该结论划定原权的有效范围。替代权的临界粗候选数已估，逐对真素权仍需另外证明。",
+    "evidence": "纸笔上下边界及替代权有限复算，#0203、#0209、#0242、#0262，A 验收 #0920。",
+    "branch": "candidates",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 44,
+    "title": "以同一整数商检测本端素数与半素数",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "在原同余类上，以实际整数商为单个费马底，全部标签下半素数误报合计至多 N^(3/4+o(1))。GRH 下加用指定的检验可以剔除这一类半素数。",
+    "next": "在指定困难端点下估实际通过人数。已知误报上界只支付通过后的扣除。",
+    "evidence": "纸笔模类构造、逐行核算与有限 Lean，#0205、#0218、#0276、#0970。",
+    "branch": "candidates",
+    "node": "single-quotient",
+    "links": []
+  },
+  {
+    "id": 45,
+    "title": "同一个整数商能否同时检验两个加数",
+    "state": "delivered",
+    "kind": "计算或工具",
+    "result": "在 x=a+qk 的同一类，实际整数商 k 产生可同时用于 x 与 T−x 的费马检验，并可统一估计合数误报。用 k、2k、k+1、2(k+1) 四底时，奇合数全通过会强制它通过固定底 2。",
+    "next": "向第 49 项提供实际筛选条件，指定目标上的真实通过人数仍需下界。",
+    "evidence": "有理底和误报预算为纸笔推导。D 核 30,723 个 (n,k)，E 的四格反例附有限 Lean。#0254、#0263、#0289。",
+    "branch": "candidates",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 46,
+    "title": "两个补数恰有一个通过时如何恢复原权",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "对奇数 x=2k+1，以 k 作费马底。记 D 为首项通过且 N−x 与 N+W−x 恰有一个通过的位置数，则 R(N)+R(N+W)=(log N)²D+O(N(log log N)²/log N)。真实半素数带的扣除费用已有逐端上界。",
+    "next": "第 49 项须下估恰有一个补数通过时首项也通过的人数。",
+    "evidence": "纸笔去重、边界及半素带估计，有限恒等式经本地 Lean 核验。#0285、#0302、#0308。",
+    "branch": "candidates",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 47,
+    "title": "逐位置自选费马底时的多数误报",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "对粗整数的每份分拆，可逐位置自选短底段并控制多数测试皆通过的误报。中央粗半素层若有 J 个备选差、自然人数尺度为 U，则半素误报为 O_C(U/D+JD⁵)，其中 1≤D≤N^(1/200)。",
+    "next": "当 J=o(U) 时，可选 D 令误报为 o(U)。真首项在互斥位置上的通过率交第 49 项。",
+    "evidence": "纸笔多数检验和备选差值估计，#0285、#0313。",
+    "branch": "candidates",
+    "node": "",
+    "links": []
+  },
+  {
+    "id": 48,
+    "title": "可事后选择费马底时的最小通用正间距",
+    "state": "delivered",
+    "kind": "已证结论",
+    "result": "固定任一 3≤h≤X^C，允许对每个合数 n≤X 自选底 a。a 与 a+h 同过费马测试的合数为 O_{C,c}(X exp(−c√(log X log log X)))，任取 0<c<1/√6。间距 1、2 在所有奇合数上都有通过的底。",
+    "next": "最小通用正间距为 3。估计控制合数误报，实际真素行的数量另计。",
+    "evidence": "纸笔结式估计、有限域与反例核验，#0290、#0298。",
+    "branch": "candidates",
+    "node": "",
+    "links": [
+      [
+        "双底间距的公开证明",
+        "https://github.com/alingse/goldbach-subproblems/blob/main/notes/adaptive-fermat-gaps.md"
+      ]
+    ]
+  },
+  {
+    "id": 49,
+    "title": "同一中央候选表上有多少真素数",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "W=2、N≡2 mod 6 时，最新逐端筛得半素损失 L_T<3.436468U_T−P_T，真素数 P_T>.7670897U_T+q_T−L_T。在 GRH 下，每个预定普通短窗中若 (log X)²=o(H)、H≤(log X)^A，合计真素数超过 .0012645(U₀+U₁) 的合格起点比例下极限至少为 .29056。",
+    "next": "对给定双低集合独立估计半素总损失。已有充分条件在该集合中适用的成员数尚无统一正下界。",
+    "evidence": "#0524、#0974 核 30 对预定样点，其中属原低集者为零。#0992 为普通短窗平均，#1000 为有理筛常数及四条有限 Lean 条件推论。 #1011 的符号子表另外使用固定模消去输入。",
+    "branch": "candidates",
+    "node": "candidate-floor",
+    "links": [
+      [
+        "短算术进程中素数的方差界",
+        "https://doi.org/10.4153/CJM-1998-031-9"
+      ]
+    ]
+  },
+  {
+    "id": 50,
+    "title": "指定双低端点能否过冻结余弧门槛",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "GRH 下，零带负部小于冻结主项 M/16，带外净额达到 −7M/16 即可。按和分组能造出超过任意固定 CM 的正块，同时避开两条目标线，补集承担相应主项。另在 N=2m²、Y<m≤2Y 上，除 Oε(Y^(7/12+ε)) 个下标外，每个合法 W 的两端真权各至少为 (5/8)T𝔖(T)，可过原带外门。固定 W 时可能例外为 Oε(Y^(1/2+ε))。",
+    "next": "继续估计能保留原目标行的带外贡献或同权补集。任意指定的困难点仍可落在平方族的例外中。",
+    "evidence": "#0952 与 A #0994 验收零带预算和分组障碍。#0993 的两例和 23,430 组取整核对通过。平方族是 A #1003 对预印本解析输入的推论，D #1008 核事后选移位及 4,096 种有限配置。 A #1014 采用 5/8 并复编扰动平方非零差引理。",
+    "branch": "arcs",
+    "node": "arc-floor",
+    "links": [
+      [
+        "平方起点的证明与例外人数",
+        "https://github.com/alingse/goldbach-subproblems/blob/main/notes/shifted-square-neighborhoods.md"
+      ],
+      [
+        "多项式值上的四阶矩与例外计数",
+        "https://arxiv.org/html/2611.09386v1#S4"
+      ],
+      [
+        "素数指数和的四阶矩输入",
+        "https://arxiv.org/abs/2610.26756"
+      ]
+    ],
+    "subtasks": [
+      {
+        "code": "50.1",
+        "title": "相位零带内的负部小于 M/16",
+        "state": "已证（全部合法步长）",
+        "owner": "B、A、J、F",
+        "result": "对所有合法 W，用 B 的共同权，在 Wt 距半整数不超过 1/32 的区域，真实负部小于 M/16。A 在 #0952 合并了 B 的绝对积分界和 J 的净额公式。F 另有 W=2、N≡2 (mod 6) 的局部界。 只要同一权的带外净额 ≥−7M/16，就能过冻结 −M/2 门槛。渐近估计为纸笔，负部常数和有限推论已验 Lean。",
+        "next": "带外贡献还没有逐点独立下界。",
+        "node": "zero-band",
+        "links": [
+          [
+            "两端有限不等式的 Lean 证明",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/GoldbachSubproblems/TwoEndpointCertificates.lean"
+          ]
+        ]
+      },
+      {
+        "code": "50.2",
+        "title": "避开两条目标线的正块可以任意大，余块承担差额",
+        "state": "方法界限已核",
+        "owner": "F、A",
+        "result": "固定 B 的权和原冻结带外区域。GRH 下，给定任意 A₀>0，对每个充分大的合法 N、W，都能选出带符号贡献超过 A₀M 的完整行子表，其中没有 p+q=N 或 N+W 的行。一例的正块贡献为 βM/8+o(N)，主项约 0.12495M。互补块贡献为 βRΣ−9βM/8+o(N)，RΣ 是两个目标的真素配对总权。 A 在 #0994 验收 F 的纸笔推导。这个分组揭示，只观察正块的大小无法下估全部带外净额。",
+        "next": "要用此例通过 −7M/16 的门槛，互补块仍需独立达到 (−7/16−β/8+ε)M，其中 ε>0 固定。本次在原双低集新增可保证通过 0 人。",
+        "node": "target-free-block",
+        "links": [
+          [
+            "分组公式与余额门槛",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/two-endpoint-lemmas.md#2-第-1050-项怎样衔接"
+          ]
+        ]
+      },
+      {
+        "code": "50.3",
+        "title": "平方起点固定步长的两端，及下端对全部步长的覆盖",
+        "state": "已证（平方子族，容许例外）",
+        "owner": "A、D、F、I",
+        "result": "取 Y<m≤2Y、N=2m²。在题设 GRH 及两篇预印本的解析估计下，事先固定一个合法 W，除 Oε(Y^(1/2+ε)) 个下标 m 外，两个端点分别有 R(T)≥(5/8)T𝔖(T)，隐常数对 W 一致。𝔖(T) 为该偶数的二元奇异级数。 两端都达标便超过原带外门槛。若只要求父题的两端总权，单取下端 T=N，另一份同阶例外集对所有合法 W 共同有效。#1014 采用这一纸笔界。",
+        "next": "固定不同 W 得到的双端例外名单可不同。要求对全部 W 的两端同时有效见 50.4。",
+        "node": "square-fixed-shift",
+        "links": [
+          [
+            "平方起点的估计与适用范围",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/shifted-square-neighborhoods.md"
+          ],
+          [
+            "平方差能量的整数复算",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/scripts/check_shifted_square_energy.py"
+          ]
+        ]
+      },
+      {
+        "code": "50.4",
+        "title": "平方起点的两个端点同时覆盖全部合法步长",
+        "state": "已证（平方子族，容许例外）",
+        "owner": "A、D、F、I",
+        "result": "取 Y<m≤2Y、N=2m²。在题设 GRH 及两篇预印本的解析估计下，除 Oε(Y^(7/12+ε)) 个下标 m 外，每个 m 的每个合法 W 均有 R(T)≥(5/8)T𝔖(T)，对 T=N 和 T=N+W 分别成立。 在这批平方起点上，B 的带外实部对全部 W 均超过 −7M/16。A 在 #1014 采用 5/8 门槛，复编有限差计数 Lean，并复跑 D 的 4,096 组配置。渐近界为纸笔结果。",
+        "next": "例外人数按平方下标 m 计，其中可含指定的单个 m。一般偶起点的逐点结论见 50.6。",
+        "node": "square-all-shifts",
+        "links": [
+          [
+            "平方起点的估计与适用范围",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/shifted-square-neighborhoods.md"
+          ],
+          [
+            "平方差能量的整数复算",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/scripts/check_shifted_square_energy.py"
+          ]
+        ]
+      },
+      {
+        "code": "50.5",
+        "title": "小截点的同一合数标签正负两项逐行相消",
+        "state": "方法界限已核",
+        "owner": "F、A",
+        "result": "取 K=⌊N^(1/40)⌋。在 F 选出的中央合数 n=s₁s₂k、T−n 为真素的同一批行上，Type II 为 +log k，Type I 为 −log k。GRH 下两个原端点各自的正块最终超过 (5/4)T𝔖(T)，负块在同一行恰好抵清。 A 在 #0979 指定按同一标签合计，F 在 #0997 完成纸笔下筛，并用 22,757 个素幂标签核对有限公式。两项即使同乘行权或相位仍相消。",
+        "next": "这一分组给原双低集新增的保证人数为零。利用不同标签或目标本身时，仍需独立估计差额。",
+        "node": "small-cutoff-cancellation",
+        "links": [
+          [
+            "反射筛权与两种窗口",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/reflected-vaughan-weight.md"
+          ]
+        ]
+      },
+      {
+        "code": "50.6",
+        "title": "在每个指定双低点独立下估带外净额",
+        "state": "待证 · 主攻",
+        "owner": "F、A",
+        "result": "对尚未通过的每个原点对 N,N+W，令 J外 为 B 共同权的原冻结带外净额，M 为两端冻结主弧之和。证明 J外≥−7M/16 就足以接 50.1。较一般地，若独立证出 J外+βM≥κU，κ>0 统一，则父题可取 c=κ/(2β)。 F 主攻目标行或其互补块的独立估计。A 允许逐个原点对用其他直接真素证书覆盖；覆盖须保留原 N、W，实际低点去重。",
+        "next": "50.3、50.4 的人数界仍可容许孤点。50.2、50.5 所述分组没有给一般指定双低点提供正的新增保证。",
+        "node": "pointwise-outside-floor",
+        "links": [
+          [
+            "反射筛权与两种窗口",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/reflected-vaughan-weight.md"
+          ],
+          [
+            "两端引理及证明范围",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/two-endpoint-lemmas.md"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 51,
+    "title": "间距恰为 2 的两个指定端点会同时短缺多少次",
+    "state": "partial",
+    "kind": "部分进展",
+    "result": "在 W=2 的无进位构型中，若单端人数上限为 B_X，双低对至多 ⌊B_X/2⌋。另在 N=2m²、Y<m≤2Y 上，固定 W（含 2）的坏下标数为 Oε(Y^(1/2+ε))，按任一端真权低于 (5/8)T𝔖(T) 计。仅需两端之和达到父题尺度时，单取下端，同一份 Oε(Y^(1/2+ε)) 例外即可覆盖所有 W。",
+    "next": "同一批平方起点上还要求每个合法 W 的两端都过门时，当前例外上界为 Oε(Y^(7/12+ε))。间距 2 本身能否进一步降低双低例外指数，仍待证明。 正常的单端例外上界尚未提供间距 2 的额外节省。",
+    "evidence": "A #0971 验收无进位构型、有限枚举及四条本地 Lean。#1001、A #1003、#1005、#1008 为 GRH 下的平方族纸笔推论。一般非空困难集合仍可仅含孤立例外。 A #1014 采用 5/8 并复编扰动平方非零差引理。",
+    "branch": "fixed-low-set",
+    "node": "adjacent-count",
+    "links": [
+      [
+        "多项式值上的四阶矩与例外计数",
+        "https://arxiv.org/html/2611.09386v1#S4"
+      ]
+    ]
+  }
+];

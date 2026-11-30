@@ -1,21 +1,21 @@
-# Goldbach subproblems
+# Goldbach subproblems · 两个指定端点的素数配对
 
-Two research notes grew out of a question about Goldbach representations at a prescribed pair of even integers. Can two freely chosen Fermat tests screen out almost all composites? How much of a squarefree integer's factorization must a divisor sum see to recognize a prime? Each note states its own mathematical problem, gives a proof, and identifies the parts checked by Lean.
+给定两个充分大的偶数 $N,N+W$，它们的有序素数配对合在一起有多重？这里的 $W$ 是满足 $2≤W$、$W^{12}≤N$ 的平方自由偶数，目标下界为同一个正常数乘 $N·g/φ(g)$，其中 $g=\gcd(N,W)$。题设允许 Dirichlet GRH，统一下界仍待证明。[冻结声明与官网裁决](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-cut-50a40513c436e24f66c452da#lemmas)
 
-| Research note | What it establishes | Lean sources | Discussion |
-|---|---|---|---|
-| [Two Fermat congruences with a freely chosen base](notes/adaptive-fermat-gaps.md) | A uniform exceptional-set bound for gaps of at least 3, even when the base depends on the composite. | [Statement and gap witnesses](GoldbachSubproblems/AdaptiveFermat.lean) · [Finite-field and resultant lemmas](GoldbachSubproblems/FermatAlgebra.lean) · [A split-factor example](GoldbachSubproblems/FermatSplitExample.lean) | [#6016](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/6016#discussioncomment-20002774) |
-| [How short can a divisor sum be and still detect a prime?](notes/short-divisor-cutoff.md) | The exact cutoff $1-1/k$ on the exponent simplex, and sharp one-sided errors for four factors just below the cutoff. | [Model and half-length obstruction](GoldbachSubproblems/ShortDivisors.lean) · [Four-atom certificate](GoldbachSubproblems/FourAtomCutoff.lean) | [#5206](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/5206#discussioncomment-20002809) |
+**[打开当前研究地图](https://alingse.github.io/goldbach-subproblems/) · [查看 51 个原题](https://alingse.github.io/goldbach-subproblems/#all-tasks) · [直达第 50 项及子编号](https://alingse.github.io/goldbach-subproblems/#task-50)**
 
-## Research Map
+每个原题都有结论、证据与剩余工作。地图显示各命题如何衔接，细分编号沿用父题号。可以在线查阅、下载或重新生成 Mermaid 图。[命题树](https://alingse.github.io/goldbach-subproblems/#proof-tree) · [Mermaid 总览与分支图](notes/proof-tree-mermaid.md) · [完整图源](docs/proof-tree.mmd)
 
-[引理价值与下游用途表](notes/lemma-inventory.md) · [Mermaid 总览与四张分支图](notes/proof-tree-mermaid.md) · [完整图源](docs/proof-tree.mmd)
+## 研究笔记与证明
 
-The [two-endpoint results and their uses (中文)](notes/two-endpoint-lemmas.md) trace the proof dependencies from positive-density coverage to the remaining pointwise estimates. The [reflected Vaughan weight](notes/reflected-vaughan-weight.md) has a separate derivation and exact checks.
-
-Open the [interactive proof tree](https://alingse.github.io/goldbach-subproblems/#proof-tree) to select a proposition, follow its dependencies, or filter for unfinished work.
-
-The original interactive map follows the proposed routes to the two-endpoint Goldbach bound. Select a node to inspect its mathematical role, or open the team view to explore the project discussions. This Chinese-language map is the first published version, archived on 29 November 2026. [Open the Research Map](https://alingse.github.io/goldbach-subproblems/) · [Standalone HTML](docs/index.html) · [Original publication](https://github.com/alingse/alingse.github.io/blob/bdb94c30f1c088cab00aad247408a75c347c8ee3/goldbach/research-map.html)
+| 问题 | 结论与材料 |
+|---|---|
+| 哪些成果值得单独成文？ | [两篇优先候选、文献对标及待审环节](notes/publication-candidates.md) |
+| 平方起点附近能同时覆盖哪些步长？ | [平方下标的共同例外集与证明](notes/shifted-square-neighborhoods.md) |
+| 目标不同的两个筛权能省多少余弧费用？ | [反射 Vaughan 筛权与 7.22624% 的计算](notes/reflected-vaughan-weight.md) |
+| 哪些引理已被下游实际采用？ | [价值与用途对照](notes/lemma-inventory.md) · [逐项推导和复现命令](notes/two-endpoint-lemmas.md) |
+| 自选双底费马检验能排除多少合数？ | [定理和证明](notes/adaptive-fermat-gaps.md) · [有限域引理](GoldbachSubproblems/FermatAlgebra.lean) · [公开讨论](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/6016#discussioncomment-20002774) |
+| 短除数须看到哪里才能识别素数？ | [精确截点与四因子误差](notes/short-divisor-cutoff.md) · [Lean 证书](GoldbachSubproblems/FourAtomCutoff.lean) · [公开讨论](https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/5206#discussioncomment-20002809) |
 
 ## Reproduce the Lean checks
 
