@@ -7,3 +7,4 @@ public import GoldbachSubproblems.ShortDivisors
 public import GoldbachSubproblems.FourAtomCutoff
 public import GoldbachSubproblems.TwoEndpointCertificates
 public import GoldbachSubproblems.PrimeRows
+public import GoldbachSubproblems.ReflectedResidueWeights
