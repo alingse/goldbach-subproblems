@@ -17,17 +17,17 @@ SCALE = 10**14
 AREA_SCALE = 10**22
 
 
-def log_bounds(x):
+def log_bounds(x, terms=15):
     """Use log(x)=2 atanh((x-1)/(x+1)) with a geometric upper tail."""
-    assert x >= 1
+    assert x >= 1 and terms >= 1
     u = (x - 1) / (x + 1)
     u_squared = u * u
     power = u
     lower = F(0)
-    for k in range(15):
+    for k in range(terms):
         lower += 2 * power / (2*k + 1)
         power *= u_squared
-    return lower, lower + 2 * power / (31 * (1 - u_squared))
+    return lower, lower + 2 * power / ((2*terms + 1) * (1 - u_squared))
 
 
 def savings(left, right, cutoff):
