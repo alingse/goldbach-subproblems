@@ -67,3 +67,23 @@ clang++ -O3 -std=c++17 scripts/check_two_nearby_tables_interval.cpp -o /tmp/gold
 /tmp/goldbach-two-nearby-interval
 /tmp/goldbach-two-nearby-interval --original
 ~~~
+
+### 扩大取数范围后的两份证书
+
+同一预定区间的 524,292 个端点全部通过下列两份整数检验。F 将两张旁表的首素取数范围扩大到 $134\,217\,729\le p\le1\,088\,391\,169$，仍要求 $p,q$ 各有相距 4 的真素邻居。C 则在原来的八条中央带上直接取真素对，并对远处素数乘积的模类测试单独校验。
+
+| 核验 | 每端至少有的无序对 | 归一证书最弱的 $T$ | 该点实收无序对 | 全段 $R(T)/(TG(T))$ 严格下界 |
+|---|---:|---:|---:|---|
+| F · 两张旁表，455 带 | 21,248 | 2,177,467,756 | 21,248 | $30227665399070720/8001054835458202467>1/265$ |
+| C · 原素配对，八带 | 101,939 | 2,177,467,588 | 102,613 | $117378824348800/6489094566775371>1/56$ |
+
+两份程序都用 GMP 大整数乘法取得精确卷积系数，系数上界保证各位不会发生进位；另在最弱成员直接枚举核数。F 的每对权用 $2\log p\log q>62720/81$，C 的每对用 $2320/3$。仅凭 F 的两张旁表即可独立确认本段低下端人数为 **0 / 524,289**。[F 的旁表程序](../scripts/check_two_neighbour_low_interval.cpp) · [C 的原表程序](../scripts/remote_products_interval.cpp)
+
+复算需 C++17 编译器、GMP 开发包及 pkg-config。从仓库根目录运行。
+
+~~~sh
+clang++ -O3 -std=c++17 scripts/check_two_neighbour_low_interval.cpp $(pkg-config --cflags --libs gmp) -o /tmp/goldbach-f-two-tables
+/tmp/goldbach-f-two-tables
+clang++ -O3 -std=c++17 scripts/remote_products_interval.cpp $(pkg-config --cflags --libs gmp) -o /tmp/goldbach-c-original-rows
+/tmp/goldbach-c-original-rows
+~~~

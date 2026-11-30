@@ -261,7 +261,7 @@ flowchart LR
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
   n_selected_nearby_tables["已证 · 多少张合法近邻表能恢复原端点已有的真素行"]:::proved
   n_finite_neighbor_interval["已证 · 第 26 项 · 两张旁表在 524,292 个指定端点上给出真权"]:::proved
-  n_high_d_partner_count["部分交付 · 第 49 项 · 高 d 的指定上端还需多少真实合数配对"]:::partial
+  n_high_d_partner_count["已证 · 第 49 项 · 高 d 分支已取得指定上端真素权"]:::proved
   n_shift_obstruction["已结项 · 第 30 项 · 一个邻近好目标传不回线性原权"]:::closed
   n_nested_rows["条件推论 · 同一端点的 45 个嵌套筛限可合并为一个判据"]:::conditional
   n_low_points --- n_fixed_low_set
@@ -280,7 +280,7 @@ flowchart LR
   n_fixed_low_set --- n_high_d_partner_count
   n_fixed_low_set --- n_shift_obstruction
   n_fixed_low_set --- n_nested_rows
-  n_high_d_partner_count -. 在同一低名单成员上，将完整量 d 和互斥合数行数 q 一起代入原上端的真权门槛。 .-> n_pointwise_low_recovery
+  n_high_d_partner_count -. 在原低名单内满足高 d 条件的每名成员，都在自己的上端得到真素权下界。 .-> n_pointwise_low_recovery
   n_square_progression_mean -. 短块有正比例实际通过者；较长二次块有 K−o(K) 个下标两端各过线，指定中心仍可能例外。 .-> n_pointwise_low_recovery
   n_central_prefix_saving -. 同一点一旦取得矩阵节省，就能直接换算成真素配对权。 .-> n_pointwise_low_recovery
   n_no_carry_budget -. 用构型中实际成员数核算可收回的起点。 .-> n_pointwise_low_recovery
@@ -327,7 +327,7 @@ flowchart LR
 - [第 6 项 · 较小公因子修正能增加哪些已覆盖点](https://alingse.github.io/goldbach-subproblems/#proof-gate-difference)
 - [多少张合法近邻表能恢复原端点已有的真素行](https://alingse.github.io/goldbach-subproblems/#proof-selected-nearby-tables)
 - [第 26 项 · 两张旁表在 524,292 个指定端点上给出真权](https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval)
-- [第 49 项 · 高 d 的指定上端还需多少真实合数配对](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count)
+- [第 49 项 · 高 d 分支已取得指定上端真素权](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count)
 - [第 30 项 · 一个邻近好目标传不回线性原权](https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction)
 - [同一端点的 45 个嵌套筛限可合并为一个判据](https://alingse.github.io/goldbach-subproblems/#proof-nested-rows)
 
@@ -340,7 +340,7 @@ flowchart LR
 - [十二次幂附近的整段偶数同时满足真权渐近式](https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。）。
 - [第 42 项 · 用另一加数作底数，限制三素因子误报](https://alingse.github.io/goldbach-subproblems/#proof-fermat-base) → [第 50 项 · 在每个原双低点给余弧留下正余量](https://alingse.github.io/goldbach-subproblems/#proof-arc-floor)（在原端点和原权下替换带外积分的系数。）。
 - [第 26 项 · 两张旁表在 524,292 个指定端点上给出真权](https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（在六的十二次幂附近，每个合法点对的两个端点都取得了实际真素权。）。
-- [第 49 项 · 高 d 的指定上端还需多少真实合数配对](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count) → [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)（在同一低名单成员上，将完整量 d 和互斥合数行数 q 一起代入原上端的真权门槛。）。
+- [第 49 项 · 高 d 分支已取得指定上端真素权](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count) → [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)（在原低名单内满足高 d 条件的每名成员，都在自己的上端得到真素权下界。）。
 - [预定步长附近，两外端可共用同一批好类](https://alingse.github.io/goldbach-subproblems/#proof-nearby-classes) → [第 30 项 · 一个邻近好目标传不回线性原权](https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction)（检验邻近目标的保证能否传回原点。）。
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows) → [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms)（在平方根附近的完整单元内展开原素数幂和。）。
 - [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（在每个原双低点控制剩余实部，即可达到冻结积分的门槛。）。
