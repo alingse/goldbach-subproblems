@@ -87,7 +87,9 @@ flowchart LR
   n_central_prefix_saving["条件推论 · 同一双端中央矩阵比空表低多少即可过门"]:::conditional
   n_square_progression_mean["条件推论 · 51.7 · 平方偏移中两端各自达标的成员有多少"]:::conditional
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
-  n_selected_nearby_tables["条件推论 · 一组合法近邻表示表可同时恢复全部目标的原真行"]:::conditional
+  n_selected_nearby_tables["已证 · 多少张合法近邻表能恢复原端点已有的真素行"]:::proved
+  n_finite_neighbor_interval["已证 · 第 26 项 · 两张旁表在 524,292 个指定端点上给出真权"]:::proved
+  n_high_d_partner_count["部分交付 · 第 49 项 · 高 d 的指定上端还需多少真实合数配对"]:::partial
   n_shift_obstruction["已结项 · 第 30 项 · 一个邻近好目标传不回线性原权"]:::closed
   n_nested_rows["条件推论 · 同一端点的 45 个嵌套筛限可合并为一个判据"]:::conditional
   n_low_points --- n_fixed_low_set
@@ -102,6 +104,8 @@ flowchart LR
   n_adjacent_count --- n_square_progression_mean
   n_fixed_low_set --- n_gate_difference
   n_fixed_low_set --- n_selected_nearby_tables
+  n_selected_nearby_tables --- n_finite_neighbor_interval
+  n_fixed_low_set --- n_high_d_partner_count
   n_fixed_low_set --- n_shift_obstruction
   n_fixed_low_set --- n_nested_rows
   n_arc_floor -. 余弧下界给出逐点三选一中的两条路径。 .-> n_pointwise_choice
@@ -110,6 +114,8 @@ flowchart LR
   n_polylog_wheel_classes -. 对好下端和多对数范围内的公因数，每个既约类都有足量中央真权。 .-> n_half_classes
   n_twelfth_power_windows -. 几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。 .-> n_pointwise_choice
   n_fermat_base -. 在原端点和原权下替换带外积分的系数。 .-> n_arc_floor
+  n_finite_neighbor_interval -. 在六的十二次幂附近，每个合法点对的两个端点都取得了实际真素权。 .-> n_pointwise_choice
+  n_high_d_partner_count -. 在同一低名单成员上，将完整量 d 和互斥合数行数 q 一起代入原上端的真权门槛。 .-> n_pointwise_low_recovery
   n_nearby_classes -. 检验邻近目标的保证能否传回原点。 .-> n_shift_obstruction
   n_residual_rational_windows -. 在平方根附近的完整单元内展开原素数幂和。 .-> n_high_conductor_cross_terms
   n_high_conductor_cross_terms -. 在每个原双低点控制剩余实部，即可达到冻结积分的门槛。 .-> n_pointwise_outside_floor
@@ -173,6 +179,8 @@ flowchart LR
   click n_square_progression_mean "https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean"
   click n_gate_difference "https://alingse.github.io/goldbach-subproblems/#proof-gate-difference"
   click n_selected_nearby_tables "https://alingse.github.io/goldbach-subproblems/#proof-selected-nearby-tables"
+  click n_finite_neighbor_interval "https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval"
+  click n_high_d_partner_count "https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count"
   click n_shift_obstruction "https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction"
   click n_nested_rows "https://alingse.github.io/goldbach-subproblems/#proof-nested-rows"
   classDef open fill:#fff0e8,stroke:#a74d26,color:#20332d
