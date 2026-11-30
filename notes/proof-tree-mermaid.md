@@ -325,6 +325,7 @@ flowchart LR
   n_candidates["从同一候选表中分出真素数与半素数"]:::branch
   n_candidate_floor["部分交付 · 第 49 项 · 从两个中央候选表中保住真素配对"]:::partial
   n_remote_prime_differences["部分交付 · 两个远素数的非零差能辨识多少原候选"]:::partial
+  n_semiprime_rescue_offsets["部分交付 · 同一端点上，从半素数位置出发要试多少偏移"]:::partial
   n_crossed_prime_margins["已证 · 49.1 · 两侧分组不同，能保证多少双素行"]:::proved
   n_disjoint_physical_credit["条件推论 · 49.2 · 在同一原点合计中央、外段和预留窄带的真权"]:::conditional
   n_midpoint_mixed_semiprimes["待证 · 中点两侧的半素数能补回多少重复扣除的行"]:::open
@@ -341,6 +342,7 @@ flowchart LR
   n_single_quotient["部分交付 · 第 44 项 · 用同一整数商的费马检验扣去半素误报"]:::partial
   n_candidates --- n_candidate_floor
   n_candidate_floor --- n_remote_prime_differences
+  n_candidate_floor --- n_semiprime_rescue_offsets
   n_candidate_floor --- n_crossed_prime_margins
   n_candidate_floor --- n_disjoint_physical_credit
   n_disjoint_physical_credit --- n_midpoint_mixed_semiprimes
@@ -357,9 +359,11 @@ flowchart LR
   n_tag_parity --- n_single_quotient
   n_crossed_prime_margins -. 在同一候选行集内用交叉分组算人数，再乘该处的有序真权下界。 .-> n_disjoint_physical_credit
   n_remote_prime_differences -. 按不重的原位置扣除近平衡半素数误报后，可将检测分数的下界换成双素人数。 .-> n_candidate_floor
+  n_semiprime_rescue_offsets -. 固定原端点，从粗半素数位置平移后只以恢复的不同真素数对计权。 .-> n_candidate_floor
   click n_candidates "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-candidates"
   click n_candidate_floor "https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor"
   click n_remote_prime_differences "https://alingse.github.io/goldbach-subproblems/#proof-remote-prime-differences"
+  click n_semiprime_rescue_offsets "https://alingse.github.io/goldbach-subproblems/#proof-semiprime-rescue-offsets"
   click n_crossed_prime_margins "https://alingse.github.io/goldbach-subproblems/#proof-crossed-prime-margins"
   click n_disjoint_physical_credit "https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit"
   click n_midpoint_mixed_semiprimes "https://alingse.github.io/goldbach-subproblems/#proof-midpoint-mixed-semiprimes"
@@ -386,6 +390,7 @@ flowchart LR
 
 - [第 49 项 · 从两个中央候选表中保住真素配对](https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor)
 - [两个远素数的非零差能辨识多少原候选](https://alingse.github.io/goldbach-subproblems/#proof-remote-prime-differences)
+- [同一端点上，从半素数位置出发要试多少偏移](https://alingse.github.io/goldbach-subproblems/#proof-semiprime-rescue-offsets)
 - [49.1 · 两侧分组不同，能保证多少双素行](https://alingse.github.io/goldbach-subproblems/#proof-crossed-prime-margins)
 - [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit)
 - [中点两侧的半素数能补回多少重复扣除的行](https://alingse.github.io/goldbach-subproblems/#proof-midpoint-mixed-semiprimes)
@@ -607,6 +612,7 @@ flowchart LR
 - [第 42 项 · 用另一加数作底数，限制三素因子误报](https://alingse.github.io/goldbach-subproblems/#proof-fermat-base) → [第 50 项 · 在每个原双低点给余弧留下正余量](https://alingse.github.io/goldbach-subproblems/#proof-arc-floor)（在原端点和原权下替换带外积分的系数。）。
 - [第 26 项 · 两张旁表在 524,292 个指定端点上给出真权](https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（在六的十二次幂附近，每个合法点对的两个端点都取得了实际真素权。）。
 - [第 49 项 · 用原端点的合数表判定真素权](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count) → [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)（在原端点一旦满足高 d 条件，该端的真权就足以支付这一对的下界。）。
+- [同一端点上，从半素数位置出发要试多少偏移](https://alingse.github.io/goldbach-subproblems/#proof-semiprime-rescue-offsets) → [第 49 项 · 从两个中央候选表中保住真素配对](https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor)（固定原端点，从粗半素数位置平移后只以恢复的不同真素数对计权。）。
 - [预定步长附近，两外端可共用同一批好类](https://alingse.github.io/goldbach-subproblems/#proof-nearby-classes) → [第 30 项 · 一个邻近好目标传不回线性原权](https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction)（检验邻近目标的保证能否传回原点。）。
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows) → [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms)（在平方根附近的完整单元内展开原素数幂和。）。
 - [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（在每个原双低点控制剩余实部，即可达到冻结积分的门槛。）。
