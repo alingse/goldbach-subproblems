@@ -113,6 +113,8 @@
             detail:"对任意充分大的偶数 N，无需 GRH，每个偶平方自由 h≤log N 同时有足量不共用任何加数的陈氏配对，一项为素数，另一项为素数或半素数。",use:"若同一窗口的上端原本合计有足额真权，还能同时为正比例的步长保留足额真素数对。A 的预选等差数列给出每个充分大尺度的两簇全真素实例。",gap:"一般指定 N 的窗口仍可能缺少双素总权。八个起点的十步真素配额已独立逐行核对。",links:[["适用范围、匹配证明与最优配额",repo+"notes/disjoint-logarithmic-steps.md"],["80 组实际配对",repo+"examples/disjoint-log-step-pairs.tsv"]]},
           {id:"log-window-exceptions",parent:"logarithmic-step-menu",title:"单对数窗中有正比例好步长的起点有多少",status:"conditional",owner:"J 综合 A 的余弧估计与 I 的窗口二阶矩",
             detail:"取 H=⌊log X⌋。在题设 GRH 下，除 O(√X log²X) 个偶起点外，[X,2X] 中每个偶数 N 都有至少 cH 个合法 W≤H，仅用 N+W 的有序真素数配对权便达到该步长的公因数门槛。",use:"合计同一窗的余弧以后再对起点作均方，保留不同步长间的素数差。",gap:"任意点名的 N 仍可能例外。这是组内纸笔推论。",links:[["窗口均方与合法步长人数",repo+"notes/logarithmic-window-exceptions.md"]]},
+          {id:"log-window-local-starts",parent:"logarithmic-step-menu",title:"每个对数平方区间都有许多单对数窗达标的起点",status:"conditional",owner:"J 由 Goldston 的真素数加权定理与 I 的二阶矩推出",
+            detail:"在普通黎曼猜想下，每个长度为足够大常数倍 log² X 的区间中，至少固定正比例的偶起点，各有至少常数倍 log X 个合法步长 w≤log X。仅用上端的真素数权就能支付完整公因数修正。",use:"同一区间里还有正比例的偶数 T 满足 R(T)≥c T G(T)。从这些 T 出发，下端可以同时支付所有合法步长。",gap:"这两个结论都允许在给定区间里选起点。预先点名的偶数 N 是否在自己的单对数窗口达标，仍待证明。",links:[["Goldston 的三角权、窗口二阶矩与双重计数",repo+"notes/two-fixed-steps.md#每个对数平方区间里的单对数好起点"]]},
           {id:"log-window-major-arcs",parent:"logarithmic-step-menu",title:"任意对数窗中至多一个偶数缺少足额主弧",status:"proved",owner:"C 的固定差论证，J 接入对数窗",
             detail:"任给固定精度 η 和固定 A>0，每个充分大的偶数 N 的 [N,N+(log N)^A] 内，除至多一个偶数外，其余每端点的主弧均达到自身预计主项的 1−η 倍。这是无条件纸笔推论。",use:"在单对数窗的一批原合法上端只需去掉至多一人，再估同一批次弧的带符号总和。",gap:"主弧与次弧合计后的真素权在指定窗口仍需统一下界。",links:[["尖截、例外导子与次弧验收",repo+"notes/major-arcs-in-log-windows.md"]]},
           {id:"two-fixed-steps",parent:"pointwise-choice",title:"步长二和六能否覆盖同一个指定起点",status:"partial",owner:"A 给出特殊族，C、J 检验孤立点",

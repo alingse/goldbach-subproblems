@@ -52,3 +52,28 @@ $$
 A、I 的纸笔推导在 Dirichlet GRH 下覆盖 $H=\lceil C\log^2(2N)\rceil$。对每个足够大的偶数 $N$，至少 $c_0H$ 个合法 $W\le H$ 仅靠上端就满足 $R(N+W)\gg N G(\gcd(N,W))$。常数 $C$ 要足够大。计算的起点一直是原 $N$。在两条素数轴分别滑动半宽 $h=\lfloor H/2\rfloor$ 的窗，用固定同余条件剔除步长的小素平方因子。组内证明用 Prachar 的 GRH 方差界控制两轴的误差，给相对于乘积主项的预算 $O_M(\log N/\sqrt h+\log^2 N/h)$，其中 $M$ 是事先固定的有限筛模数。取足够大常数倍的对数平方可使误差小于主项，取对数一次方时该估计仍太大。Languasco 在额外的黎曼零点对相关估计下给出长度为足够大常数倍 $\log N$ 的区间保证含一个可表示为两素数之和的偶数；该结论本身只要求存在表示。[Prachar 方差界的来源与参数](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2A642B29431D84EB19FB1FD635998E51/S0008414X00019465a.pdf#page=1) · [Languasco，推论，第 94 页](https://www.research.unipd.it/bitstream/11577/122138/1/%5B4%5D.pdf#page=2)
 
 在事先选定的 $N=56693912375312$ 上，$W\le\log N$ 与 $W^{12}\le N$ 共同允许 $2,6,10,14$。只计较小素数在 $[8641N/8000000,8647N/8000000)$ 中的真对，按各自实际的 $NG(\gcd(N,W))/400000$ 验收，只有步长 10 达标。放宽到整个 $[1080N/10^6,1081N/10^6)$ 后，四个步长都达标。这里改变的是计入的较小素数范围，各目标和始终固定。[可选步长与逐项原权复算](../scripts/check_log_step_menu.py)
+
+## 每个对数平方区间里的单对数好起点
+
+假设黎曼 ζ 函数的 RH。存在绝对正常数 $C,a,b,c$。对每个充分大的 $X$，令 $K=\lceil C\log^2 X\rceil$、$h=\lfloor\log X\rfloor$。在每个区间 $[X,X+K]$ 中，至少有 $aK$ 个偶起点 $n$，每个都有至少 $bh$ 个偶平方自由步长 $2\le w\le h$ 满足
+
+$$
+R(n+w)\ge c\,n\,G(\gcd(n,w)),\qquad w^{12}\le n.
+$$
+
+此外，在每个这样的区间，至少有常数倍 $K$ 个偶数 $T$ 满足 $R(T)\gg T G(T)$。若取这些 $T$ 本身为起点，下端的真素数权就能同时支付父题每个合法步长的下界。这两批起点均在指定的区间内选出。给定某个 $n$ 时，其单对数窗口仍可能例外。下面是经典加权定理与项目二阶矩的纸笔推论。[Goldston 定理及式 (4)–(6)](https://doi.org/10.1017/S001708950000937X) · [单个指定起点的待证估计](reflected-logarithmic-window.md)
+
+取最接近区间中点的整数 $Y$ 及 $k=\lfloor K/4\rfloor$。Goldston 对有序真素数对的三角和给出
+
+$$
+\left|\sum_{|j|\le k}(k-|j|)R(Y+j)-Yk^2\right|
+\le J(Y,k)+O(kY)+o(k^2Y).
+$$
+
+普通 RH 下，Selberg 的均方估计给 $J(Y,k)\ll Yk\log^2Y$。取充分大的固定 $C$，误差至多为主项的一半。奇数 $T$ 的表示只能用到素数 2，故 $R(T)\ll\log X$。除去这些项，再用三角权至多为 $k$，得到中段 $|T-Y|\le k$ 的偶数满足 $\sum_T R(T)\gg XK$。[Goldston 原文，第 286 页](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F73ED944781B38B244B14ADD72AD7B24/S001708950000937Xa.pdf#page=2)
+
+二根上筛给每个偶数 $T$ 的 $R(T)\ll XG(T)$。在整个区间都有 $\sum_T G(T)^2\ll K+(\log\log X)^2\ll K$。确实，把 $T$ 的素因子在 $\log X$ 截断，其上各因子的乘积一致有界。展开截断后的 $G(T)^2$，每个平方自由除数 $d$ 至多命中 $K/d+1$ 次。系数为乘法函数 $b$，其中 $b(p)=(p/(p-1))^2-1$，于是 $\sum_d b(d)/d\ll1$，而取整误差至多 $\prod_{p\le\log X}(1+b(p))\ll(\log\log X)^2$。[项目的窗口二阶矩推导](reflected-logarithmic-window.md#单对数长度允许直接扣掉大素数平方)
+
+因 $\sum_T G(T)\ll K$，删去 $R(T)<\varepsilon XG(T)$ 的偶数最多花 $O(\varepsilon XK)$。取 $\varepsilon>0$ 足够小，余下的集合 $Q$ 仍承担 $\gg XK$ 的真权。由 $\sum_T R(T)^2\ll X^2 K$ 和柯西不等式，$|Q|\gg K$。每个 $T\in Q$ 都满足上述下端结论，因为 $G(\gcd(T,w))\le G(T)$。
+
+最后，对每个 $T\in Q$ 逐个取 $2\le w\le h$ 中的偶平方自由数，写成 $n=T-w$。这些步长有 $(2/\pi^2+o(1))h$ 个。中段留出的边距使 $n$ 始终在原区间内，且 $\gcd(n,w)=\gcd(T,w)$。这样得到 $\gg Kh$ 个不同的 $(n,w)$，每个 $n$ 最多出现 $h$ 次，因而至少常数倍 $K$ 个起点各有常数倍 $h$ 个足额上端。

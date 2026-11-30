@@ -49,6 +49,7 @@ flowchart LR
   n_logarithmic_step_menu["部分交付 · 任意起点在 N 加一个对数以内能否找到好步长"]:::partial
   n_disjoint_logarithmic_steps["部分交付 · 对数窗的不同步长能否各用不同的加数"]:::partial
   n_log_window_exceptions["条件推论 · 单对数窗中有正比例好步长的起点有多少"]:::conditional
+  n_log_window_local_starts["条件推论 · 每个对数平方区间都有许多单对数窗达标的起点"]:::conditional
   n_log_window_major_arcs["已证 · 任意对数窗中至多一个偶数缺少足额主弧"]:::proved
   n_two_fixed_steps["部分交付 · 步长二和六能否覆盖同一个指定起点"]:::partial
   n_short_progression_two_tables["条件推论 · 短等差数列中超过 22% 的起点在两张表同时达标"]:::conditional
@@ -84,6 +85,7 @@ flowchart LR
   n_pointwise_choice --- n_logarithmic_step_menu
   n_logarithmic_step_menu --- n_disjoint_logarithmic_steps
   n_logarithmic_step_menu --- n_log_window_exceptions
+  n_logarithmic_step_menu --- n_log_window_local_starts
   n_logarithmic_step_menu --- n_log_window_major_arcs
   n_pointwise_choice --- n_two_fixed_steps
   n_fifth_prime_position --- n_short_progression_two_tables
@@ -146,6 +148,7 @@ flowchart LR
   click n_logarithmic_step_menu "https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu"
   click n_disjoint_logarithmic_steps "https://alingse.github.io/goldbach-subproblems/#proof-disjoint-logarithmic-steps"
   click n_log_window_exceptions "https://alingse.github.io/goldbach-subproblems/#proof-log-window-exceptions"
+  click n_log_window_local_starts "https://alingse.github.io/goldbach-subproblems/#proof-log-window-local-starts"
   click n_log_window_major_arcs "https://alingse.github.io/goldbach-subproblems/#proof-log-window-major-arcs"
   click n_two_fixed_steps "https://alingse.github.io/goldbach-subproblems/#proof-two-fixed-steps"
   click n_short_progression_two_tables "https://alingse.github.io/goldbach-subproblems/#proof-short-progression-two-tables"
@@ -191,6 +194,7 @@ flowchart LR
 - [任意起点在 N 加一个对数以内能否找到好步长](https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu)
 - [对数窗的不同步长能否各用不同的加数](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-logarithmic-steps)
 - [单对数窗中有正比例好步长的起点有多少](https://alingse.github.io/goldbach-subproblems/#proof-log-window-exceptions)
+- [每个对数平方区间都有许多单对数窗达标的起点](https://alingse.github.io/goldbach-subproblems/#proof-log-window-local-starts)
 - [任意对数窗中至多一个偶数缺少足额主弧](https://alingse.github.io/goldbach-subproblems/#proof-log-window-major-arcs)
 - [步长二和六能否覆盖同一个指定起点](https://alingse.github.io/goldbach-subproblems/#proof-two-fixed-steps)
 - [短等差数列中超过 22% 的起点在两张表同时达标](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-two-tables)
