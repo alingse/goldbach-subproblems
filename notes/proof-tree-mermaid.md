@@ -59,6 +59,7 @@ flowchart LR
   n_occupied_four_rows["部分交付 · 两轴占位后的四行分组能认证多少真对"]:::partial
   n_cubic_signed_windows["条件推论 · 三次起点附近每个偶数的带符号净权"]:::conditional
   n_cubic_progression_windows["条件推论 · 每条指定参数余类里各有多少三次好窗"]:::conditional
+  n_steps_no_uniform_transfer["已证 · 在同一原起点，步长二和六能互相保证多少完整真权"]:::proved
   n_primorial_step_comparison["条件推论 · 固定一个起点，换合法步长还剩多少真权"]:::conditional
   n_twelfth_power_windows["条件推论 · 十二次幂附近的整段偶数同时满足真权渐近式"]:::conditional
   n_fixed_start_wheel_steps["已证 · 2.1 · 固定每个起点，几乎所有合法步长的上端各自达标"]:::proved
@@ -85,6 +86,7 @@ flowchart LR
   n_pointwise_choice --- n_occupied_four_rows
   n_pointwise_choice --- n_cubic_signed_windows
   n_cubic_signed_windows --- n_cubic_progression_windows
+  n_primorial_step_comparison --- n_steps_no_uniform_transfer
   n_pointwise_choice --- n_primorial_step_comparison
   n_pointwise_choice --- n_twelfth_power_windows
   n_pointwise_choice --- n_fixed_start_wheel_steps
@@ -111,6 +113,7 @@ flowchart LR
   n_occupied_four_rows -. 同一原端点的共同候选窗若有足够的覆盖率，扣去误报后可保证真素数对。 .-> n_pointwise_choice
   n_physical_window_hit_moments -. 真正命中短窗的原成员和有四人组证书的原成员在同一下标上计交。 .-> n_occupied_four_rows
   n_short_progression_four_groups -. 同一进程中这些好起点自身的下端足以支付所有合法步长。 .-> n_pointwise_choice
+  n_steps_no_uniform_transfer -. 换步长时保留原下端，并在新上端单独验证；完整两端真权之间没有普遍的固定比例。 .-> n_upper_endpoint_dominance
   n_short_progression_four_groups -. 把短进程的两轴素数方差用于 N+2，并在两端固定同一个更短的首素区间。 .-> n_upper_endpoint_dominance
   n_upper_endpoint_dominance -. 在构造的进程中，这些起点只凭 N+2 在窄带中的真素权就达到步长二的门槛。 .-> n_pointwise_choice
   n_four_position_patterns -. 图样种数给原四人下界方案的必要条件。 .-> n_occupied_four_rows
@@ -132,6 +135,7 @@ flowchart LR
   click n_occupied_four_rows "https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows"
   click n_cubic_signed_windows "https://alingse.github.io/goldbach-subproblems/#proof-cubic-signed-windows"
   click n_cubic_progression_windows "https://alingse.github.io/goldbach-subproblems/#proof-cubic-progression-windows"
+  click n_steps_no_uniform_transfer "https://alingse.github.io/goldbach-subproblems/#proof-steps-no-uniform-transfer"
   click n_primorial_step_comparison "https://alingse.github.io/goldbach-subproblems/#proof-primorial-step-comparison"
   click n_twelfth_power_windows "https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows"
   click n_fixed_start_wheel_steps "https://alingse.github.io/goldbach-subproblems/#proof-fixed-start-wheel-steps"
@@ -168,6 +172,7 @@ flowchart LR
 - [两轴占位后的四行分组能认证多少真对](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows)
 - [三次起点附近每个偶数的带符号净权](https://alingse.github.io/goldbach-subproblems/#proof-cubic-signed-windows)
 - [每条指定参数余类里各有多少三次好窗](https://alingse.github.io/goldbach-subproblems/#proof-cubic-progression-windows)
+- [在同一原起点，步长二和六能互相保证多少完整真权](https://alingse.github.io/goldbach-subproblems/#proof-steps-no-uniform-transfer)
 - [固定一个起点，换合法步长还剩多少真权](https://alingse.github.io/goldbach-subproblems/#proof-primorial-step-comparison)
 - [十二次幂附近的整段偶数同时满足真权渐近式](https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows)
 - [2.1 · 固定每个起点，几乎所有合法步长的上端各自达标](https://alingse.github.io/goldbach-subproblems/#proof-fixed-start-wheel-steps)
@@ -319,6 +324,7 @@ flowchart LR
 flowchart LR
   n_candidates["从同一候选表中分出真素数与半素数"]:::branch
   n_candidate_floor["部分交付 · 第 49 项 · 从两个中央候选表中保住真素配对"]:::partial
+  n_remote_prime_differences["部分交付 · 两个远素数的非零差能辨识多少原候选"]:::partial
   n_crossed_prime_margins["已证 · 49.1 · 两侧分组不同，能保证多少双素行"]:::proved
   n_disjoint_physical_credit["条件推论 · 49.2 · 在同一原点合计中央、外段和预留窄带的真权"]:::conditional
   n_midpoint_mixed_semiprimes["待证 · 中点两侧的半素数能补回多少重复扣除的行"]:::open
@@ -334,6 +340,7 @@ flowchart LR
   n_quotient_colors["部分交付 · 第 40 项 · 完整乘积符号的节省等于两组较小权的两倍"]:::partial
   n_single_quotient["部分交付 · 第 44 项 · 用同一整数商的费马检验扣去半素误报"]:::partial
   n_candidates --- n_candidate_floor
+  n_candidate_floor --- n_remote_prime_differences
   n_candidate_floor --- n_crossed_prime_margins
   n_candidate_floor --- n_disjoint_physical_credit
   n_disjoint_physical_credit --- n_midpoint_mixed_semiprimes
@@ -349,8 +356,10 @@ flowchart LR
   n_tag_parity --- n_quotient_colors
   n_tag_parity --- n_single_quotient
   n_crossed_prime_margins -. 在同一候选行集内用交叉分组算人数，再乘该处的有序真权下界。 .-> n_disjoint_physical_credit
+  n_remote_prime_differences -. 按不重的原位置扣除近平衡半素数误报后，可将检测分数的下界换成双素人数。 .-> n_candidate_floor
   click n_candidates "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-candidates"
   click n_candidate_floor "https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor"
+  click n_remote_prime_differences "https://alingse.github.io/goldbach-subproblems/#proof-remote-prime-differences"
   click n_crossed_prime_margins "https://alingse.github.io/goldbach-subproblems/#proof-crossed-prime-margins"
   click n_disjoint_physical_credit "https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit"
   click n_midpoint_mixed_semiprimes "https://alingse.github.io/goldbach-subproblems/#proof-midpoint-mixed-semiprimes"
@@ -376,6 +385,7 @@ flowchart LR
 在交互图查看本支各命题的适用范围和证明。
 
 - [第 49 项 · 从两个中央候选表中保住真素配对](https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor)
+- [两个远素数的非零差能辨识多少原候选](https://alingse.github.io/goldbach-subproblems/#proof-remote-prime-differences)
 - [49.1 · 两侧分组不同，能保证多少双素行](https://alingse.github.io/goldbach-subproblems/#proof-crossed-prime-margins)
 - [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit)
 - [中点两侧的半素数能补回多少重复扣除的行](https://alingse.github.io/goldbach-subproblems/#proof-midpoint-mixed-semiprimes)
@@ -582,6 +592,8 @@ flowchart LR
 - [旧整数名单上还容许多少双低起点](https://alingse.github.io/goldbach-subproblems/#proof-sidon-window-exceptions) → [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)（在原先构造的同一份整数名单上，任何混合不足与真实双低的交集都受新的双低人数上界约束。）。
 - [同一人的物理短窗和四人组能否同时过线](https://alingse.github.io/goldbach-subproblems/#proof-physical-window-hit-moments) → [两轴占位后的四行分组能认证多少真对](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows)（真正命中短窗的原成员和有四人组证书的原成员在同一下标上计交。）。
 - [每条短进程中有多少原起点能过门](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-four-groups) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（同一进程中这些好起点自身的下端足以支付所有合法步长。）。
+- [在同一原起点，步长二和六能互相保证多少完整真权](https://alingse.github.io/goldbach-subproblems/#proof-steps-no-uniform-transfer) → [同一窄带内，下端不足时有多少上端能达标](https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance)（换步长时保留原下端，并在新上端单独验证；完整两端真权之间没有普遍的固定比例。）。
+- [两个远素数的非零差能辨识多少原候选](https://alingse.github.io/goldbach-subproblems/#proof-remote-prime-differences) → [第 49 项 · 从两个中央候选表中保住真素配对](https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor)（按不重的原位置扣除近平衡半素数误报后，可将检测分数的下界换成双素人数。）。
 - [每条短进程中有多少原起点能过门](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-four-groups) → [同一窄带内，下端不足时有多少上端能达标](https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance)（把短进程的两轴素数方差用于 N+2，并在两端固定同一个更短的首素区间。）。
 - [同一窄带内，下端不足时有多少上端能达标](https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（在构造的进程中，这些起点只凭 N+2 在窄带中的真素权就达到步长二的门槛。）。
 - [同一窄带内，下端不足时有多少上端能达标](https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance) → [下端完整真权不足的名单中，哪些原上端能补足](https://alingse.github.io/goldbach-subproblems/#proof-lower-list-shift-leakage)（若实际下端名单的每个短窗均在构造范围内，可将这些窗口的上端达标比例代入计数引理。）。

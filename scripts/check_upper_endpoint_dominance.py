@@ -55,6 +55,12 @@ def ratio_text(lower, upper):
     return f"[{(unit * lower).__floor__()}/{unit}, {(unit * upper).__ceil__()}/{unit}]"
 
 
+def below_four_thirds(weight, endpoint):
+    threshold = 4 * endpoint * SCALE**2
+    assert 3 * weight[1] < threshold or 3 * weight[0] > threshold
+    return 3 * weight[1] < threshold
+
+
 def check(z, power, show_rows):
     wheel = prod(p for p in range(8, z + 1) if all(p % d for d in range(2, p)))
     a = 10 * pow(wheel, -1, 210) % 210
@@ -76,10 +82,16 @@ def check(z, power, show_rows):
     ratios = [[], []]
     upper_residue_pass = lower_full_strip_pass = upper_wins = 0
     rescued = []
+    full_lower_under = []
+    full_upper_over = []
     for j, n in enumerate(targets):
         assert n % 210 == 8 and (n + 2) % wheel == 0 and 2**12 <= n
         low = endpoint_weights(n, band(n), primes, flags)
         high = endpoint_weights(n + 2, band(n), primes, flags)
+        if below_four_thirds(low[0], n):
+            full_lower_under.append(j)
+        if not below_four_thirds(high[0], n + 2):
+            full_upper_over.append(j)
         contracted_low = strip_weights(n, heads, flags)
         contracted_high = strip_weights(n + 2, heads, flags)
         upper_class = strip_weights(n + 2, heads, flags, 23)
@@ -110,6 +122,9 @@ def check(z, power, show_rows):
     print("contracted strip: lower all classes, upper class 23 at parent gate",
           lower_full_strip_pass, upper_residue_pass, "of 32")
     print("contracted: upper wins", upper_wins, "upper alone while lower below", rescued)
+    joint = sorted(set(full_lower_under).intersection(full_upper_over))
+    print("full four-thirds test: lower below, upper above, both on same j",
+          len(full_lower_under), len(full_upper_over), len(joint), joint)
     for label, rows in zip(("full", "common strip"), ratios):
         weakest = min(range(len(rows)), key=lambda j: rows[j][0])
         assert all(j == weakest or rows[weakest][1] < rows[j][0] for j in range(len(rows)))
