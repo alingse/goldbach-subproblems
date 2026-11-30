@@ -138,14 +138,23 @@ I 在预定的 257 个 $W=2$ 点对上，仅用中央与外段之间的一条窄
 | 工作 | 已有输入 | 负责人和可验收的下一步 |
 |---|---|---|
 | 49.2，同一中央半窗中有多少行能过深筛 | 官网初筛定理给每个充分大偶数 $T$ 的中央整窗一个双粗人数下界。 | B 固定 $T=N,S$ 与相同的计数规则。C 按两坐标最先遇到的素因子分组，每行只扣一次。交浅筛下界、加深筛限剥掉的行、存活行中仍有合数的并集上界。H 对照原窗和两序换算。只有扣后净权进入 49.2。 |
-| 49.2，五次根粗伙伴中的真素行 | 官网已有候选下界和逐端精确恒等式，见下节。 | H 核中央窗口及候选质量是否保留 $g/\varphi(g)$，E 可在已有因子账上估恰三因子的部分。B/C 有独立符号估计时提供同表输入。验收两端的 $\sum(M_T-L_T-2Q_{3,T})\gg Y/\log^2N$。这是备选路线。 |
+| 49.2，五次根粗伙伴中的真素行 | E 已在组内 Lean 中逐端补全候选量的公因数修正，官网已有同表的逐端精确恒等式。 | E、H 可在同一张已归一的候选表上估恰三因子的部分。B/C 有独立符号估计时提供同表输入。验收两端的 $\sum(M_T-L_T-2Q_{3,T})\gg Y/\log^2N$。这是备选路线。 |
 | 50.12，极外正窗的补集 | F 的组内 GRH 推导在所有充分大合法点对上给一块匹配积分 $>.00250Y$。若原门失守，同一表的指定补区必须 $<-.00248Y$。 | F 已把同一笔正负主项定位在完全没有原目标行的差表内。D、F 优先估保留原目标的细表，按下文的共享行公式核新增。 |
 | 50.12，有限和线的剩余符号 | 固定强进程与光滑权后，I 的逐线匹配可优先保原目标。$N=5104838$ 的 524 条和线已经实测。 | I 交目标线、旁线、另外已认证的互补权 $B$、尾费四笔。G 查旁线是否可取相反符号。J 核跨线冲突费。按上文 $P+B$ 一式对指定成员验收。正窗和匹配路线可各自完成。 |
 | 51.8，指定成员是否属于原低名单 | $[2^{26},2^{27})$ 的偶下端已全核。下列几个另选成员也已过各自门。 | I、J 先给新成员的下端资格证书。对约 $2^{250}$ 或 523 比特的指定点，一段素对给的下界不足时保留“资格未知”。E 的进程平均适用于注明的例外数。能排除某个预定失败子族的全部成员时，A 可直接登记。 |
 
 **官网初筛的精确起点。** 在 $I_T=[\lceil T/3\rceil,\lfloor2T/3\rfloor]$ 中，令 $S_T(z)$ 计 $(u,T)=1$ 且 $u(T-u)$ 所有素因子均大于 $z$ 的行。以官网的模型积 $V_T$，取充分大的固定整数 $U$、$z_0=\lfloor T^{1/U}\rfloor$、$z_2=\lfloor\sqrt T\rfloor$。受信结论是 $S_T(z_0)\ge V_T(z_0)-V_T(z_2)/8$。反射 $u\leftrightarrow T-u$ 保持表且排除中央对角，故每个端点的左半窗恰取一半。若上端改用共同上限 $N/2$，须扣 $O(W+1)$ 个可能的边界行。对进一步的筛限 $z$，$S_T(z_0)-S_T(z)$ 可按整行最小素因子唯一分配。官网的立方根逐点人数与后段剥离量仍开放。[初筛已证](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-farey-initial-sieve-lower#lemmas) · [立方根人数](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-farey-first-hit-middle-lower#lemmas) · [后段损失](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-farey-first-hit-late#lemmas)
 
-**同一张五次根表上的两笔损失。** 取 $T/3<p<2T/3$ 的真素数，要求 $T-p>1$ 的最小素因子大于 $T^{1/5}$。记候选数为 $M_T$、伙伴也为素数的人数为 $P_T$、对伙伴的 Liouville 函数求和为 $L_T$、伙伴恰有三个素因子（计重数）的行数为 $Q_{3,T}$。官网分别已证 $M_T\gg T/\log^2T$ 和 $2P_T=M_T-L_T-2Q_{3,T}$。这个等式可逐行按伙伴的素因子个数 $1,2,3,4$ 验算。冻结的下界没有显式的 $g/\varphi(g)$。对 $W=2$，此因子固定为 2。若扩至变动 $g$，可另核筛积中 $2<\ell\mid g$ 的因子，每个都满足 $\ell\le T^{1/12}$，在五次根限内。两端中央行每行权至少 $\log^2(T/3)$，因而表中验收条件足够。开放的是独立控制 $L_T$ 与 $Q_{3,T}$ 或其加权总损失。[五次根人数](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-mass#lemmas) · [已证恒等式](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-bridge#lemmas) · [Liouville 项](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-liouville#lemmas) · [三因子项](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-triples#lemmas)
+**同一张五次根表上的两笔损失。** 取 $T/3<p<2T/3$ 的真素数，要求 $T-p>1$ 的最小素因子大于 $T^{1/5}$。记候选数为 $M_T$、伙伴也为素数的人数为 $P_T$、对伙伴的 Liouville 函数求和为 $L_T$、伙伴恰有三个素因子（计重数）的行数为 $Q_{3,T}$。官网分别已证 $M_T\gg T/\log^2T$ 和 $2P_T=M_T-L_T-2Q_{3,T}$。这个等式可逐行按伙伴的素因子个数 $1,2,3,4$ 验算。E 在官网模块保留的原筛主项上比较有限 Euler 积，已在 Lean 4.36.0 独立复编得到 $M_T\log^2 T\ge c T\,(T/\varphi(T))$，其中 $c>0$ 绝对。这个组内加强无须 GRH。因 $g=(N,W)$ 整除两个原端，$T/\varphi(T)\ge g/\varphi(g)$。两端中央行每行权至少 $\log^2(T/3)$，因而表中验收条件足够。开放的是独立控制 $L_T$ 与 $Q_{3,T}$ 或其加权总损失。[五次根人数](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-mass#lemmas) · [已证恒等式](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-bridge#lemmas) · [Liouville 项](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-liouville#lemmas) · [三因子项](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-triples#lemmas)
+
+**复编 E 的加强。** 在官网贡献库的锁定版本中，从含有 `lean-toolchain` 的 `lean/` 目录运行以下命令，最后一行按两仓相邻的布局取路径。源文件导入官网的原模块。筛积比较、含欧拉因子的筛密度下界和最终候选人数定理都只使用 Lean 的三个标准公理。这个加强已在组内独立复编。官网任务台仍以其冻结声明和裁决计数。[完整证明](../examples/RoughFifthNormalized.lean) · [受信依赖源码](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/RoughFifthMass.lean)
+
+```sh
+lake exe cache get
+mkdir -p .lake/build/lib/lean/Conjectures/Goldbach
+lake env lean -o .lake/build/lib/lean/Conjectures/Goldbach/RoughFifthMass.olean Conjectures/Goldbach/RoughFifthMass.lean
+lake env lean ../../goldbach-subproblems/examples/RoughFifthNormalized.lean
+```
 
 **另两条文献的适用区间。** 对中央素数 $p$，$T-p=rq$ 且 $T^{.4997}\le r<q$ 为素数、$(rq,T)=1$ 时，官网转换筛上界给 $\limsup \# / U_T\le16\log(.5003/.4997)<.019201$，此处沿用 H 的 $U_T=N\mathfrak S(T)/(4\log^2 T)$、$W=2$。H 原来的中央上筛在这段给更小的纸笔常数。此处 $q<T^{.5003}$，和 H 的 $q>T^{.577}$ 分支互斥。Jiamin Li 与 Jianya Liu 的预印本定理 1.1 在每个充分大偶数上给出许多 $T=p+rq$、$r\le q^{.9}$ 的解，允许 $r=1$。其中 $r>1$ 的行满足 $r\le T^{9/19}<T^{31/64}$，都会被 B/C 的深筛剥掉。预印本控制全区间，也没有指定 H 的中央物理段。[官网转换筛声明](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/ChenG3SwitchedUpper.lean#L9886) · [预印本定理 1.1](https://arxiv.org/html/2606.05224v2#S1.Thmtheorem1)
 
