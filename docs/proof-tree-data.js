@@ -66,6 +66,7 @@
       ["four-position-patterns", "occupied-four-rows", "图样种数给原四人下界方案的必要条件。"],
       ["cross-endpoint-factor-rectangles", "wheel-six-margins", "跨端回收只有低阶，原端仍须独立支付合数损失。"],
       ["fifth-prime-position", "pointwise-choice", "逐指定起点控制原位置命中与对照之比，能覆盖固定步长 6。"],
+      ["short-progression-four-groups", "short-progression-two-tables", "两端共用短等差数列上的同一份三角权，由原两端的真素数对估计两张表同时达标的比例。"],
       ["anchor-shared-primes", "joint-mixed-residual", "原处亏损会迫使同一批邻点的两列共享读数同时偏低。"],
       ["primorial-step-comparison", "pointwise-choice", "同一好下标右窗内的各偶端都有原窄带真权，窗口包含这个下标的所有合法步长。"],
       ["twelfth-power-windows", "pointwise-choice", "几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。"],
@@ -100,6 +101,8 @@
         nodes: [
           {id:"fifth-prime-position", parent:"pointwise-choice", title:"五个位置中，真素数能否落在原来那一处", status:"partial", owner:"A，C 复核平均式",
             detail:"W=6 时，对照人数逐点有下界。每个偶数模 30 类中，在密度一的起点上，两端原位置去重人数至少约为对照的 1.85023 倍。W=2、N 模 210 余 8 时，单看上端可保 0.93093 倍。两项均无须 GRH。", use:"若同一指定点的原位置命中人数超过对照人数的统一正比例，即可得到该步长的父题量级。", gap:"在同一行辅助 z 为素的中央表中，尚须逐个起点证明扣去半素数后保有对照数除以 log N 的固定正比例。", links:[["局部常数、二阶矩与步长二",repo+"notes/fifth-prime-position.md"]]},
+          {id:"short-progression-two-tables",parent:"fifth-prime-position",title:"短等差数列中至少 2/13 的起点在两张表同时达标",status:"conditional",owner:"A、H 推导，B 改进比例，J 复算常数",
+            detail:"在 Dirichlet GRH 下，取充分大的 M≡2 (mod 30)，公差 q 是 30 的正倍数且 q≤M^(1/12)。从 M 起取 2⌈C log² M⌉ 项，C 为充分大常数。组内纸笔推导给出，至少 2/13 的原起点在两张表各有超过 1/20 的真素份额。",use:"每个达标起点 N 的原两端 N 与 N+6 真素数配对总权有常数倍 N 的下界。",gap:"在预先指定的 N 上，仍缺同一行 z 为素的表中 E′≤0.95C′ 的逐点上界。",links:[["两张表、比例常数与有限复算",repo+"notes/fifth-prime-position.md#一个短等差数列中同时通过两张表的人数"]]},
           {id:"upper-endpoint-dominance",parent:"pointwise-choice",title:"同一窄带内，下端不足时有多少上端能达标",status:"conditional",owner:"J 推导，H 复核",
             detail:"W=2、N 模 210 余 8。在特意让 N+2 含许多小素因子的短进程中，固定一个首素区间。GRH 下充分大时，每个下端的带内真权都低于父门，超过 24.5% 的起点由同带上端单独过门。",use:"有限名单有 5 个起点在同带补足。改用完整权 4/3 测试线，64 个起点中有 37 个下端低于线、上端高于线。",gap:"完整下端还可由带外的素数对达标。对预先点名的单个下标仍缺下界。",links:[["纸笔推导与三个范围的有限表",repo+"notes/upper-endpoint-dominance.md"],["整数复算",repo+"scripts/check_upper_endpoint_dominance.py"]]},
           {id:"pointwise-choice",title:"直接真素下界或两份余弧下界，逐对任选其一",status:"conditional",owner:"A、B、F",
