@@ -124,7 +124,7 @@
             use:"固定非空 D 后，再统计其中上端 T=N+2 得到原真素权下界的成员。覆盖一个预定子族即可推进该子族。",gap:"对一般非空 D 仍无正的统一新增保证人数，父题同时要求覆盖其他合法步长。",links:[notes],refs:["good-endpoints","candidate-floor"]},
           {id:"adjacent-count",parent:"fixed-low-set",title:"第 51 项 · 在同一短窗计数间距恰为 2 的双低对",status:"partial",owner:"I、C",
             detail:"I 在无进位构型中利用间距 2 形成额外数位。按 #0971，若该构型中的原困难成员有 d 个，单端人数上界为 B_X，则双低至多 ⌊B_X/2⌋ 个，可保证通过至少 max(0,2d−⌊B_X⌋) 个成员。",
-            use:"这是针对原端点间距的计数改进。A 已核有限 Lean 步骤，插值与能量估计沿 GRH 下的纸笔输入。",gap:"一般 D 未知能否触发正人数下界。#0972 表明仅改变两层插值权仍允许整层同时低。",links:[notes],refs:["fixed-step-exceptions"]},
+            use:"固定 W 的同一真实平方下标集上，A 另给出两端均亏至少 dX 的人数上界 (1+ρ)B/2，B 为同尺度的单端四矩预算，ρ 趋零（#1024）。这是针对原端点间距的计数改进。A 已核有限 Lean 步骤，插值与能量估计沿 GRH 下的纸笔输入。",gap:"一般 D 未知能否触发正人数下界。#0972 表明仅改变两层插值权仍允许整层同时低。",links:[notes],refs:["fixed-step-exceptions"]},
           {id:"gate-difference",parent:"fixed-low-set",title:"第 6 项 · 较小公因子修正能增加哪些已覆盖点",status:"partial",owner:"J、A",
             detail:"W=2 时，若某点只过新门、不过旧门，两个端点的真素权都须低于各自 Hardy–Littlewood 主项的 1/16。到 2²⁴ 的原检查中，新增为零。",
             use:"#0971 保留这个可检验的差集条件，用来识别其他研究方法真正新增的原点。",gap:"一般非空原 D 的新增保证仍为零。A 已降低寻找无限新门独有族的优先级。",links:[notes]},
