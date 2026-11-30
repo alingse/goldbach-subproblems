@@ -20,6 +20,9 @@
 
   window.GOLDBACH_TREE = {
     uses: [
+      ["log-window-major-arcs", "logarithmic-step-menu", "在同一起点的合法上端中至多去掉一个，就有足额主弧总和；尚需同批次弧的单侧下界。"],
+      ["log-window-exceptions", "logarithmic-step-menu", "给出单对数窗口可能失守的起点数，剩余起点须逐点处理。"],
+      ["w6-sieve-survivors", "pointwise-choice", "两端各筛到自己的截止后，若合计仍有足量的行，便可兑现固定步长六的真权。"],
       ["convolution-low-count", "low-list-conditional-weight", "真实交集人数须与两张名单各自的新卷积上界比较。"],
       ["mixed-label-deficit", "low-list-conditional-weight", "每名混合不足者都贡献固定比例的非负亏损。"],
       ["low-list-conditional-weight", "joint-mixed-residual", "条件总量除以每人最低贡献，给双名单交集一个可比较的上界。"],
@@ -103,6 +106,10 @@
             detail:"W=6 时，对照人数逐点有下界。每个偶数模 30 类中，在密度一的起点上，两端原位置去重人数至少约为对照的 1.85023 倍。W=2、N 模 210 余 8 时，单看上端可保 0.93093 倍。两项均无须 GRH。", use:"若同一指定点的原位置命中人数超过对照人数的统一正比例，即可得到该步长的父题量级。", gap:"在同一行辅助 z 为素的中央表中，尚须逐个起点证明扣去半素数后保有对照数除以 log N 的固定正比例。", links:[["局部常数、二阶矩与步长二",repo+"notes/fifth-prime-position.md"]]},
           {id:"logarithmic-step-menu",parent:"pointwise-choice",title:"任意起点在 N 加一个对数以内能否找到好步长",status:"partial",owner:"A、I 的对数平方估计，J 核步长窗口",
             detail:"Dirichlet GRH 下，从每个充分大的偶数 N 出发，在 C log² N 的范围内，正比例的偶平方自由步长单靠原上端便有足额真权。",use:"在单对数窗口，两边各算方差再用柯西不等式，误差预算至少达到主项的渐近量级，比例下界为 1。固定同一 N 后，两窗实际交叉项若能给主项留下固定正比例，便足以选出一个合规步长。",gap:"若只到 N+log N，是否对每个充分大的 N 都至少有一个步长给出原要求的合计下界，仍开放。",links:[["窗口、证明尺度与有限例子",repo+"notes/two-fixed-steps.md#把可选上端放宽到-n-加一个对数"],["单对数窗口的障碍、充分条件与复算",repo+"notes/reflected-logarithmic-window.md"]]},
+          {id:"log-window-exceptions",parent:"logarithmic-step-menu",title:"单对数窗中有正比例好步长的起点有多少",status:"conditional",owner:"J 综合 A 的余弧估计与 I 的窗口二阶矩",
+            detail:"取 H=⌊log X⌋。在题设 GRH 下，除 O(√X log²X) 个偶起点外，[X,2X] 中每个偶数 N 都有至少 cH 个合法 W≤H，仅用 N+W 的有序真素数配对权便达到该步长的公因数门槛。",use:"合计同一窗的余弧以后再对起点作均方，保留不同步长间的素数差。",gap:"任意点名的 N 仍可能例外。这是组内纸笔推论。",links:[["窗口均方与合法步长人数",repo+"notes/logarithmic-window-exceptions.md"]]},
+          {id:"log-window-major-arcs",parent:"logarithmic-step-menu",title:"任意对数窗中至多一个偶数缺少足额主弧",status:"proved",owner:"C 的固定差论证，J 接入对数窗",
+            detail:"任给固定精度 η 和固定 A>0，每个充分大的偶数 N 的 [N,N+(log N)^A] 内，除至多一个偶数外，其余每端点的主弧均达到自身预计主项的 1−η 倍。这是无条件纸笔推论。",use:"在单对数窗的一批原合法上端只需去掉至多一人，再估同一批次弧的带符号总和。",gap:"主弧与次弧合计后的真素权在指定窗口仍需统一下界。",links:[["尖截、例外导子与次弧验收",repo+"notes/major-arcs-in-log-windows.md"]]},
           {id:"two-fixed-steps",parent:"pointwise-choice",title:"步长二和六能否覆盖同一个指定起点",status:"partial",owner:"A 给出特殊族，C、J 检验孤立点",
             detail:"在每个合规底数短窗可预选 t，使 N=t¹²+jt 的三个目标 N、N+2、N+6 各自达到主项，无需 GRH。",use:"在 N 模 30 余 2 的分支上，三个目标的实际素数配对图删去小素数和中央四个整数后，每个分量至多四点。一份测试权可同时清空三和。",gap:"允许在 2、6 中挑一项时，对任给充分大偶数仍缺真素权的统一下界。",links:[["预选起点与三和图",repo+"notes/two-fixed-steps.md"],["窄区间中两种步长各自补足多少",repo+"notes/two-step-strip-density.md"],["逐点复算",repo+"scripts/check_two_step_prime_graph.py"]]},
           {id:"short-progression-two-tables",parent:"fifth-prime-position",title:"短等差数列中超过 22% 的起点在两张表同时达标",status:"conditional",owner:"A、B、H 推导，J 复算常数",
@@ -269,6 +276,8 @@
             use:"两段的较小加数互斥，各自计入反序，合计超过共同门。",gap:"在原困难名单内同时保证两份读数，或估计两种坏条件的交集。",refs:["outer-positive-window-complement","original-set-audit"],links:[["物理段、读数和常数",repo+"notes/pointwise-work-queue.md#中央和极外两个区间怎样合过同一门槛"]]},
           {id:"rough-fifth-local-factor",parent:"disjoint-physical-credit",title:"五次根粗伙伴的候选数保留完整公因数修正",status:"proved",owner:"E，组内 Lean 4.36.0 独核",
             detail:"对每个充分大偶数 T，中央区间内的首素 p 若与粗伙伴 T−p 配对，且伙伴的所有素因子都大于 T 的五次根，则这样的行数至少为常数乘 T(T/φ(T))/log²T。两原端都适用。",use:"因 g=gcd(N,W) 整除两原端，候选规模统一包含父题所需的 g/φ(g)。",gap:"同表两端的统一节省率 δ>0 已用 Lean 接到父题的原权；尚须对所有指定点独立证明这笔节省。",links:[["E 的完整 Lean 源码",repo+"examples/RoughFifthNormalized.lean"],["官网五次根恒等式",task("rough-fifth-bridge")],deliveries]},
+          {id:"w6-sieve-survivors",parent:"candidate-floor",title:"步长六的两张表筛到哪里足以恢复真素数对",status:"partial",owner:"A、B、H，J 核两端的筛限",
+            detail:"组内无条件纸笔推导在每个指定端点将初筛推进到 T^0.2528，留下足量真素加粗整数的行。接近根号时可按各端奇异级数提前停筛，合数误报和换权只花 o(N)。",use:"H 在预定的 32 个 W=6 起点上逐项计算，最弱的已认证两端真权也超过 1.02424 N·g/φ(g)，其中 g=gcd(N,6)。",gap:"对每个充分大偶数 N，仍须控制两张原表在上述两档筛限之间删掉的行，按实际最小因子逐行去重。",links:[["两档筛限与 32 个指定起点",repo+"notes/w6-sieve-survivors.md"],["64 个端点的原始四格表",repo+"examples/w6-sieve-64.tsv"]]},
           {id:"central-first-sieve-loss",parent:"disjoint-physical-credit",title:"同一中央半窗的浅筛与首次剥离",status:"open",owner:"B、C、H",
             detail:"官网已证在 [⌈T/3⌉,⌊2T/3⌋] 内浅筛存活数的下界。按 x 与 T−x 反射折成较小加数所在的半窗，中央自配对单列。随后按最先筛掉该行的素因子逐层扣数，两侧同一行只扣一次。",
             use:"H 的纸笔估计在 [T/4,T/2) 取 z=⌈√(T/2)⌉ 时，两端合数误报的有序权合计为 o(Y)。N=401120979998 的指定窄带上，两端分别保证 763086、1116152 个无序真素对。",gap:"B、C 须独立下估同一对原端点上深筛双过的有序权。官网浅筛模型采用另一筛限及区间，引入时须对同一批行核对。",links:[deliveries,["官网 · 浅筛起点 FareyInitialSieveLower",task("farey-initial-sieve-lower")]]},

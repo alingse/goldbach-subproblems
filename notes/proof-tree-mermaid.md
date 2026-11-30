@@ -47,6 +47,8 @@ flowchart LR
   n_coverage["好端点与共同剩余类的覆盖"]:::branch
   n_fifth_prime_position["部分交付 · 五个位置中，真素数能否落在原来那一处"]:::partial
   n_logarithmic_step_menu["部分交付 · 任意起点在 N 加一个对数以内能否找到好步长"]:::partial
+  n_log_window_exceptions["条件推论 · 单对数窗中有正比例好步长的起点有多少"]:::conditional
+  n_log_window_major_arcs["已证 · 任意对数窗中至多一个偶数缺少足额主弧"]:::proved
   n_two_fixed_steps["部分交付 · 步长二和六能否覆盖同一个指定起点"]:::partial
   n_short_progression_two_tables["条件推论 · 短等差数列中超过 22% 的起点在两张表同时达标"]:::conditional
   n_upper_endpoint_dominance["条件推论 · 同一窄带内，下端不足时有多少上端能达标"]:::conditional
@@ -78,6 +80,8 @@ flowchart LR
   n_two_step_route["条件推论 · 官网拆法 25f7853f · 固定步长 2 与其余步长分别证明"]:::conditional
   n_pointwise_choice --- n_fifth_prime_position
   n_pointwise_choice --- n_logarithmic_step_menu
+  n_logarithmic_step_menu --- n_log_window_exceptions
+  n_logarithmic_step_menu --- n_log_window_major_arcs
   n_pointwise_choice --- n_two_fixed_steps
   n_fifth_prime_position --- n_short_progression_two_tables
   n_pointwise_choice --- n_upper_endpoint_dominance
@@ -107,6 +111,8 @@ flowchart LR
   n_half_classes --- n_fixed_step_exceptions
   n_coverage --- n_single_point_route
   n_coverage --- n_two_step_route
+  n_log_window_major_arcs -. 在同一起点的合法上端中至多去掉一个，就有足额主弧总和；尚需同批次弧的单侧下界。 .-> n_logarithmic_step_menu
+  n_log_window_exceptions -. 给出单对数窗口可能失守的起点数，剩余起点须逐点处理。 .-> n_logarithmic_step_menu
   n_fixed_start_wheel_steps -. 对每个大偶数起点，已过线的每个上端可单独支付该步长的父题权重。 .-> n_pointwise_choice
   n_polylog_wheel_classes -. 在已有小模类的提升中，用逐类上筛把真权总量转成达标类的比例。 .-> n_large_wheel_classes
   n_polylog_wheel_classes -. 对好下端和多对数范围内的公因数，每个既约类都有足量中央真权。 .-> n_half_classes
@@ -132,6 +138,8 @@ flowchart LR
   click n_coverage "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-coverage"
   click n_fifth_prime_position "https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position"
   click n_logarithmic_step_menu "https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu"
+  click n_log_window_exceptions "https://alingse.github.io/goldbach-subproblems/#proof-log-window-exceptions"
+  click n_log_window_major_arcs "https://alingse.github.io/goldbach-subproblems/#proof-log-window-major-arcs"
   click n_two_fixed_steps "https://alingse.github.io/goldbach-subproblems/#proof-two-fixed-steps"
   click n_short_progression_two_tables "https://alingse.github.io/goldbach-subproblems/#proof-short-progression-two-tables"
   click n_upper_endpoint_dominance "https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance"
@@ -173,6 +181,8 @@ flowchart LR
 
 - [五个位置中，真素数能否落在原来那一处](https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position)
 - [任意起点在 N 加一个对数以内能否找到好步长](https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu)
+- [单对数窗中有正比例好步长的起点有多少](https://alingse.github.io/goldbach-subproblems/#proof-log-window-exceptions)
+- [任意对数窗中至多一个偶数缺少足额主弧](https://alingse.github.io/goldbach-subproblems/#proof-log-window-major-arcs)
 - [步长二和六能否覆盖同一个指定起点](https://alingse.github.io/goldbach-subproblems/#proof-two-fixed-steps)
 - [短等差数列中超过 22% 的起点在两张表同时达标](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-two-tables)
 - [同一窄带内，下端不足时有多少上端能达标](https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance)
@@ -348,6 +358,7 @@ flowchart LR
   n_midpoint_mixed_semiprimes["待证 · 中点两侧的半素数能补回多少重复扣除的行"]:::open
   n_same_start_central_outer["条件推论 · 中央净人数与极外正部在同一起点合过门槛"]:::conditional
   n_rough_fifth_local_factor["已证 · 五次根粗伙伴的候选数保留完整公因数修正"]:::proved
+  n_w6_sieve_survivors["部分交付 · 步长六的两张表筛到哪里足以恢复真素数对"]:::partial
   n_central_first_sieve_loss["待证 · 同一中央半窗的浅筛与首次剥离"]:::open
   n_small_tail["条件推论 · 带外半素数的实际计数给出条件性门槛"]:::conditional
   n_tag_parity["部分交付 · 第 37 项 · 两端在同一候选上估计 Liouville 符号"]:::partial
@@ -365,6 +376,7 @@ flowchart LR
   n_disjoint_physical_credit --- n_midpoint_mixed_semiprimes
   n_disjoint_physical_credit --- n_same_start_central_outer
   n_disjoint_physical_credit --- n_rough_fifth_local_factor
+  n_candidate_floor --- n_w6_sieve_survivors
   n_disjoint_physical_credit --- n_central_first_sieve_loss
   n_candidate_floor --- n_small_tail
   n_candidate_floor --- n_tag_parity
@@ -386,6 +398,7 @@ flowchart LR
   click n_midpoint_mixed_semiprimes "https://alingse.github.io/goldbach-subproblems/#proof-midpoint-mixed-semiprimes"
   click n_same_start_central_outer "https://alingse.github.io/goldbach-subproblems/#proof-same-start-central-outer"
   click n_rough_fifth_local_factor "https://alingse.github.io/goldbach-subproblems/#proof-rough-fifth-local-factor"
+  click n_w6_sieve_survivors "https://alingse.github.io/goldbach-subproblems/#proof-w6-sieve-survivors"
   click n_central_first_sieve_loss "https://alingse.github.io/goldbach-subproblems/#proof-central-first-sieve-loss"
   click n_small_tail "https://alingse.github.io/goldbach-subproblems/#proof-small-tail"
   click n_tag_parity "https://alingse.github.io/goldbach-subproblems/#proof-tag-parity"
@@ -413,6 +426,7 @@ flowchart LR
 - [中点两侧的半素数能补回多少重复扣除的行](https://alingse.github.io/goldbach-subproblems/#proof-midpoint-mixed-semiprimes)
 - [中央净人数与极外正部在同一起点合过门槛](https://alingse.github.io/goldbach-subproblems/#proof-same-start-central-outer)
 - [五次根粗伙伴的候选数保留完整公因数修正](https://alingse.github.io/goldbach-subproblems/#proof-rough-fifth-local-factor)
+- [步长六的两张表筛到哪里足以恢复真素数对](https://alingse.github.io/goldbach-subproblems/#proof-w6-sieve-survivors)
 - [同一中央半窗的浅筛与首次剥离](https://alingse.github.io/goldbach-subproblems/#proof-central-first-sieve-loss)
 - [带外半素数的实际计数给出条件性门槛](https://alingse.github.io/goldbach-subproblems/#proof-small-tail)
 - [第 37 项 · 两端在同一候选上估计 Liouville 符号](https://alingse.github.io/goldbach-subproblems/#proof-tag-parity)
@@ -577,6 +591,9 @@ flowchart LR
 
 ## 各结果的直接用途
 
+- [任意对数窗中至多一个偶数缺少足额主弧](https://alingse.github.io/goldbach-subproblems/#proof-log-window-major-arcs) → [任意起点在 N 加一个对数以内能否找到好步长](https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu)（在同一起点的合法上端中至多去掉一个，就有足额主弧总和；尚需同批次弧的单侧下界。）。
+- [单对数窗中有正比例好步长的起点有多少](https://alingse.github.io/goldbach-subproblems/#proof-log-window-exceptions) → [任意起点在 N 加一个对数以内能否找到好步长](https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu)（给出单对数窗口可能失守的起点数，剩余起点须逐点处理。）。
+- [步长六的两张表筛到哪里足以恢复真素数对](https://alingse.github.io/goldbach-subproblems/#proof-w6-sieve-survivors) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（两端各筛到自己的截止后，若合计仍有足量的行，便可兑现固定步长六的真权。）。
 - [高阶卷积降低两张名单各自的例外数](https://alingse.github.io/goldbach-subproblems/#proof-convolution-low-count) → [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight)（真实交集人数须与两张名单各自的新卷积上界比较。）。
 - [51.8.1 · 混合不足者必须留下多少逐标签亏损](https://alingse.github.io/goldbach-subproblems/#proof-mixed-label-deficit) → [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight)（每名混合不足者都贡献固定比例的非负亏损。）。
 - [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight) → [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)（条件总量除以每人最低贡献，给双名单交集一个可比较的上界。）。
