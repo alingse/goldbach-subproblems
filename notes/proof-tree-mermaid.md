@@ -103,6 +103,7 @@ flowchart LR
   n_pointwise_outside_floor["待证 · 50.6 · 在每个指定双低点独立下估带外净额"]:::open
   n_residual_rational_windows["条件推论 · 50.7 · 每个原端点可移去的有理窗口"]:::conditional
   n_high_conductor_cross_terms["条件推论 · 50.8 · 两个原端点只剩高导子特征的交叉项"]:::conditional
+  n_complete_gauss_phases["条件推论 · 50.9 · 完整高导子层的目标行与非目标行"]:::conditional
   n_major_arc["已证 · 冻结窄主弧已有统一正下界"]:::proved
   n_endpoint_weights["已证 · 第 10 项 · 两端可用不同的筛选多项式"]:::proved
   n_phase_slices["已结项 · 只改相位区间，净额仍按整段固定比例分配"]:::closed
@@ -114,12 +115,14 @@ flowchart LR
   n_arc_floor --- n_small_cutoff_cancellation
   n_arc_floor --- n_pointwise_outside_floor
   n_pointwise_outside_floor --- n_residual_rational_windows
-  n_residual_rational_windows --- n_high_conductor_cross_terms
+  n_pointwise_outside_floor --- n_high_conductor_cross_terms
+  n_pointwise_outside_floor --- n_complete_gauss_phases
   n_arc_floor --- n_major_arc
   n_arc_floor --- n_endpoint_weights
   n_zero_band --- n_phase_slices
   n_residual_rational_windows -. 在平方根附近的完整单元内展开原素数幂和。 .-> n_high_conductor_cross_terms
   n_high_conductor_cross_terms -. 在每个原双低点控制剩余实部，即可达到冻结积分的门槛。 .-> n_pointwise_outside_floor
+  n_complete_gauss_phases -. 完整高导子层使与分母互素的两素目标行逐条非负，余下的行仍须合计。 .-> n_pointwise_outside_floor
   n_residual_rational_windows -. 移去可估部分后，保留同一端点的有符号积分。 .-> n_pointwise_outside_floor
   n_zero_band -. 零带内负部已控制，带外达到 −7M/16 就足够。 .-> n_pointwise_outside_floor
   click n_arcs "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-arcs"
@@ -132,6 +135,7 @@ flowchart LR
   click n_pointwise_outside_floor "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor"
   click n_residual_rational_windows "https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows"
   click n_high_conductor_cross_terms "https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms"
+  click n_complete_gauss_phases "https://alingse.github.io/goldbach-subproblems/#proof-complete-gauss-phases"
   click n_major_arc "https://alingse.github.io/goldbach-subproblems/#proof-major-arc"
   click n_endpoint_weights "https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights"
   click n_phase_slices "https://alingse.github.io/goldbach-subproblems/#proof-phase-slices"
@@ -154,6 +158,7 @@ flowchart LR
 - [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows)
 - [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms)
+- [50.9 · 完整高导子层的目标行与非目标行](https://alingse.github.io/goldbach-subproblems/#proof-complete-gauss-phases)
 - [冻结窄主弧已有统一正下界](https://alingse.github.io/goldbach-subproblems/#proof-major-arc)
 - [第 10 项 · 两端可用不同的筛选多项式](https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights)
 - [只改相位区间，净额仍按整段固定比例分配](https://alingse.github.io/goldbach-subproblems/#proof-phase-slices)
@@ -297,6 +302,7 @@ flowchart LR
 - [预定步长附近，两外端可共用同一批好类](https://alingse.github.io/goldbach-subproblems/#proof-nearby-classes) → [第 30 项 · 一个邻近好目标传不回线性原权](https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction)（检验邻近目标的保证能否传回原点。）。
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows) → [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms)（在平方根附近的完整单元内展开原素数幂和。）。
 - [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（在每个原双低点控制剩余实部，即可达到冻结积分的门槛。）。
+- [50.9 · 完整高导子层的目标行与非目标行](https://alingse.github.io/goldbach-subproblems/#proof-complete-gauss-phases) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（完整高导子层使与分母互素的两素目标行逐条非负，余下的行仍须合计。）。
 - [51.7 · 任意预定平方下标短块中都有实际达标者](https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean) → [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)（预定下标块有正比例实际通过者，逐点比较还需原低名单。）。
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（移去可估部分后，保留同一端点的有符号积分。）。
 - [50.1 · 相位零带内的负部小于 M/16](https://alingse.github.io/goldbach-subproblems/#proof-zero-band) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（零带内负部已控制，带外达到 −7M/16 就足够。）。
