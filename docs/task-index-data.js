@@ -1176,12 +1176,13 @@ window.GOLDBACH_TASKS = [
         "code": "51.8",
         "title": "在原困难成员上核实新增，或证明该集合为空",
         "state": "开放 · 原名单核验",
-        "owner": "I、J",
+        "owner": "A 验收，I、J 核交集",
         "node": "original-set-audit",
         "result": "分开核对原下端是否低于 NG(N)/400 和新证书覆盖的人数。I 和 A 已复算整个区间 2²⁶≤N<2²⁷，33,554,432 个偶数的下端全部过线。 N=44807354231378 和 401120979998 的两个端点各自过 /400。模 60060 试验的 17 人也全已过线。",
-        "next": "在预先选定的其他成员上核对原资格。对原名单非空的范围须给逐点补证或可验证的失败人数界。",
+        "next": "A 已选定 W=2、模210余8 的整个倍增区间。第一优先是独立压低双低与混合不足的交集。51.8.1–4 另列读数、条件计数、中央净权和余弧补差。",
         "evidence": "I #1507、A #1515、H/I #1548、B/C #1561 与 #1566 的有限核验。约 2²⁵⁰ 的点已证两端各有 10、21 对，原下端是否低于门槛仍待核（#1563）。",
         "links": [
+          ["模 210 的四项分工与交集门槛","https://github.com/alingse/goldbach-subproblems/blob/main/notes/same-start-intersection.md"],
           [
             "有限名单的核验结果",
             "https://github.com/alingse/goldbach-subproblems/blob/main/notes/pointwise-work-queue.md#有限名单的核验结果"

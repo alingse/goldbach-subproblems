@@ -319,7 +319,11 @@ flowchart LR
   n_square_progression_mean["条件推论 · 51.7 · 平方偏移中两端各自达标的成员有多少"]:::conditional
   n_original_set_audit["待证 · 51.8 · 在原困难成员上核实新增，或证明该集合为空"]:::open
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
-  n_joint_mixed_residual["待证 · 同一起点的原低亏损与两枚余因子的负相关"]:::open
+  n_joint_mixed_residual["待证 · 51.8 · 同一个起点上两种失败能重合多少"]:::open
+  n_mixed_label_deficit["部分交付 · 51.8.1 · 混合不足者必须留下多少逐标签亏损"]:::partial
+  n_low_list_conditional_weight["待证 · 51.8.2 · 在原双低名单上估计这些亏损"]:::open
+  n_mixed_enough_net["待证 · 51.8.3 · 混合充足时把中央人数兑现为原真权"]:::open
+  n_rest_denominator_loss["待证 · 51.8.4 · 在剩余分母片上排除共同门失守所需的负额"]:::open
   n_selected_nearby_tables["已证 · 多少张合法近邻表能恢复原端点已有的真素行"]:::proved
   n_finite_neighbor_interval["已证 · 第 26 项 · 两张旁表在 524,292 个指定端点上给出真权"]:::proved
   n_high_d_partner_count["已证 · 第 49 项 · 用原端点的合数表判定真素权"]:::proved
@@ -340,6 +344,10 @@ flowchart LR
   n_adjacent_count --- n_original_set_audit
   n_fixed_low_set --- n_gate_difference
   n_original_set_audit --- n_joint_mixed_residual
+  n_joint_mixed_residual --- n_mixed_label_deficit
+  n_joint_mixed_residual --- n_low_list_conditional_weight
+  n_original_set_audit --- n_mixed_enough_net
+  n_original_set_audit --- n_rest_denominator_loss
   n_fixed_low_set --- n_selected_nearby_tables
   n_selected_nearby_tables --- n_finite_neighbor_interval
   n_fixed_low_set --- n_high_d_partner_count
@@ -347,6 +355,10 @@ flowchart LR
   n_pointwise_low_recovery --- n_paired_cost_on_low_list
   n_fixed_low_set --- n_shift_obstruction
   n_fixed_low_set --- n_nested_rows
+  n_mixed_label_deficit -. 每名混合不足者都贡献固定比例的非负亏损。 .-> n_low_list_conditional_weight
+  n_low_list_conditional_weight -. 条件总量除以每人最低贡献，给双名单交集一个可比较的上界。 .-> n_joint_mixed_residual
+  n_mixed_enough_net -. 混合充足的成员扣清中央费用，或加同点极外权后直接验原门。 .-> n_original_set_audit
+  n_rest_denominator_loss -. 在任何剩余子族排除其余分母的必要负额，即可在该子族排除共同门失守。 .-> n_original_set_audit
   n_high_d_partner_count -. 在原端点一旦满足高 d 条件，该端的真权就足以支付这一对的下界。 .-> n_pointwise_low_recovery
   n_square_progression_mean -. 短块有正比例实际通过者；较长二次块有 K−o(K) 个下标两端各过线，指定中心仍可能例外。 .-> n_pointwise_low_recovery
   n_central_prefix_saving -. 同一点一旦取得矩阵节省，就能直接换算成真素配对权。 .-> n_pointwise_low_recovery
@@ -368,6 +380,10 @@ flowchart LR
   click n_original_set_audit "https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit"
   click n_gate_difference "https://alingse.github.io/goldbach-subproblems/#proof-gate-difference"
   click n_joint_mixed_residual "https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual"
+  click n_mixed_label_deficit "https://alingse.github.io/goldbach-subproblems/#proof-mixed-label-deficit"
+  click n_low_list_conditional_weight "https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight"
+  click n_mixed_enough_net "https://alingse.github.io/goldbach-subproblems/#proof-mixed-enough-net"
+  click n_rest_denominator_loss "https://alingse.github.io/goldbach-subproblems/#proof-rest-denominator-loss"
   click n_selected_nearby_tables "https://alingse.github.io/goldbach-subproblems/#proof-selected-nearby-tables"
   click n_finite_neighbor_interval "https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval"
   click n_high_d_partner_count "https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count"
@@ -397,7 +413,11 @@ flowchart LR
 - [51.7 · 平方偏移中两端各自达标的成员有多少](https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean)
 - [51.8 · 在原困难成员上核实新增，或证明该集合为空](https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit)
 - [第 6 项 · 较小公因子修正能增加哪些已覆盖点](https://alingse.github.io/goldbach-subproblems/#proof-gate-difference)
-- [同一起点的原低亏损与两枚余因子的负相关](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)
+- [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)
+- [51.8.1 · 混合不足者必须留下多少逐标签亏损](https://alingse.github.io/goldbach-subproblems/#proof-mixed-label-deficit)
+- [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight)
+- [51.8.3 · 混合充足时把中央人数兑现为原真权](https://alingse.github.io/goldbach-subproblems/#proof-mixed-enough-net)
+- [51.8.4 · 在剩余分母片上排除共同门失守所需的负额](https://alingse.github.io/goldbach-subproblems/#proof-rest-denominator-loss)
 - [多少张合法近邻表能恢复原端点已有的真素行](https://alingse.github.io/goldbach-subproblems/#proof-selected-nearby-tables)
 - [第 26 项 · 两张旁表在 524,292 个指定端点上给出真权](https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval)
 - [第 49 项 · 用原端点的合数表判定真素权](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count)
@@ -408,6 +428,10 @@ flowchart LR
 
 ## 各结果的直接用途
 
+- [51.8.1 · 混合不足者必须留下多少逐标签亏损](https://alingse.github.io/goldbach-subproblems/#proof-mixed-label-deficit) → [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight)（每名混合不足者都贡献固定比例的非负亏损。）。
+- [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight) → [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)（条件总量除以每人最低贡献，给双名单交集一个可比较的上界。）。
+- [51.8.3 · 混合充足时把中央人数兑现为原真权](https://alingse.github.io/goldbach-subproblems/#proof-mixed-enough-net) → [51.8 · 在原困难成员上核实新增，或证明该集合为空](https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit)（混合充足的成员扣清中央费用，或加同点极外权后直接验原门。）。
+- [51.8.4 · 在剩余分母片上排除共同门失守所需的负额](https://alingse.github.io/goldbach-subproblems/#proof-rest-denominator-loss) → [51.8 · 在原困难成员上核实新增，或证明该集合为空](https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit)（在任何剩余子族排除其余分母的必要负额，即可在该子族排除共同门失守。）。
 - [49.1 · 两侧分组不同，能保证多少双素行](https://alingse.github.io/goldbach-subproblems/#proof-crossed-prime-margins) → [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit)（在同一候选行集内用交叉分组算人数，再乘该处的有序真权下界。）。
 - [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit) → [50.12 · 独立下估扩充主弧外的四次加权净额](https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder)（在同一预定等差类的每个原点对上，已认证的剩余真权 B 可抵扣光滑补权所需的下界。）。
 - [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit) → [50.11 · 独立四次和下界怎样与逐格人数合用](https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost)（已认证的真行单列，或用同格人数收紧交集范围，扣回已计的份额。）。

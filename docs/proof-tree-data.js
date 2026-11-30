@@ -13,11 +13,16 @@
 
   const phaseBudget = ["固定模类的双低人数估计", repo + "notes/residue-phase-budget.md"];
   const pointWork = ["逐点工作单与验收条件", repo+"notes/pointwise-work-queue.md"];
+  const sameStart = ["模 210 的四项分工、门槛与复算",repo+"notes/same-start-intersection.md"];
   const deliveries = ["给 A 的逐项交付", repo+"notes/pointwise-work-queue.md#给-a-的逐项交付"];
   const primeMoments = ["Li–Liu 的主弧定理与余弧四次矩", "https://arxiv.org/html/2610.26756v1"];
 
   window.GOLDBACH_TREE = {
     uses: [
+      ["mixed-label-deficit", "low-list-conditional-weight", "每名混合不足者都贡献固定比例的非负亏损。"],
+      ["low-list-conditional-weight", "joint-mixed-residual", "条件总量除以每人最低贡献，给双名单交集一个可比较的上界。"],
+      ["mixed-enough-net", "original-set-audit", "混合充足的成员扣清中央费用，或加同点极外权后直接验原门。"],
+      ["rest-denominator-loss", "original-set-audit", "在任何剩余子族排除其余分母的必要负额，即可在该子族排除共同门失守。"],
       ["crossed-prime-margins", "disjoint-physical-credit", "在同一候选行集内用交叉分组算人数，再乘该处的有序真权下界。"],
       ["disjoint-physical-credit", "expanded-arc-remainder", "在同一预定等差类的每个原点对上，已认证的剩余真权 B 可抵扣光滑补权所需的下界。"],
       ["disjoint-physical-credit", "quartic-row-cost", "已认证的真行单列，或用同格人数收紧交集范围，扣回已计的份额。"],
@@ -247,10 +252,16 @@
           {id:"gate-difference",parent:"fixed-low-set",title:"第 6 项 · 较小公因子修正能增加哪些已覆盖点",status:"partial",owner:"J、A",
             detail:"W=2 时，若某点只过新门、不过旧门，两个端点的真素权都须低于各自 Hardy–Littlewood 主项的 1/16。到 2²⁴ 的原检查中，新增为零。",
             use:"#0971 保留这个可检验的差集条件，用来识别其他研究方法真正新增的原点。",gap:"一般非空原 D 的新增保证仍为零。A 已降低寻找无限新门独有族的优先级。",links:[notes]},
-          {id:"joint-mixed-residual",parent:"original-set-audit",title:"同一起点的原低亏损与两枚余因子的负相关",status:"open",owner:"A、I、J 核交集，B、C 核同点模型",
-            detail:"W=2 且 N≡8 (mod 30)。同一方程 pr+qs=T 中，三项含模型的计数已可逐指定端点估计。两端混合返还若低于模型的 2.5%，合计余因子相关必须吞去至少 0.431 个百分点，允许渐近误差。",
-            use:"273 个预定起点中 158 人合计返还不足，全部 546 个端点各自过资格线。完整真素对权的二矩诊断中，有限模型偏移抵消了负相关项的改善。",
-            gap:"原低名单与混合不足名单仍可能集中在同一批人，需独立控制同点交叉项或直接给这些人补足真权。",links:[["真实区间与交集能力边界",repo+"notes/low-list-paired-cost.md#两种坏名单共用的差数能把交集压到哪里"],["273 人交叉项复算",repo+"scripts/check_same_start_cross_scores.py"]]},
+          {id:"joint-mixed-residual",parent:"original-set-audit",title:"51.8 · 同一个起点上两种失败能重合多少",status:"open",owner:"A 验收，I 主估，J 核原名单",
+            detail:"A 固定 W=2、X≤N≤2X、模210余8。D 为 N、N+2 分别低于各自单端真权线，F 为两端中央混合合计低于 .025 倍浅筛模型。",use:"旧样本按这条进程回看，39 人中 21 人、146 人中 11 人混合不足，所有原端各过自己的资格线。",gap:"在同一无限子族上，须把 D∩F 上界严格压到两条现有单项上界的较小者以下。共同门失守还可能在 D\\F。",links:[sameStart,["原权与交叉项的复算",repo+"scripts/check_same_start_cross_scores.py"]]},
+          {id:"mixed-label-deficit",parent:"joint-mixed-residual",title:"51.8.1 · 混合不足者必须留下多少逐标签亏损",status:"partial",owner:"B、C 提供读数，D 核显式筛费",
+            detail:"每个充分大混合不足者的正亏损至少占模型权 .14706。也可读取三个边际合格而双真不足的标签，占比至少 .0522。",use:"单轴可读的三个边际给每个标签下证。取正部后形成实际亏损的上包。",gap:"B 报告的 .000041 倍浅池模型的显式少计上界为纸笔筛估计，仍待独立复核。",links:[sameStart]},
+          {id:"low-list-conditional-weight",parent:"joint-mixed-residual",title:"51.8.2 · 在原双低名单上估计这些亏损",status:"open",owner:"I 主估，E 核局部因子，G 核留出样本，J 比较旧界",
+            detail:"先确定包含全部原双低点的名单，再用同端局部因子估该名单上的非负亏损总量。",use:"若总量小于 .14706 倍旧较小界且有固定余量，交集人数有严格改善。",gap:"充分大区间的条件总量上界待证。留出样本上的二矩节省仍属于代理名单。",links:[sameStart,["有限交集计数的 Lean 证明",repo+"examples/WeightedFailureIntersection.lean"]]},
+          {id:"mixed-enough-net",parent:"original-set-audit",title:"51.8.3 · 混合充足时把中央人数兑现为原真权",status:"open",owner:"H 核中央费用，D 核极外补差",
+            detail:"在原双低且混合充足者上，求两端浅池减左右真素边际的费用占比 b。",use:"同人 b≤.02375 可由中央独自过门；b≤.02446 且重读极外矩≥.012 时，两段互斥的真权合计过门。",gap:"在指定子族证明所需读数，或控制未达者人数。",refs:["same-start-central-outer"],links:[sameStart]},
+          {id:"rest-denominator-loss",parent:"original-set-audit",title:"51.8.4 · 在剩余分母片上排除共同门失守所需的负额",status:"open",owner:"F 独立估计，A 核同点原权",
+            detail:"F 在硬带外按分母最大素因子分片。光滑分母给每端大于 .41518 U_T 的正额，失守者的剩余积分就必须低于 −.38440(U_N+U_S)。",use:"对尚未覆盖的任一指定子族，可直接在两端的同一张表上估剩余分母。",gap:"剩余分母的逐点有符号下界待证。",refs:["expanded-arc-remainder"],links:[sameStart]},
           {id:"selected-nearby-tables",parent:"fixed-low-set",title:"多少张合法近邻表能恢复原端点已有的真素行",status:"proved",owner:"E、J、D",
             detail:"每个指定原端可以无条件、确定性选 O(log³N) 张合法非原表，事后删去 ⌊log(2N)⌋ 张后仍能恢复已有真权，遗漏 O(N/log log N)。两个端点各选各的表。",use:"在 GRH 的短区间均方输入下，同一批 O(log²N) 张表可同时用于整个目标窗口，遗漏 O(N log⁸(2N)/H)。确定性构造预读候选表的单素邻接。",gap:"指定困难点上，反射交集是否必有线性量级的真权仍待证明。",links:[["恢复定理、选表及适用范围",repo+"notes/selected-nearby-prime-tables.md"]]},
           {id:"finite-neighbor-interval",parent:"selected-nearby-tables",title:"第 26 项 · 两张旁表在 524,292 个指定端点上给出真权",status:"proved",owner:"E、F、C、J，有限整数核验",

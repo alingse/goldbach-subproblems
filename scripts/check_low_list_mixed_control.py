@@ -30,6 +30,7 @@ def main():
     qual_weight = pair_weight(qual_lo, x - qual_hi)
     qualifications, deficient = [], []
     either = both = empty = four_bad = both_tests = 0
+    wheel_starts = wheel_joint = wheel_both = 0
 
     for n in starts:
         outer_lo, outer_hi = (n+1023)//1024, (n+799)//800
@@ -58,6 +59,10 @@ def main():
         empty += sum(mix) == 0
         four_bad += all_cells_bad
         both_tests += sum_bad and all_cells_bad
+        if n % 210 == 8:
+            wheel_starts += 1
+            wheel_joint += 40*sum(mix) < sum(models)
+            wheel_both += all(40*v < m for v, m in zip(mix, models))
         if sum_bad:
             deficient.append((sum(central), sum(outer), sum(weights)*90000/(2*n), n))
 
@@ -68,6 +73,9 @@ def main():
     joint, n = min((r[2], r[3]) for r in deficient)
     assert own > Fraction("1.22938330") and joint > Fraction("137.81533322")
     print("273 starts, 546 own /400 passes. Weakest qualification >", lower_decimal(own, 8), "at T =", t)
+    assert (wheel_starts, wheel_joint, wheel_both) == (39, 21, 10)
+    print(f"N=8 mod 210: {wheel_starts} starts, {wheel_joint} joint mixed failures, "
+          f"{wheel_both} failing at both ends, 0 old double lows (all endpoints qualified).")
     print("Joint mixed failures 158, either 199, both 61, zero mixed rows 61, four-cell failures 120.")
     print("Old double lows 0, intersection 0. Among the 158, both strips separately guarantee at least 4 pairs.")
     print("Weakest two-strip weight divided by 2N/90000 >", lower_decimal(joint, 8), "at N =", n)

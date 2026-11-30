@@ -108,6 +108,7 @@ def main():
     central_weight = two_order_weight(CENTRAL_LO, BASE // 2)
     assert exterior_weight == 498
     groups = {g: [] for g in ("lower", "upper", "either", "both", "sum")}
+    wheel_starts = wheel_joint = wheel_both = 0
     for n in STARTS:
         ends = [central_certificate(t) for t in (n, n + 2)]
         bad = [40 * mixed < model for mixed, model, _ in ends]
@@ -119,6 +120,10 @@ def main():
             pairs = hits(axis, reflected)
             ratio.append(Fraction(400 * exterior_weight * pairs, t) / totient_factor(t))
         assert min(ratio) > 1
+        if n % 210 == 8:
+            wheel_starts += 1
+            wheel_joint += sum_bad
+            wheel_both += all(bad)
         rows = sum(row for _, _, row in ends)
         kappa = rows / sum(model for _, model, _ in ends)
         if any(bad):
@@ -140,6 +145,9 @@ def main():
     assert t == 16779128 and ratio > Fraction("3.8511056")
     print("Smallest kappa among 353 starts >", lower_decimal(kappa), "at N =", n)
     print("1024 starts, 2048 own /400 passes, 353 central passes among either-side failures, 0 old double lows.")
+    assert (wheel_starts, wheel_joint, wheel_both) == (146, 11, 3)
+    print(f"N=8 mod 210: {wheel_starts} starts, {wheel_joint} joint mixed failures, "
+          f"{wheel_both} failing at both ends, 0 old double lows (all endpoints qualified).")
 
 
 if __name__ == "__main__":
