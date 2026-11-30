@@ -137,6 +137,7 @@ flowchart LR
   n_expanded_arc_remainder["待证 · 50.12 · 独立下估扩充主弧外的四次加权净额"]:::open
   n_rough_selected_starts["条件推论 · 用短窗内的试除人数确定一个可过门的起点"]:::conditional
   n_wheel_six_margins["待证 · 步长 6 · 在指定两端用两笔人数保住真对"]:::open
+  n_paired_quadratic_tests["已证 · 固定平方同余检验在每个原端控制误报"]:::proved
   n_centered_outer_floor["待证 · 真半素的最低扣费怎样放宽逐点门槛"]:::open
   n_reflected_selberg_mass["待证 · 用二阶、三阶权消去极外表的半素数"]:::open
   n_outer_positive_window_complement["待证 · 扣除非目标相消后，极外表还保留多少原目标权"]:::open
@@ -160,6 +161,7 @@ flowchart LR
   n_arc_floor --- n_expanded_arc_remainder
   n_expanded_arc_remainder --- n_rough_selected_starts
   n_rough_selected_starts --- n_wheel_six_margins
+  n_wheel_six_margins --- n_paired_quadratic_tests
   n_expanded_arc_remainder --- n_centered_outer_floor
   n_expanded_arc_remainder --- n_reflected_selberg_mass
   n_expanded_arc_remainder --- n_outer_positive_window_complement
@@ -190,6 +192,7 @@ flowchart LR
   click n_expanded_arc_remainder "https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder"
   click n_rough_selected_starts "https://alingse.github.io/goldbach-subproblems/#proof-rough-selected-starts"
   click n_wheel_six_margins "https://alingse.github.io/goldbach-subproblems/#proof-wheel-six-margins"
+  click n_paired_quadratic_tests "https://alingse.github.io/goldbach-subproblems/#proof-paired-quadratic-tests"
   click n_centered_outer_floor "https://alingse.github.io/goldbach-subproblems/#proof-centered-outer-floor"
   click n_reflected_selberg_mass "https://alingse.github.io/goldbach-subproblems/#proof-reflected-selberg-mass"
   click n_outer_positive_window_complement "https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement"
@@ -223,6 +226,7 @@ flowchart LR
 - [50.12 · 独立下估扩充主弧外的四次加权净额](https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder)
 - [用短窗内的试除人数确定一个可过门的起点](https://alingse.github.io/goldbach-subproblems/#proof-rough-selected-starts)
 - [步长 6 · 在指定两端用两笔人数保住真对](https://alingse.github.io/goldbach-subproblems/#proof-wheel-six-margins)
+- [固定平方同余检验在每个原端控制误报](https://alingse.github.io/goldbach-subproblems/#proof-paired-quadratic-tests)
 - [真半素的最低扣费怎样放宽逐点门槛](https://alingse.github.io/goldbach-subproblems/#proof-centered-outer-floor)
 - [用二阶、三阶权消去极外表的半素数](https://alingse.github.io/goldbach-subproblems/#proof-reflected-selberg-mass)
 - [扣除非目标相消后，极外表还保留多少原目标权](https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement)
