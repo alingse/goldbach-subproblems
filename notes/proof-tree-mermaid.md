@@ -135,6 +135,7 @@ flowchart LR
   n_single_octave_prime_rows["条件推论 · 50.10 · 在一段余弧窗读出两个原端的真权"]:::conditional
   n_quartic_row_cost["已证 · 50.11 · 独立四次和下界怎样与逐格人数合用"]:::proved
   n_expanded_arc_remainder["待证 · 50.12 · 独立下估扩充主弧外的四次加权净额"]:::open
+  n_reflected_selberg_mass["待证 · 用二阶、三阶权消去极外表的半素数"]:::open
   n_outer_positive_window_complement["待证 · 扣除非目标相消后，极外表还保留多少原目标权"]:::open
   n_periodic_prime_margins["条件推论 · 同余格中的单侧人数能保证多少原配对"]:::conditional
   n_signed_matched_near_lines["待证 · 匹配后保留的有符号和线"]:::open
@@ -154,6 +155,7 @@ flowchart LR
   n_pointwise_outside_floor --- n_single_octave_prime_rows
   n_arc_floor --- n_quartic_row_cost
   n_arc_floor --- n_expanded_arc_remainder
+  n_expanded_arc_remainder --- n_reflected_selberg_mass
   n_expanded_arc_remainder --- n_outer_positive_window_complement
   n_outer_positive_window_complement --- n_periodic_prime_margins
   n_expanded_arc_remainder --- n_signed_matched_near_lines
@@ -180,6 +182,7 @@ flowchart LR
   click n_single_octave_prime_rows "https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows"
   click n_quartic_row_cost "https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost"
   click n_expanded_arc_remainder "https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder"
+  click n_reflected_selberg_mass "https://alingse.github.io/goldbach-subproblems/#proof-reflected-selberg-mass"
   click n_outer_positive_window_complement "https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement"
   click n_periodic_prime_margins "https://alingse.github.io/goldbach-subproblems/#proof-periodic-prime-margins"
   click n_signed_matched_near_lines "https://alingse.github.io/goldbach-subproblems/#proof-signed-matched-near-lines"
@@ -209,6 +212,7 @@ flowchart LR
 - [50.10 · 在一段余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows)
 - [50.11 · 独立四次和下界怎样与逐格人数合用](https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost)
 - [50.12 · 独立下估扩充主弧外的四次加权净额](https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder)
+- [用二阶、三阶权消去极外表的半素数](https://alingse.github.io/goldbach-subproblems/#proof-reflected-selberg-mass)
 - [扣除非目标相消后，极外表还保留多少原目标权](https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement)
 - [同余格中的单侧人数能保证多少原配对](https://alingse.github.io/goldbach-subproblems/#proof-periodic-prime-margins)
 - [匹配后保留的有符号和线](https://alingse.github.io/goldbach-subproblems/#proof-signed-matched-near-lines)
