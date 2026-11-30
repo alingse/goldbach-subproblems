@@ -45,6 +45,8 @@ flowchart LR
   n_single_octave_prime_rows["条件推论 · 50.10 · 在一段余弧窗读出两个原端的真权"]:::conditional
   n_quartic_row_cost["已证 · 50.11 · 独立四次和下界怎样与逐格人数合用"]:::proved
   n_expanded_arc_remainder["待证 · 50.12 · 独立下估扩充主弧外的四次加权净额"]:::open
+  n_outer_positive_window_complement["待证 · 极外正窗的补区"]:::open
+  n_signed_matched_near_lines["待证 · 匹配后保留的有符号和线"]:::open
   n_major_arc["已证 · 冻结窄主弧已有统一正下界"]:::proved
   n_endpoint_weights["已证 · 第 10 项 · 两端可用不同的筛选多项式"]:::proved
   n_phase_slices["已结项 · 只改相位区间，净额仍按整段固定比例分配"]:::closed
@@ -61,6 +63,8 @@ flowchart LR
   n_pointwise_outside_floor --- n_single_octave_prime_rows
   n_arc_floor --- n_quartic_row_cost
   n_arc_floor --- n_expanded_arc_remainder
+  n_expanded_arc_remainder --- n_outer_positive_window_complement
+  n_expanded_arc_remainder --- n_signed_matched_near_lines
   n_arc_floor --- n_major_arc
   n_arc_floor --- n_endpoint_weights
   n_zero_band --- n_phase_slices
@@ -69,6 +73,7 @@ flowchart LR
   n_candidate_floor["部分交付 · 第 49 项 · 从两个中央候选表中保住真素配对"]:::partial
   n_crossed_prime_margins["已证 · 49.1 · 两侧分组不同，能保证多少双素行"]:::proved
   n_disjoint_physical_credit["条件推论 · 49.2 · 在同一原点合计中央、外段和预留窄带的真权"]:::conditional
+  n_central_first_sieve_loss["待证 · 同一中央半窗的浅筛与首次剥离"]:::open
   n_small_tail["条件推论 · 带外半素数的实际计数给出条件性门槛"]:::conditional
   n_tag_parity["部分交付 · 第 37 项 · 两端在同一候选上估计 Liouville 符号"]:::partial
   n_reflection_covariance["部分交付 · 第 28 项 · 真首加数两侧的变号能保住多少真素权"]:::partial
@@ -80,6 +85,7 @@ flowchart LR
   n_candidates --- n_candidate_floor
   n_candidate_floor --- n_crossed_prime_margins
   n_candidate_floor --- n_disjoint_physical_credit
+  n_disjoint_physical_credit --- n_central_first_sieve_loss
   n_candidate_floor --- n_small_tail
   n_candidate_floor --- n_tag_parity
   n_candidates --- n_reflection_covariance
@@ -189,6 +195,8 @@ flowchart LR
   click n_single_octave_prime_rows "https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows"
   click n_quartic_row_cost "https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost"
   click n_expanded_arc_remainder "https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder"
+  click n_outer_positive_window_complement "https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement"
+  click n_signed_matched_near_lines "https://alingse.github.io/goldbach-subproblems/#proof-signed-matched-near-lines"
   click n_major_arc "https://alingse.github.io/goldbach-subproblems/#proof-major-arc"
   click n_endpoint_weights "https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights"
   click n_phase_slices "https://alingse.github.io/goldbach-subproblems/#proof-phase-slices"
@@ -196,6 +204,7 @@ flowchart LR
   click n_candidate_floor "https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor"
   click n_crossed_prime_margins "https://alingse.github.io/goldbach-subproblems/#proof-crossed-prime-margins"
   click n_disjoint_physical_credit "https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit"
+  click n_central_first_sieve_loss "https://alingse.github.io/goldbach-subproblems/#proof-central-first-sieve-loss"
   click n_small_tail "https://alingse.github.io/goldbach-subproblems/#proof-small-tail"
   click n_tag_parity "https://alingse.github.io/goldbach-subproblems/#proof-tag-parity"
   click n_reflection_covariance "https://alingse.github.io/goldbach-subproblems/#proof-reflection-covariance"

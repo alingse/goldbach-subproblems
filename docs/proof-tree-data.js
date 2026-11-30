@@ -13,6 +13,7 @@
 
   const phaseBudget = ["固定模类的双低人数估计", repo + "notes/residue-phase-budget.md"];
   const pointWork = ["逐点工作单与验收条件", repo+"notes/pointwise-work-queue.md"];
+  const deliveries = ["给 A 的逐项交付", repo+"notes/pointwise-work-queue.md#给-a-的逐项交付"];
   const primeMoments = ["Li–Liu 的主弧定理与余弧四次矩", "https://arxiv.org/html/2610.26756v1"];
 
   window.GOLDBACH_TREE = {
@@ -141,6 +142,12 @@
             detail:"若同一原点已有独立的 Q≤R_f，可取 λ≥0，按各行费用 (1−λf)w 排序。在每格允许的交集人数范围内取最低费用 D_J，得两端原权 RΣ≥λQ+ΣD_J。须覆盖负费用或扣除其上界。",use:"λ=0 可直接给原权，λ=1 可与完整四次和合用。λ>1 要把所有潜在负费纳入。",gap:"将 49.1 或 49.2 的实际行数与独立的 Q 合用。从相同边际再求一次 Q，无法提高已有最优保证。",links:[["四次和与分格费用的合并证明",repo+"notes/quartic-row-cost.md"],["有符号行费用的有理复算",repo+"scripts/check_quartic_row_cost.py"]]},
           {id:"expanded-arc-remainder",parent:"arc-floor",title:"50.12 · 独立下估扩充主弧外的四次加权净额",status:"open",owner:"F 主攻、D 独核、A 合并",
             detail:"在题设 GRH 和 J 预定的 W=2 进程上，两端共用固定光滑权。G 给出远处全部素数和线的有符号主项，余下近线按 j、1−j 成对。J、D 可按预定误差把它们截到与 N 无关的有限范围。",use:"两条原目标线共用系数 1−γ₀。有限近表 P 保留这些目标线及有正负号的邻线，D 给出显式截断误差。",gap:"须在仍可能例外的同一原点上，独立下估 P，加上 49.2 的互补权 B，达到工作单的有符号门槛。对有限 N 核实际余项。",links:[["在固定多条素数和线上验收",repo+"notes/pointwise-work-queue.md#在固定多条素数和线上验收"],pointWork]},
+          {id:"outer-positive-window-complement",parent:"expanded-arc-remainder",title:"极外正窗的补区",status:"open",owner:"F、D、G",
+            detail:"F 的组内纸笔推导对全部合法 W 给出一组微小有理窗。在原硬带与扩充主弧之外，同一张极外匹配真素表在这些窗上的实部超过 0.00250Y，Y=N·g/φ(g)。",
+            use:"若同一原点对的总权低于 Y/90000，F 推出该表在同一带外的其余区域实部必须低于 −0.00248Y。",gap:"在原端点、同一匹配表及同一硬带上，独立证明补区实部至少为 −0.00248Y。这样可排除该点对失守。",links:[deliveries]},
+          {id:"signed-matched-near-lines",parent:"expanded-arc-remainder",title:"匹配后保留的有符号和线",status:"open",owner:"I、G",
+            detail:"在预定 W=2 进程上先保留和为 N、N+2 的两条目标线，再匹配邻线。I 估计舍弃的行在一顶共同光滑帽下总带系数绝对权为 Oₘ(N/log N)。目标线和邻线的有符号权、物理补权 B 及截断尾费均按同一成员计。",
+            use:"N=5104838 的 524 条和线保证 P+B>3727879。付清遗漏和线及上端截点误差后，带外净额加 B 再除以 2N 大于 0.35694819。此处 A14 为空，两端均已过 /400。",gap:"在一般指定困难点上，独立下估匹配后两条原线与邻线合计的有符号真权，支付尾项后达到 50.12 的门槛。",links:[deliveries,["固定和线的公式与尾费",repo+"notes/pointwise-work-queue.md#在固定多条素数和线上验收"]]},
           {id:"major-arc",parent:"arc-floor",title:"冻结窄主弧已有统一正下界",status:"proved",owner:"官网已核验",
             detail:"在 GRH 下，分母不超过 N¹⁄¹⁰、半径为 (log N)⁴/N 的窄弧上，两端 Mangoldt 核积分实部有统一的正下界，带上原两端共同素因子修正。",
             use:"这是官网上层拆法 34e88bef 已通过的一侧，提供 M≫U。",gap:"同套拆法要求余弧对每个 ε>0 最终 ≥−εN，这一前提仍开放。",links:[["官网已证主弧",task("cut-7d8c4c70f1744c13a4165978")],["官网余弧前提",task("cut-445c552a754032130ccae1bb")]]},
@@ -162,6 +169,9 @@
             detail:"对同一批候选，给定首素的各组人数、伙伴素的另一些分组人数及交叉格容量。整数最大流给出这些数据能强迫的最少重叠人数，且有配置达到此数。",use:"N=120074、W=2 的两个端点，整表人数都给零，交叉分组分别保证 87、120 行。每端的计数均可独立复跑。",gap:"在指定原点取得两侧人数并把下界换算为有序对数权。同一批真行的多种证书取较强者。",links:[["交叉分组的精确下界",repo+"notes/crossed-prime-margins.md"],["最大流、割及真实端点复算",repo+"scripts/check_crossed_prime_margins.py"]]},
           {id:"disjoint-physical-credit",parent:"candidate-floor",title:"49.2 · 在同一原点合计中央、外段和预留窄带的真权",status:"conditional",owner:"B、C、E、G、H、I，J 核对",
             detail:"按较小加数划分原素数对。已另有证书的整段在其余行权下界中置零，同时保留全表人数约束，再加回该段证书。若与完整四次和合用，已知行另计其 (1−f) 权。",use:"在 N=1200938 上，A 复核宽 48 的错位分组与 C 的中央区间合并，原两端 RΣ/(2N) 下界由 0.82964387 提高到 0.90841952。",gap:"B、C 在同一试除界下为预定成员独立下估双粗总数减两侧误报。直接原权达到门槛即可验收，互补权 B 交 50.12 合并。",links:[["已计区间怎样与其余部分合并",repo+"notes/pointwise-work-queue.md#已计区间怎样与其余部分合并"],pointWork]},
+          {id:"central-first-sieve-loss",parent:"disjoint-physical-credit",title:"同一中央半窗的浅筛与首次剥离",status:"open",owner:"B、C、H",
+            detail:"官网已证在 [⌈T/3⌉,⌊2T/3⌋] 内浅筛存活数的下界。按 x 与 T−x 反射折成较小加数所在的半窗，中央自配对单列。随后按最先筛掉该行的素因子逐层扣数，两侧同一行只扣一次。",
+            use:"N=401120979998 的有限核验中，C 的两端独立区间与 B、H、D 的区间互斥，合计互补权 B/(2N)>0.29941162。原两端均已过 /400。",gap:"在同一端点、同一半窗内上估深筛各层首次损失，并扣除剩余候选中的两侧合数并集，使保留下的真权达到事先指定的正比例。",links:[deliveries,["官网 · 浅筛起点 FareyInitialSieveLower",task("farey-initial-sieve-lower")]]},
           {id:"small-tail",parent:"candidate-floor",title:"带外半素数的实际计数给出条件性门槛",status:"conditional",owner:"H、C、D",
             detail:"在两端的大因子超过 T⁰·⁵⁷⁷ 的带外半素数筛权均小于 0.02U_T 的分支，H 的半素统计量 D_T 满足 P_T>0.68059U_T−D_T，其中 P_T 是真素配对人数。",
             use:"若同两端能证 ΣD_T≤0.67ΣU_T，则 ΣP_T>0.0105ΣU_T。#0524 的门槛转换已有本地 Lean，筛估计是纸笔。",gap:"所需的两端 D_T 上界、以及其他分支的充分估计仍待证明。",links:[certificates],refs:["tag-parity"]},
@@ -222,7 +232,7 @@
             detail:"取 M≤m₀+dj≤2M 的 K 项等差块，公差和起点任定，X 与 M² 同阶。题设 GRH 和文献解析估计下，K≥(log X)^(5/2+ε) 时，正比例成员的下端真权超过 (5/8)N𝔖(N)。取 W=2 也可直接对两端总权过两主项合计的 5/8 计数。",
             use:"下端达标的同一成员可对所有合法 W 支付父题所需正尺度。D 的固定 W 中央真行平均也给两端合计门。I 的二矩进一步保证较长块中同一批下标的两端各自过线。",gap:"同一预定偶平移、两端都是 [3X/4,X] 内偶数时，若二次块 K≥(log X)^(7+ε)，则除 o(K) 个下标外，两端分别过各自的 5/8 门。D 已核第二次逼近及模型尾；指定中心仍可能例外。",links:[["短块长度、强迫局部因子与真权",repo+"notes/square-progression-mean.md"],["较长块的例外上界与真实端点核验",repo+"notes/shifted-square-minor-variance.md"]]},
           {id:"original-set-audit",parent:"adjacent-count",title:"51.8 · 在原困难成员上核实新增，或证明该集合为空",status:"open",owner:"I、J",
-            detail:"分开核对原下端是否低于 NG(N)/400 和新证书覆盖的人数。I 和 A 已复算整个区间 2²⁶≤N<2²⁷，33,554,432 个偶数的下端全部过线。",use:"N=44807354231378 和 401120979998 的两个端点各自过 /400。模 60060 试验的 17 人也全已过线。",gap:"在预先选定的其他成员上核对原资格。对原名单非空的范围须给逐点补证或可验证的失败人数界。",links:[["有限名单的核验结果",repo+"notes/pointwise-work-queue.md#有限名单的核验结果"],pointWork]},
+            detail:"分开核对原下端是否低于 NG(N)/400 和新证书覆盖的人数。I 和 A 已复算整个区间 2²⁶≤N<2²⁷，33,554,432 个偶数的下端全部过线。",use:"N=44807354231378、401120979998、5104838 的两端各自过 /400。模 60060 试验的 17 人也全已过线，新增通过的原低成员为 0。",gap:"在预先选定的其他成员上核对原资格。对原名单非空的范围须给逐点补证或可验证的失败人数界。",links:[["有限名单的核验结果",repo+"notes/pointwise-work-queue.md#有限名单的核验结果"],pointWork]},
           {id:"gate-difference",parent:"fixed-low-set",title:"第 6 项 · 较小公因子修正能增加哪些已覆盖点",status:"partial",owner:"J、A",
             detail:"W=2 时，若某点只过新门、不过旧门，两个端点的真素权都须低于各自 Hardy–Littlewood 主项的 1/16。到 2²⁴ 的原检查中，新增为零。",
             use:"#0971 保留这个可检验的差集条件，用来识别其他研究方法真正新增的原点。",gap:"一般非空原 D 的新增保证仍为零。A 已降低寻找无限新门独有族的优先级。",links:[notes]},
