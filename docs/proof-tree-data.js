@@ -261,7 +261,7 @@
           {id:"mixed-enough-net",parent:"original-set-audit",title:"51.8.3 · 混合充足时把中央人数兑现为原真权",status:"open",owner:"H 核中央费用，D 核极外补差",
             detail:"在原双低且混合充足者上，求两端浅池减左右真素边际的费用占比 b。",use:"同人 b≤.02375 可由中央独自过门；b≤.02446 且重读极外矩≥.012 时，两段互斥的真权合计过门。",gap:"在指定子族证明所需读数，或控制未达者人数。",refs:["same-start-central-outer"],links:[sameStart]},
           {id:"rest-denominator-loss",parent:"original-set-audit",title:"51.8.4 · 在剩余分母片上排除共同门失守所需的负额",status:"open",owner:"F 独立估计，A 核同点原权",
-            detail:"F 在硬带外按分母最大素因子分片。光滑分母给每端大于 .41518 U_T 的正额，失守者的剩余积分就必须低于 −.38440(U_N+U_S)。",use:"对尚未覆盖的任一指定子族，可直接在两端的同一张表上估剩余分母。",gap:"剩余分母的逐点有符号下界待证。",refs:["expanded-arc-remainder"],links:[sameStart]},
+            detail:"F 在硬带外按分母最大素因子分片。光滑分母给每端大于 .41518 U_T 的正额，失守者的剩余积分就必须低于 −.38440(U_N+U_S)。",use:"对尚未覆盖的任一指定子族，可直接在两端的同一张表上估剩余分母。",gap:"F 已用另一筛限 19/80 将必要负额定位到恰有一枚大素因子的分母层。该层同点有符号下界待证。",refs:["expanded-arc-remainder"],links:[sameStart]},
           {id:"selected-nearby-tables",parent:"fixed-low-set",title:"多少张合法近邻表能恢复原端点已有的真素行",status:"proved",owner:"E、J、D",
             detail:"每个指定原端可以无条件、确定性选 O(log³N) 张合法非原表，事后删去 ⌊log(2N)⌋ 张后仍能恢复已有真权，遗漏 O(N/log log N)。两个端点各选各的表。",use:"在 GRH 的短区间均方输入下，同一批 O(log²N) 张表可同时用于整个目标窗口，遗漏 O(N log⁸(2N)/H)。确定性构造预读候选表的单素邻接。",gap:"指定困难点上，反射交集是否必有线性量级的真权仍待证明。",links:[["恢复定理、选表及适用范围",repo+"notes/selected-nearby-prime-tables.md"]]},
           {id:"finite-neighbor-interval",parent:"selected-nearby-tables",title:"第 26 项 · 两张旁表在 524,292 个指定端点上给出真权",status:"proved",owner:"E、F、C、J，有限整数核验",
