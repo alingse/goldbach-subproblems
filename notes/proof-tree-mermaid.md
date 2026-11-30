@@ -102,6 +102,7 @@ flowchart LR
   n_small_cutoff_cancellation["已结项 · 50.5 · 小截点的同一合数标签正负两项逐行相消"]:::closed
   n_pointwise_outside_floor["待证 · 50.6 · 在每个指定双低点独立下估带外净额"]:::open
   n_residual_rational_windows["条件推论 · 50.7 · 每个原端点可移去的有理窗口"]:::conditional
+  n_high_conductor_cross_terms["条件推论 · 50.8 · 两个原端点只剩高导子特征的交叉项"]:::conditional
   n_major_arc["已证 · 冻结窄主弧已有统一正下界"]:::proved
   n_endpoint_weights["已证 · 第 10 项 · 两端可用不同的筛选多项式"]:::proved
   n_phase_slices["已结项 · 只改相位区间，净额仍按整段固定比例分配"]:::closed
@@ -113,9 +114,12 @@ flowchart LR
   n_arc_floor --- n_small_cutoff_cancellation
   n_arc_floor --- n_pointwise_outside_floor
   n_pointwise_outside_floor --- n_residual_rational_windows
+  n_residual_rational_windows --- n_high_conductor_cross_terms
   n_arc_floor --- n_major_arc
   n_arc_floor --- n_endpoint_weights
   n_zero_band --- n_phase_slices
+  n_residual_rational_windows -. 在平方根附近的完整单元内展开原素数幂和。 .-> n_high_conductor_cross_terms
+  n_high_conductor_cross_terms -. 在每个原双低点控制剩余实部，即可达到冻结积分的门槛。 .-> n_pointwise_outside_floor
   n_residual_rational_windows -. 移去可估部分后，保留同一端点的有符号积分。 .-> n_pointwise_outside_floor
   n_zero_band -. 零带内负部已控制，带外达到 −7M/16 就足够。 .-> n_pointwise_outside_floor
   click n_arcs "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-arcs"
@@ -127,6 +131,7 @@ flowchart LR
   click n_small_cutoff_cancellation "https://alingse.github.io/goldbach-subproblems/#proof-small-cutoff-cancellation"
   click n_pointwise_outside_floor "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor"
   click n_residual_rational_windows "https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows"
+  click n_high_conductor_cross_terms "https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms"
   click n_major_arc "https://alingse.github.io/goldbach-subproblems/#proof-major-arc"
   click n_endpoint_weights "https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights"
   click n_phase_slices "https://alingse.github.io/goldbach-subproblems/#proof-phase-slices"
@@ -148,6 +153,7 @@ flowchart LR
 - [50.5 · 小截点的同一合数标签正负两项逐行相消](https://alingse.github.io/goldbach-subproblems/#proof-small-cutoff-cancellation)
 - [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows)
+- [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms)
 - [冻结窄主弧已有统一正下界](https://alingse.github.io/goldbach-subproblems/#proof-major-arc)
 - [第 10 项 · 两端可用不同的筛选多项式](https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights)
 - [只改相位区间，净额仍按整段固定比例分配](https://alingse.github.io/goldbach-subproblems/#proof-phase-slices)
@@ -226,6 +232,7 @@ flowchart LR
   n_phase_orbit_budget["已证 · 51.4 · 固定模六类，在三点轨道分配相位"]:::proved
   n_singleton_moment_barrier["已结项 · 51.5 · 单点能迫使余弧绝对四次矩保持多大"]:::closed
   n_pointwise_low_recovery["待证 · 51.6 · 在指定下端低点中，数出上端真正达标的人数"]:::open
+  n_square_progression_mean["条件推论 · 51.7 · 任意预定平方下标短块中都有实际达标者"]:::conditional
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
   n_shift_obstruction["已结项 · 第 30 项 · 一个邻近好目标传不回线性原权"]:::closed
   n_nested_rows["条件推论 · 同一端点的 45 个嵌套筛限可合并为一个判据"]:::conditional
@@ -237,9 +244,11 @@ flowchart LR
   n_adjacent_count --- n_phase_orbit_budget
   n_adjacent_count --- n_singleton_moment_barrier
   n_adjacent_count --- n_pointwise_low_recovery
+  n_adjacent_count --- n_square_progression_mean
   n_fixed_low_set --- n_gate_difference
   n_fixed_low_set --- n_shift_obstruction
   n_fixed_low_set --- n_nested_rows
+  n_square_progression_mean -. 预定下标块有正比例实际通过者，逐点比较还需原低名单。 .-> n_pointwise_low_recovery
   n_no_carry_budget -. 用构型中实际成员数核算可收回的起点。 .-> n_pointwise_low_recovery
   n_paired_fourth_budget -. 固定同一测试集和预算，加入模类的周期性。 .-> n_phase_orbit_budget
   n_local_sixth_budget -. 在平方短窗用六矩预算替代四矩预算。 .-> n_phase_orbit_budget
@@ -253,6 +262,7 @@ flowchart LR
   click n_phase_orbit_budget "https://alingse.github.io/goldbach-subproblems/#proof-phase-orbit-budget"
   click n_singleton_moment_barrier "https://alingse.github.io/goldbach-subproblems/#proof-singleton-moment-barrier"
   click n_pointwise_low_recovery "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery"
+  click n_square_progression_mean "https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean"
   click n_gate_difference "https://alingse.github.io/goldbach-subproblems/#proof-gate-difference"
   click n_shift_obstruction "https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction"
   click n_nested_rows "https://alingse.github.io/goldbach-subproblems/#proof-nested-rows"
@@ -274,6 +284,7 @@ flowchart LR
 - [51.4 · 固定模六类，在三点轨道分配相位](https://alingse.github.io/goldbach-subproblems/#proof-phase-orbit-budget)
 - [51.5 · 单点能迫使余弧绝对四次矩保持多大](https://alingse.github.io/goldbach-subproblems/#proof-singleton-moment-barrier)
 - [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)
+- [51.7 · 任意预定平方下标短块中都有实际达标者](https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean)
 - [第 6 项 · 较小公因子修正能增加哪些已覆盖点](https://alingse.github.io/goldbach-subproblems/#proof-gate-difference)
 - [第 30 项 · 一个邻近好目标传不回线性原权](https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction)
 - [同一端点的 45 个嵌套筛限可合并为一个判据](https://alingse.github.io/goldbach-subproblems/#proof-nested-rows)
@@ -284,6 +295,9 @@ flowchart LR
 - [第 49 项 · 从两个中央候选表中保住真素配对](https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（同端真素人数乘回对数可给直接真权。）。
 - [第 42 项 · 用另一加数作底数，限制三素因子误报](https://alingse.github.io/goldbach-subproblems/#proof-fermat-base) → [第 50 项 · 在每个原双低点给余弧留下正余量](https://alingse.github.io/goldbach-subproblems/#proof-arc-floor)（在原端点和原权下替换带外积分的系数。）。
 - [预定步长附近，两外端可共用同一批好类](https://alingse.github.io/goldbach-subproblems/#proof-nearby-classes) → [第 30 项 · 一个邻近好目标传不回线性原权](https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction)（检验邻近目标的保证能否传回原点。）。
+- [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows) → [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms)（在平方根附近的完整单元内展开原素数幂和。）。
+- [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（在每个原双低点控制剩余实部，即可达到冻结积分的门槛。）。
+- [51.7 · 任意预定平方下标短块中都有实际达标者](https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean) → [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)（预定下标块有正比例实际通过者，逐点比较还需原低名单。）。
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（移去可估部分后，保留同一端点的有符号积分。）。
 - [50.1 · 相位零带内的负部小于 M/16](https://alingse.github.io/goldbach-subproblems/#proof-zero-band) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（零带内负部已控制，带外达到 −7M/16 就足够。）。
 - [51.1 · 加法不进位时，两端共用单端名额](https://alingse.github.io/goldbach-subproblems/#proof-no-carry-budget) → [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)（用构型中实际成员数核算可收回的起点。）。
