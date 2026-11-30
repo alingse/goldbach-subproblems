@@ -1,37 +1,10 @@
-"""Finite arithmetic checks for square-progressions, adapted from I’s research code."""
+"""I. Arithmetic checks for a complete progression of square indices."""
 
 from fractions import Fraction
-from math import gcd, prod
+from math import gcd, lcm, prod
 
 from check_common_half_shift import primes_through
-
-
-def upper_singular_series(target, primes, twin_upper):
-    remainder = target
-    bound = 2 * twin_upper
-    for p in primes:
-        if p*p > remainder:
-            break
-        if remainder % p == 0:
-            if p > 2:
-                bound *= Fraction(p-1, p-2)
-            while remainder % p == 0:
-                remainder //= p
-    if remainder > 2:
-        bound *= Fraction(remainder-1, remainder-2)
-    return bound
-
-
-def certified_prime_ratio(target, primes, weights, twin_upper):
-    ordered = 0
-    for p in primes:
-        if p > target//2:
-            break
-        partner = target-p
-        ordered += (1 if partner == p else 2) * weights[p] * weights.get(partner, 0)
-    singular = upper_singular_series(target, primes, twin_upper)
-    # log 2 > 2(1/3 + (1/3)^3 / 3) = 56/81.
-    return Fraction(56, 81)**2 * ordered / (target * singular)
+from check_square_window_pairs import certified_prime_ratio
 
 
 def mobius_table(limit):
@@ -132,9 +105,34 @@ def check_actual_progressions():
           f"classes; minimum in [{lower}, {lower+1}]/10^6 at T={t}")
 
 
+def check_anchored_pairs():
+    checked = 0
+    for w in (2, 6, 10, 14, 30, 210):
+        for offset in (0, 2, 10, 54):
+            n0 = 2*w**12 + offset
+            step = lcm(12, w)
+            for sign in (-1, 1):
+                for j in range(1, 17):
+                    n = n0 + sign*step*j*j
+                    assert n % 12 == n0 % 12 and gcd(n, w) == gcd(n0, w)
+                    assert w**12 <= n
+                    checked += 1
+    targets = [(n0 + sign*12*j*j, n0 + sign*12*j*j + 2)
+               for n0 in (6158, 9722, 65546) for sign in (-1, 1) for j in range(1, 9)]
+    primes = primes_through(max(t for _, t in targets))
+    weights = {p: p.bit_length()-1 for p in primes}
+    twin_upper = prod(1 - Fraction(1, (p-1)**2) for p in primes if 2 < p <= 31)
+    for lower, upper in targets:
+        assert 2**12 <= lower and lower % 12 == 2
+        assert all(certified_prime_ratio(t, primes, weights, twin_upper) > Fraction(5, 8)
+                   for t in (lower, upper))
+    print(f"anchored offsets: {checked} wheel/legality checks; {len(targets)} real gap-two pairs")
+
+
 if __name__ == "__main__":
     check_rational_grids()
     check_weyl_spacing()
     check_local_roots()
     check_weighted_windows()
     check_actual_progressions()
+    check_anchored_pairs()
