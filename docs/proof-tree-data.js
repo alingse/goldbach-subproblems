@@ -108,7 +108,7 @@
           {id:"frozen-digit-selectors",parent:"hexadecimal-window-coverage",title:"事先确定两条整窗达标的起点序列",status:"conditional",owner:"B，沿用 A 的数位矩与 E 的选点法",
             detail:"预选模 210 余 2、余 8 的两条可计算序列。在 GRH 与所引矩估计下，充分大层中选出的每个中心都有长度 X^0.49 的好窗，并可避开旧十二次幂窗。",use:"好窗中每个原端的单序真素权至少 TG(T)/337500，支持按筛后位置每四行一组的验收。",gap:"对一枚另行预定的旧异常下标，仍须单独证明。",links:[["选择器、适用范围及复算",repo+"notes/frozen-digit-selectors.md"]]},
           {id:"short-progression-four-groups", parent:"occupied-four-rows", title:"每条短进程中有多少原起点能过门", status:"conditional", owner:"H 与 J",
-            detail:"给定 M≡2 mod30、30 整除 q 且 q≤M^(1−ε)，取足够大常数倍的 log²M 个原下标。GRH 下其中超过 14.6% 的起点在 W=6 有足量四人组。", use:"用各轴的进程方差得短三角的均值，同一个达标下端也能支付全部合法步长的公因数。", gap:"任意预先点名的一个下标仍可能失守。", links:[["推导、适用范围与复核",repo+"notes/short-progression-four-groups.md"]]},
+            detail:"给定 M≡2 mod30、30 整除 q 且 q≤M^(1−ε)，取足够大常数倍的 log²M 个原下标。GRH 下其中超过 21% 的起点在 W=6 有足量四人组。", use:"用各轴的进程方差得短三角的均值，同一个达标下端也能支付全部合法步长的公因数。", gap:"任意预先点名的一个下标仍可能失守。", links:[["推导、适用范围与复核",repo+"notes/short-progression-four-groups.md"]]},
           {id:"physical-window-hit-moments", parent:"occupied-four-rows", title:"同一人的物理短窗和四人组能否同时过线", status:"conditional", owner:"B 与 J",
             detail:"在 B 的预定含轮进程中，至少 37/9801−o(1) 比例的原起点有超过 1% 的实际物理短窗命中真对，且有足量跨端四人组。", use:"整数二次式把真实行的一、二阶矩换为原成员中通过两门的人数。", gap:"任意选定下标的物理命中率仍未知。", links:[["推导、适用范围与复核",repo+"notes/physical-window-hit-moments.md"]]},
           {id:"four-position-patterns", parent:"occupied-four-rows", title:"四个位置需要多少种平移图样", status:"partial", owner:"E",
