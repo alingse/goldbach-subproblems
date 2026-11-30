@@ -45,6 +45,7 @@ flowchart LR
   n_single_octave_prime_rows["条件推论 · 50.10 · 在一段余弧窗读出两个原端的真权"]:::conditional
   n_quartic_row_cost["已证 · 50.11 · 独立四次和下界怎样与逐格人数合用"]:::proved
   n_expanded_arc_remainder["待证 · 50.12 · 独立下估扩充主弧外的四次加权净额"]:::open
+  n_rough_selected_starts["条件推论 · 用短窗内的试除人数确定一个可过门的起点"]:::conditional
   n_centered_outer_floor["待证 · 真半素的最低扣费怎样放宽逐点门槛"]:::open
   n_reflected_selberg_mass["待证 · 用二阶、三阶权消去极外表的半素数"]:::open
   n_outer_positive_window_complement["待证 · 扣除非目标相消后，极外表还保留多少原目标权"]:::open
@@ -66,6 +67,7 @@ flowchart LR
   n_pointwise_outside_floor --- n_single_octave_prime_rows
   n_arc_floor --- n_quartic_row_cost
   n_arc_floor --- n_expanded_arc_remainder
+  n_expanded_arc_remainder --- n_rough_selected_starts
   n_expanded_arc_remainder --- n_centered_outer_floor
   n_expanded_arc_remainder --- n_reflected_selberg_mass
   n_expanded_arc_remainder --- n_outer_positive_window_complement
@@ -225,6 +227,7 @@ flowchart LR
   click n_single_octave_prime_rows "https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows"
   click n_quartic_row_cost "https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost"
   click n_expanded_arc_remainder "https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder"
+  click n_rough_selected_starts "https://alingse.github.io/goldbach-subproblems/#proof-rough-selected-starts"
   click n_centered_outer_floor "https://alingse.github.io/goldbach-subproblems/#proof-centered-outer-floor"
   click n_reflected_selberg_mass "https://alingse.github.io/goldbach-subproblems/#proof-reflected-selberg-mass"
   click n_outer_positive_window_complement "https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement"
