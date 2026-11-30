@@ -9,6 +9,12 @@ Two research notes grew out of a question about Goldbach representations at a pr
 
 ## Research Map
 
+[引理价值与下游用途表](notes/lemma-inventory.md) · [Mermaid 总览与四张分支图](notes/proof-tree-mermaid.md) · [完整图源](docs/proof-tree.mmd)
+
+The [two-endpoint results and their uses (中文)](notes/two-endpoint-lemmas.md) trace the proof dependencies from positive-density coverage to the remaining pointwise estimates. The [reflected Vaughan weight](notes/reflected-vaughan-weight.md) has a separate derivation and exact checks.
+
+Open the [interactive proof tree](https://alingse.github.io/goldbach-subproblems/#proof-tree) to select a proposition, follow its dependencies, or filter for unfinished work.
+
 The original interactive map follows the proposed routes to the two-endpoint Goldbach bound. Select a node to inspect its mathematical role, or open the team view to explore the project discussions. This Chinese-language map is the first published version, archived on 29 November 2026. [Open the Research Map](https://alingse.github.io/goldbach-subproblems/) · [Standalone HTML](docs/index.html) · [Original publication](https://github.com/alingse/alingse.github.io/blob/bdb94c30f1c088cab00aad247408a75c347c8ee3/goldbach/research-map.html)
 
 ## Reproduce the Lean checks

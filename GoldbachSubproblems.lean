@@ -5,3 +5,5 @@ public import GoldbachSubproblems.FermatAlgebra
 public import GoldbachSubproblems.FermatSplitExample
 public import GoldbachSubproblems.ShortDivisors
 public import GoldbachSubproblems.FourAtomCutoff
+public import GoldbachSubproblems.TwoEndpointCertificates
+public import GoldbachSubproblems.PrimeRows
