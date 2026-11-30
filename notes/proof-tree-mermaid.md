@@ -229,6 +229,7 @@ flowchart LR
   n_crossed_prime_margins["已证 · 49.1 · 两侧分组不同，能保证多少双素行"]:::proved
   n_disjoint_physical_credit["条件推论 · 49.2 · 在同一原点合计中央、外段和预留窄带的真权"]:::conditional
   n_midpoint_mixed_semiprimes["待证 · 中点两侧的半素数能补回多少重复扣除的行"]:::open
+  n_same_start_central_outer["条件推论 · 中央净人数与极外正部在同一起点合过门槛"]:::conditional
   n_rough_fifth_local_factor["已证 · 五次根粗伙伴的候选数保留完整公因数修正"]:::proved
   n_central_first_sieve_loss["待证 · 同一中央半窗的浅筛与首次剥离"]:::open
   n_small_tail["条件推论 · 带外半素数的实际计数给出条件性门槛"]:::conditional
@@ -243,6 +244,7 @@ flowchart LR
   n_candidate_floor --- n_crossed_prime_margins
   n_candidate_floor --- n_disjoint_physical_credit
   n_disjoint_physical_credit --- n_midpoint_mixed_semiprimes
+  n_disjoint_physical_credit --- n_same_start_central_outer
   n_disjoint_physical_credit --- n_rough_fifth_local_factor
   n_disjoint_physical_credit --- n_central_first_sieve_loss
   n_candidate_floor --- n_small_tail
@@ -259,6 +261,7 @@ flowchart LR
   click n_crossed_prime_margins "https://alingse.github.io/goldbach-subproblems/#proof-crossed-prime-margins"
   click n_disjoint_physical_credit "https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit"
   click n_midpoint_mixed_semiprimes "https://alingse.github.io/goldbach-subproblems/#proof-midpoint-mixed-semiprimes"
+  click n_same_start_central_outer "https://alingse.github.io/goldbach-subproblems/#proof-same-start-central-outer"
   click n_rough_fifth_local_factor "https://alingse.github.io/goldbach-subproblems/#proof-rough-fifth-local-factor"
   click n_central_first_sieve_loss "https://alingse.github.io/goldbach-subproblems/#proof-central-first-sieve-loss"
   click n_small_tail "https://alingse.github.io/goldbach-subproblems/#proof-small-tail"
@@ -283,6 +286,7 @@ flowchart LR
 - [49.1 · 两侧分组不同，能保证多少双素行](https://alingse.github.io/goldbach-subproblems/#proof-crossed-prime-margins)
 - [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit)
 - [中点两侧的半素数能补回多少重复扣除的行](https://alingse.github.io/goldbach-subproblems/#proof-midpoint-mixed-semiprimes)
+- [中央净人数与极外正部在同一起点合过门槛](https://alingse.github.io/goldbach-subproblems/#proof-same-start-central-outer)
 - [五次根粗伙伴的候选数保留完整公因数修正](https://alingse.github.io/goldbach-subproblems/#proof-rough-fifth-local-factor)
 - [同一中央半窗的浅筛与首次剥离](https://alingse.github.io/goldbach-subproblems/#proof-central-first-sieve-loss)
 - [带外半素数的实际计数给出条件性门槛](https://alingse.github.io/goldbach-subproblems/#proof-small-tail)
