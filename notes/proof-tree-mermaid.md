@@ -259,6 +259,7 @@ flowchart LR
   n_central_prefix_saving["条件推论 · 同一双端中央矩阵比空表低多少即可过门"]:::conditional
   n_square_progression_mean["条件推论 · 51.7 · 平方偏移中两端各自达标的成员有多少"]:::conditional
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
+  n_selected_nearby_tables["条件推论 · 一组合法近邻表示表可同时恢复全部目标的原真行"]:::conditional
   n_shift_obstruction["已结项 · 第 30 项 · 一个邻近好目标传不回线性原权"]:::closed
   n_nested_rows["条件推论 · 同一端点的 45 个嵌套筛限可合并为一个判据"]:::conditional
   n_low_points --- n_fixed_low_set
@@ -272,6 +273,7 @@ flowchart LR
   n_pointwise_low_recovery --- n_central_prefix_saving
   n_adjacent_count --- n_square_progression_mean
   n_fixed_low_set --- n_gate_difference
+  n_fixed_low_set --- n_selected_nearby_tables
   n_fixed_low_set --- n_shift_obstruction
   n_fixed_low_set --- n_nested_rows
   n_square_progression_mean -. 短块有正比例实际通过者；较长二次块有 K−o(K) 个下标两端各过线，指定中心仍可能例外。 .-> n_pointwise_low_recovery
@@ -292,6 +294,7 @@ flowchart LR
   click n_central_prefix_saving "https://alingse.github.io/goldbach-subproblems/#proof-central-prefix-saving"
   click n_square_progression_mean "https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean"
   click n_gate_difference "https://alingse.github.io/goldbach-subproblems/#proof-gate-difference"
+  click n_selected_nearby_tables "https://alingse.github.io/goldbach-subproblems/#proof-selected-nearby-tables"
   click n_shift_obstruction "https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction"
   click n_nested_rows "https://alingse.github.io/goldbach-subproblems/#proof-nested-rows"
   classDef open fill:#fff0e8,stroke:#a74d26,color:#20332d
@@ -315,6 +318,7 @@ flowchart LR
 - [同一双端中央矩阵比空表低多少即可过门](https://alingse.github.io/goldbach-subproblems/#proof-central-prefix-saving)
 - [51.7 · 平方偏移中两端各自达标的成员有多少](https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean)
 - [第 6 项 · 较小公因子修正能增加哪些已覆盖点](https://alingse.github.io/goldbach-subproblems/#proof-gate-difference)
+- [一组合法近邻表示表可同时恢复全部目标的原真行](https://alingse.github.io/goldbach-subproblems/#proof-selected-nearby-tables)
 - [第 30 项 · 一个邻近好目标传不回线性原权](https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction)
 - [同一端点的 45 个嵌套筛限可合并为一个判据](https://alingse.github.io/goldbach-subproblems/#proof-nested-rows)
 
