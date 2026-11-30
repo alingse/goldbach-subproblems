@@ -135,6 +135,7 @@ flowchart LR
   n_single_octave_prime_rows["条件推论 · 50.10 · 在一段余弧窗读出两个原端的真权"]:::conditional
   n_quartic_row_cost["已证 · 50.11 · 独立四次和下界怎样与逐格人数合用"]:::proved
   n_expanded_arc_remainder["待证 · 50.12 · 独立下估扩充主弧外的四次加权净额"]:::open
+  n_centered_outer_floor["待证 · 真半素的最低扣费怎样放宽逐点门槛"]:::open
   n_reflected_selberg_mass["待证 · 用二阶、三阶权消去极外表的半素数"]:::open
   n_outer_positive_window_complement["待证 · 扣除非目标相消后，极外表还保留多少原目标权"]:::open
   n_periodic_prime_margins["条件推论 · 同余格中的单侧人数能保证多少原配对"]:::conditional
@@ -155,6 +156,7 @@ flowchart LR
   n_pointwise_outside_floor --- n_single_octave_prime_rows
   n_arc_floor --- n_quartic_row_cost
   n_arc_floor --- n_expanded_arc_remainder
+  n_expanded_arc_remainder --- n_centered_outer_floor
   n_expanded_arc_remainder --- n_reflected_selberg_mass
   n_expanded_arc_remainder --- n_outer_positive_window_complement
   n_outer_positive_window_complement --- n_periodic_prime_margins
@@ -182,6 +184,7 @@ flowchart LR
   click n_single_octave_prime_rows "https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows"
   click n_quartic_row_cost "https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost"
   click n_expanded_arc_remainder "https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder"
+  click n_centered_outer_floor "https://alingse.github.io/goldbach-subproblems/#proof-centered-outer-floor"
   click n_reflected_selberg_mass "https://alingse.github.io/goldbach-subproblems/#proof-reflected-selberg-mass"
   click n_outer_positive_window_complement "https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement"
   click n_periodic_prime_margins "https://alingse.github.io/goldbach-subproblems/#proof-periodic-prime-margins"
@@ -212,6 +215,7 @@ flowchart LR
 - [50.10 · 在一段余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows)
 - [50.11 · 独立四次和下界怎样与逐格人数合用](https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost)
 - [50.12 · 独立下估扩充主弧外的四次加权净额](https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder)
+- [真半素的最低扣费怎样放宽逐点门槛](https://alingse.github.io/goldbach-subproblems/#proof-centered-outer-floor)
 - [用二阶、三阶权消去极外表的半素数](https://alingse.github.io/goldbach-subproblems/#proof-reflected-selberg-mass)
 - [扣除非目标相消后，极外表还保留多少原目标权](https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement)
 - [同余格中的单侧人数能保证多少原配对](https://alingse.github.io/goldbach-subproblems/#proof-periodic-prime-margins)
@@ -441,6 +445,7 @@ flowchart LR
 - [51.8.1 · 混合不足者必须留下多少逐标签亏损](https://alingse.github.io/goldbach-subproblems/#proof-mixed-label-deficit) → [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight)（每名混合不足者都贡献固定比例的非负亏损。）。
 - [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight) → [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)（条件总量除以每人最低贡献，给双名单交集一个可比较的上界。）。
 - [51.8.3 · 混合充足时把中央人数兑现为原真权](https://alingse.github.io/goldbach-subproblems/#proof-mixed-enough-net) → [51.8 · 在原困难成员上核实新增，或证明该集合为空](https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit)（混合充足的成员扣清中央费用，或加同点极外权后直接验原门。）。
+- [真半素的最低扣费怎样放宽逐点门槛](https://alingse.github.io/goldbach-subproblems/#proof-centered-outer-floor) → [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)（独立估计混合不足名单上的两端亏损乘积总量，才能把逐段必要条件转成真实交集人数界。）。
 - [51.8.4 · 在剩余分母片上排除共同门失守所需的负额](https://alingse.github.io/goldbach-subproblems/#proof-rest-denominator-loss) → [51.8 · 在原困难成员上核实新增，或证明该集合为空](https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit)（在任何剩余子族排除其余分母的必要负额，即可在该子族排除共同门失守。）。
 - [49.1 · 两侧分组不同，能保证多少双素行](https://alingse.github.io/goldbach-subproblems/#proof-crossed-prime-margins) → [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit)（在同一候选行集内用交叉分组算人数，再乘该处的有序真权下界。）。
 - [49.2 · 在同一原点合计中央、外段和预留窄带的真权](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-physical-credit) → [50.12 · 独立下估扩充主弧外的四次加权净额](https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder)（在同一预定等差类的每个原点对上，已认证的剩余真权 B 可抵扣光滑补权所需的下界。）。
