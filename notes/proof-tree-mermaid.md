@@ -46,6 +46,7 @@ flowchart LR
 flowchart LR
   n_coverage["好端点与共同剩余类的覆盖"]:::branch
   n_fifth_prime_position["部分交付 · 五个位置中，真素数能否落在原来那一处"]:::partial
+  n_upper_endpoint_dominance["条件推论 · 同一窄带内，下端不足时有多少上端能达标"]:::conditional
   n_pointwise_choice["条件推论 · 直接真素下界或两份余弧下界，逐对任选其一"]:::conditional
   n_perelli_wheel_boundary["已证 · 最大步长边界：几乎所有 W 的原两端各自达标"]:::proved
   n_hexadecimal_window_coverage["条件推论 · 十六进制数位中心附近的整段真素数对"]:::conditional
@@ -71,6 +72,7 @@ flowchart LR
   n_single_point_route["待证 · 官网拆法 4e4c5955 · 单个偶数的配对权有统一下界"]:::open
   n_two_step_route["条件推论 · 官网拆法 25f7853f · 固定步长 2 与其余步长分别证明"]:::conditional
   n_pointwise_choice --- n_fifth_prime_position
+  n_pointwise_choice --- n_upper_endpoint_dominance
   n_coverage --- n_pointwise_choice
   n_pointwise_choice --- n_perelli_wheel_boundary
   n_pointwise_choice --- n_hexadecimal_window_coverage
@@ -109,12 +111,15 @@ flowchart LR
   n_occupied_four_rows -. 同一原端点的共同候选窗若有足够的覆盖率，扣去误报后可保证真素数对。 .-> n_pointwise_choice
   n_physical_window_hit_moments -. 真正命中短窗的原成员和有四人组证书的原成员在同一下标上计交。 .-> n_occupied_four_rows
   n_short_progression_four_groups -. 同一进程中这些好起点自身的下端足以支付所有合法步长。 .-> n_pointwise_choice
+  n_short_progression_four_groups -. 把短进程的两轴素数方差用于 N+2，并在两端固定同一个更短的首素区间。 .-> n_upper_endpoint_dominance
+  n_upper_endpoint_dominance -. 在构造的进程中，这些起点只凭 N+2 在窄带中的真素权就达到步长二的门槛。 .-> n_pointwise_choice
   n_four_position_patterns -. 图样种数给原四人下界方案的必要条件。 .-> n_occupied_four_rows
   n_fifth_prime_position -. 逐指定起点控制原位置命中与对照之比，能覆盖固定步长 6。 .-> n_pointwise_choice
   n_primorial_step_comparison -. 同一好下标右窗内的各偶端都有原窄带真权，窗口包含这个下标的所有合法步长。 .-> n_pointwise_choice
   n_twelfth_power_windows -. 几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。 .-> n_pointwise_choice
   click n_coverage "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-coverage"
   click n_fifth_prime_position "https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position"
+  click n_upper_endpoint_dominance "https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance"
   click n_pointwise_choice "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice"
   click n_perelli_wheel_boundary "https://alingse.github.io/goldbach-subproblems/#proof-perelli-wheel-boundary"
   click n_hexadecimal_window_coverage "https://alingse.github.io/goldbach-subproblems/#proof-hexadecimal-window-coverage"
@@ -150,6 +155,7 @@ flowchart LR
 在交互图查看本支各命题的适用范围和证明。
 
 - [五个位置中，真素数能否落在原来那一处](https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position)
+- [同一窄带内，下端不足时有多少上端能达标](https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance)
 - [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)
 - [最大步长边界：几乎所有 W 的原两端各自达标](https://alingse.github.io/goldbach-subproblems/#proof-perelli-wheel-boundary)
 - [十六进制数位中心附近的整段真素数对](https://alingse.github.io/goldbach-subproblems/#proof-hexadecimal-window-coverage)
@@ -407,6 +413,7 @@ flowchart LR
   n_original_set_audit["待证 · 51.8 · 在原困难成员上核实新增，或证明该集合为空"]:::open
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
   n_anchor_shared_primes["部分交付 · 指定起点能在多少邻点找到同一枚首素数"]:::partial
+  n_lower_list_shift_leakage["部分交付 · 下端完整真权不足的名单中，哪些原上端能补足"]:::partial
   n_joint_mixed_residual["待证 · 51.8 · 同一个起点上两种失败能重合多少"]:::open
   n_digit_sphere_mixed_gates["条件推论 · 同一份翻位名单能否同时通过两道门"]:::conditional
   n_single_endpoint_prime_margins["已结项 · 单侧素数统计能辨别孤立双低吗"]:::closed
@@ -435,6 +442,7 @@ flowchart LR
   n_adjacent_count --- n_original_set_audit
   n_fixed_low_set --- n_gate_difference
   n_joint_mixed_residual --- n_anchor_shared_primes
+  n_joint_mixed_residual --- n_lower_list_shift_leakage
   n_original_set_audit --- n_joint_mixed_residual
   n_joint_mixed_residual --- n_digit_sphere_mixed_gates
   n_joint_mixed_residual --- n_single_endpoint_prime_margins
@@ -456,6 +464,7 @@ flowchart LR
   n_mixed_enough_net -. 混合充足的成员扣清中央费用，或加同点极外权后直接验原门。 .-> n_original_set_audit
   n_rest_denominator_loss -. 在任何剩余子族排除其余分母的必要负额，即可在该子族排除共同门失守。 .-> n_original_set_audit
   n_digit_sphere_mixed_gates -. 在同一翻位子族上，同时验两个端点的混合人数和外段真权，得到局部的共同例外界。 .-> n_joint_mixed_residual
+  n_lower_list_shift_leakage -. 在同一个非空下端不足名单上扣除平均移出人数，余下的正数才计为原成员。 .-> n_original_set_audit
   n_anchor_shared_primes -. 原处亏损会迫使同一批邻点的两列共享读数同时偏低。 .-> n_joint_mixed_residual
   n_high_d_partner_count -. 在原端点一旦满足高 d 条件，该端的真权就足以支付这一对的下界。 .-> n_pointwise_low_recovery
   n_square_progression_mean -. 短块有正比例实际通过者；较长二次块有 K−o(K) 个下标两端各过线，指定中心仍可能例外。 .-> n_pointwise_low_recovery
@@ -478,6 +487,7 @@ flowchart LR
   click n_original_set_audit "https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit"
   click n_gate_difference "https://alingse.github.io/goldbach-subproblems/#proof-gate-difference"
   click n_anchor_shared_primes "https://alingse.github.io/goldbach-subproblems/#proof-anchor-shared-primes"
+  click n_lower_list_shift_leakage "https://alingse.github.io/goldbach-subproblems/#proof-lower-list-shift-leakage"
   click n_joint_mixed_residual "https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual"
   click n_digit_sphere_mixed_gates "https://alingse.github.io/goldbach-subproblems/#proof-digit-sphere-mixed-gates"
   click n_single_endpoint_prime_margins "https://alingse.github.io/goldbach-subproblems/#proof-single-endpoint-prime-margins"
@@ -516,6 +526,7 @@ flowchart LR
 - [51.8 · 在原困难成员上核实新增，或证明该集合为空](https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit)
 - [第 6 项 · 较小公因子修正能增加哪些已覆盖点](https://alingse.github.io/goldbach-subproblems/#proof-gate-difference)
 - [指定起点能在多少邻点找到同一枚首素数](https://alingse.github.io/goldbach-subproblems/#proof-anchor-shared-primes)
+- [下端完整真权不足的名单中，哪些原上端能补足](https://alingse.github.io/goldbach-subproblems/#proof-lower-list-shift-leakage)
 - [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)
 - [同一份翻位名单能否同时通过两道门](https://alingse.github.io/goldbach-subproblems/#proof-digit-sphere-mixed-gates)
 - [单侧素数统计能辨别孤立双低吗](https://alingse.github.io/goldbach-subproblems/#proof-single-endpoint-prime-margins)
@@ -571,6 +582,10 @@ flowchart LR
 - [旧整数名单上还容许多少双低起点](https://alingse.github.io/goldbach-subproblems/#proof-sidon-window-exceptions) → [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)（在原先构造的同一份整数名单上，任何混合不足与真实双低的交集都受新的双低人数上界约束。）。
 - [同一人的物理短窗和四人组能否同时过线](https://alingse.github.io/goldbach-subproblems/#proof-physical-window-hit-moments) → [两轴占位后的四行分组能认证多少真对](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows)（真正命中短窗的原成员和有四人组证书的原成员在同一下标上计交。）。
 - [每条短进程中有多少原起点能过门](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-four-groups) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（同一进程中这些好起点自身的下端足以支付所有合法步长。）。
+- [每条短进程中有多少原起点能过门](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-four-groups) → [同一窄带内，下端不足时有多少上端能达标](https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance)（把短进程的两轴素数方差用于 N+2，并在两端固定同一个更短的首素区间。）。
+- [同一窄带内，下端不足时有多少上端能达标](https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（在构造的进程中，这些起点只凭 N+2 在窄带中的真素权就达到步长二的门槛。）。
+- [同一窄带内，下端不足时有多少上端能达标](https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance) → [下端完整真权不足的名单中，哪些原上端能补足](https://alingse.github.io/goldbach-subproblems/#proof-lower-list-shift-leakage)（若实际下端名单的每个短窗均在构造范围内，可将这些窗口的上端达标比例代入计数引理。）。
+- [下端完整真权不足的名单中，哪些原上端能补足](https://alingse.github.io/goldbach-subproblems/#proof-lower-list-shift-leakage) → [51.8 · 在原困难成员上核实新增，或证明该集合为空](https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit)（在同一个非空下端不足名单上扣除平均移出人数，余下的正数才计为原成员。）。
 - [四个位置需要多少种平移图样](https://alingse.github.io/goldbach-subproblems/#proof-four-position-patterns) → [两轴占位后的四行分组能认证多少真对](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows)（图样种数给原四人下界方案的必要条件。）。
 - [半素矩形能在另一端收回真权吗](https://alingse.github.io/goldbach-subproblems/#proof-cross-endpoint-factor-rectangles) → [步长 6 · 在指定两端用两笔人数保住真对](https://alingse.github.io/goldbach-subproblems/#proof-wheel-six-margins)（跨端回收只有低阶，原端仍须独立支付合数损失。）。
 - [五个位置中，真素数能否落在原来那一处](https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（逐指定起点控制原位置命中与对照之比，能覆盖固定步长 6。）。
