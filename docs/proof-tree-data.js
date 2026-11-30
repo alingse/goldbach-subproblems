@@ -18,6 +18,7 @@
     uses: [
       ["arc-floor", "pointwise-choice", "余弧下界给出逐点三选一中的两条路径。"],
       ["candidate-floor", "pointwise-choice", "同端真素人数乘回对数可给直接真权。"],
+      ["polylog-wheel-classes", "large-wheel-classes", "在已有小模类的提升中，用逐类上筛把真权总量转成达标类的比例。"],
       ["polylog-wheel-classes", "half-classes", "对好下端和多对数范围内的公因数，每个既约类都有足量中央真权。"],
       ["twelfth-power-windows", "pointwise-choice", "几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。"],
       ["fermat-base", "arc-floor", "在原端点和原权下替换带外积分的系数。"],
@@ -64,6 +65,8 @@
           {id:"polylog-wheel-classes",parent:"half-classes",title:"十二次幂附近短窗中，小模数的每个首素类都有真权下界",status:"proved",owner:"D 纸笔推导，J 复核局部系数与余弧平移",
             detail:"令 X=Y¹²。固定 B>0，在长度至少 Y^(1/3+ε) 的 w 窗内，至多 (log(2X))^B 个预定非负偶偏移 c≤X 共用一份例外集。对好偶下标、两个原端 T=w¹²+c 或 w¹²+c+w、每个 d∣T 且 d≤(log(2X))^B，以及每个既约类，中央真素配对权都达到固定相对精度的渐近式。",
             use:"取 d=gcd(N,W′) 后，只要它在这个模数范围，下端每个既约类已经独立达到官网半数类门槛。逐类渐近来自纸笔估计，脚本复核有限局部系数。",gap:"指定下标可能例外。在 N=w¹²、W′=w 的边界，模数 d=w 通常超出这里的多对数范围。",links:[["推导、Lopez 的固定模前例与复算",repo+"notes/perelli-wheel-boundary.md#短窗内所有多对数模的中央首素类"],["局部系数的有理数核验",repo+"scripts/check_perelli_wheel_classes.py"]],refs:["perelli-wheel-boundary"]},
+          {id:"large-wheel-classes",parent:"half-classes",title:"真实边界大模数中，固定正比例的类有足量真权",status:"proved",owner:"D、J",
+            detail:"在十二次幂短窗已控制的下标上，每个 d∣T、d≤T¹⁄¹² 都有固定正比例的既约类达到中央真素权门槛。每个已控制的小模类里，其提升也有统一正比例。这涵盖 d=w、N=w¹² 的大模边界。",use:"同一对好端点上，按归一类权做正负剩余类对称化。其偶非主特征平方和若至多 1/64，就能保证至少半数类过门。",gap:"指定下标可例外。两个端点可以在同一批类上集中；粗类均值和逐类上界允许仅三分之一类过门的数值模型。",links:[["逐类上筛、半数条件与有限模型",repo+"notes/perelli-wheel-boundary.md#十二次根范围的大模数能覆盖多少类"]],refs:["polylog-wheel-classes"]},
           {id:"nearby-classes",parent:"half-classes",title:"预定步长附近，两外端可共用同一批好类",status:"proved",owner:"I、J",
             detail:"在 GRH 和进程均方估计下，固定偶端 T、偶平方自由 g∣T 及中心 m₀，在满足长度门槛的每个索引短窗中，有许多合法 W′。每个 W′ 都有至少 ⌈φ(g)/2⌉ 个共同类，在 T−W′ 和 T+W′ 各自达 Tg/(1000φ(g)²)。",
             use:"A 在 #0914 验收纸笔估计与三条有限 Lean 引理。取起点 T−W′ 和 T 可得两个官网实例。",gap:"好步长 W′ 可以依赖窗口，事前指定的 W 仍可能例外。",links:[certificates,["共同半数类的整数复算",repo+"scripts/check_common_half_shift.py"]]},

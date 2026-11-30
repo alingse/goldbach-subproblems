@@ -2,6 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
+from itertools import product
 from math import gcd, isqrt, lcm
 
 from check_common_half_shift import mobius, ramanujan
@@ -82,7 +83,50 @@ def check_major_coefficients():
     print(f"Major-arc residue coefficients: {checks:,} exact rational identities")
 
 
+def check_large_wheel_bounds():
+    local_cases = tables = examples = 0
+    for d in range(1, 31):
+        for target in (2 * d, 6 * d, 14 * d):
+            for a in range(d):
+                if gcd(a, d) != 1:
+                    continue
+                for prime in (2, 3, 5, 7, 11, 13, 17, 19):
+                    exclusions = sum((a + d * t) * (target - a - d * t) % prime == 0
+                                     for t in range(prime))
+                    predicted = 0 if d % prime == 0 else (1 if target % prime == 0 else 2)
+                    assert exclusions == predicted
+                    local_cases += 1
+    threshold = Fraction(1, 16)
+    ceiling = Fraction(3, 4)
+    for values in product((0, threshold, Fraction(1, 4), ceiling), repeat=5):
+        mean = Fraction(sum(values), len(values))
+        if mean < Fraction(3, 16):
+            continue
+        variance = sum((v - mean) ** 2 for v in values) / len(values)
+        passing = Fraction(sum(v >= threshold for v in values), len(values))
+        assert passing >= (mean - threshold) / (ceiling - threshold)
+        assert 1 - passing <= variance / (variance + (mean - threshold) ** 2)
+        if variance <= (mean - threshold) ** 2:
+            assert passing >= Fraction(1, 2)
+        tables += 1
+    for p in range(7, 500, 6):
+        if not is_prime(p):
+            continue
+        cubes = {pow(b, 3, p) for b in range(1, p)}
+        assert {(-b) % p for b in cubes} == cubes
+        units = [a for a in range(2 * p) if gcd(a, 2 * p) == 1]
+        values = [ceiling if a % p in cubes else 0 for a in units]
+        mean = Fraction(sum(values), len(values))
+        assert mean == Fraction(1, 4)
+        assert sum(v >= threshold for v in values) * 3 == len(values)
+        assert sum((v - mean) ** 2 for v in values) / len(values) == Fraction(1, 8)
+        examples += 1
+    print(f"Large wheels: {local_cases:,} local exclusions, {tables} finite variance bounds,"
+          f" {examples} cubic-residue tables")
+
+
 if __name__ == "__main__":
     check_ordered_rows()
     check_wheels()
     check_major_coefficients()
+    check_large_wheel_bounds()

@@ -51,6 +51,7 @@ flowchart LR
   n_good_endpoints["已证 · 第 1 项 · 任一端落在正比例好点集即可过关"]:::proved
   n_half_classes["待证 · 官网拆法 515fb254 · 至少半数首素数类同时积累足量真权"]:::open
   n_polylog_wheel_classes["已证 · 十二次幂附近短窗中，小模数的每个首素类都有真权下界"]:::proved
+  n_large_wheel_classes["已证 · 真实边界大模数中，固定正比例的类有足量真权"]:::proved
   n_nearby_classes["已证 · 预定步长附近，两外端可共用同一批好类"]:::proved
   n_fixed_step_exceptions["已证 · 固定原步长，逐起点计数半数类失败的例外"]:::proved
   n_single_point_route["待证 · 官网拆法 4e4c5955 · 单个偶数的配对权有统一下界"]:::open
@@ -61,10 +62,12 @@ flowchart LR
   n_pointwise_choice --- n_good_endpoints
   n_coverage --- n_half_classes
   n_half_classes --- n_polylog_wheel_classes
+  n_half_classes --- n_large_wheel_classes
   n_half_classes --- n_nearby_classes
   n_half_classes --- n_fixed_step_exceptions
   n_coverage --- n_single_point_route
   n_coverage --- n_two_step_route
+  n_polylog_wheel_classes -. 在已有小模类的提升中，用逐类上筛把真权总量转成达标类的比例。 .-> n_large_wheel_classes
   n_polylog_wheel_classes -. 对好下端和多对数范围内的公因数，每个既约类都有足量中央真权。 .-> n_half_classes
   n_twelfth_power_windows -. 几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。 .-> n_pointwise_choice
   click n_coverage "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-coverage"
@@ -74,6 +77,7 @@ flowchart LR
   click n_good_endpoints "https://alingse.github.io/goldbach-subproblems/#proof-good-endpoints"
   click n_half_classes "https://alingse.github.io/goldbach-subproblems/#proof-half-classes"
   click n_polylog_wheel_classes "https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes"
+  click n_large_wheel_classes "https://alingse.github.io/goldbach-subproblems/#proof-large-wheel-classes"
   click n_nearby_classes "https://alingse.github.io/goldbach-subproblems/#proof-nearby-classes"
   click n_fixed_step_exceptions "https://alingse.github.io/goldbach-subproblems/#proof-fixed-step-exceptions"
   click n_single_point_route "https://alingse.github.io/goldbach-subproblems/#proof-single-point-route"
@@ -94,6 +98,7 @@ flowchart LR
 - [第 1 项 · 任一端落在正比例好点集即可过关](https://alingse.github.io/goldbach-subproblems/#proof-good-endpoints)
 - [官网拆法 515fb254 · 至少半数首素数类同时积累足量真权](https://alingse.github.io/goldbach-subproblems/#proof-half-classes)
 - [十二次幂附近短窗中，小模数的每个首素类都有真权下界](https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes)
+- [真实边界大模数中，固定正比例的类有足量真权](https://alingse.github.io/goldbach-subproblems/#proof-large-wheel-classes)
 - [预定步长附近，两外端可共用同一批好类](https://alingse.github.io/goldbach-subproblems/#proof-nearby-classes)
 - [固定原步长，逐起点计数半数类失败的例外](https://alingse.github.io/goldbach-subproblems/#proof-fixed-step-exceptions)
 - [官网拆法 4e4c5955 · 单个偶数的配对权有统一下界](https://alingse.github.io/goldbach-subproblems/#proof-single-point-route)
@@ -317,6 +322,7 @@ flowchart LR
 
 - [第 50 项 · 在每个原双低点给余弧留下正余量](https://alingse.github.io/goldbach-subproblems/#proof-arc-floor) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（余弧下界给出逐点三选一中的两条路径。）。
 - [第 49 项 · 从两个中央候选表中保住真素配对](https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（同端真素人数乘回对数可给直接真权。）。
+- [十二次幂附近短窗中，小模数的每个首素类都有真权下界](https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes) → [真实边界大模数中，固定正比例的类有足量真权](https://alingse.github.io/goldbach-subproblems/#proof-large-wheel-classes)（在已有小模类的提升中，用逐类上筛把真权总量转成达标类的比例。）。
 - [十二次幂附近短窗中，小模数的每个首素类都有真权下界](https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes) → [官网拆法 515fb254 · 至少半数首素数类同时积累足量真权](https://alingse.github.io/goldbach-subproblems/#proof-half-classes)（对好下端和多对数范围内的公因数，每个既约类都有足量中央真权。）。
 - [十二次幂附近的整段偶数同时满足真权渐近式](https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。）。
 - [第 42 项 · 用另一加数作底数，限制三素因子误报](https://alingse.github.io/goldbach-subproblems/#proof-fermat-base) → [第 50 项 · 在每个原双低点给余弧留下正余量](https://alingse.github.io/goldbach-subproblems/#proof-arc-floor)（在原端点和原权下替换带外积分的系数。）。
