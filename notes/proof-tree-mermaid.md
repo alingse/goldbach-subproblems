@@ -319,6 +319,7 @@ flowchart LR
   n_square_progression_mean["条件推论 · 51.7 · 平方偏移中两端各自达标的成员有多少"]:::conditional
   n_original_set_audit["待证 · 51.8 · 在原困难成员上核实新增，或证明该集合为空"]:::open
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
+  n_joint_mixed_residual["待证 · 同一起点的原低亏损与两枚余因子的负相关"]:::open
   n_selected_nearby_tables["已证 · 多少张合法近邻表能恢复原端点已有的真素行"]:::proved
   n_finite_neighbor_interval["已证 · 第 26 项 · 两张旁表在 524,292 个指定端点上给出真权"]:::proved
   n_high_d_partner_count["已证 · 第 49 项 · 用原端点的合数表判定真素权"]:::proved
@@ -338,6 +339,7 @@ flowchart LR
   n_adjacent_count --- n_square_progression_mean
   n_adjacent_count --- n_original_set_audit
   n_fixed_low_set --- n_gate_difference
+  n_original_set_audit --- n_joint_mixed_residual
   n_fixed_low_set --- n_selected_nearby_tables
   n_selected_nearby_tables --- n_finite_neighbor_interval
   n_fixed_low_set --- n_high_d_partner_count
@@ -365,6 +367,7 @@ flowchart LR
   click n_square_progression_mean "https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean"
   click n_original_set_audit "https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit"
   click n_gate_difference "https://alingse.github.io/goldbach-subproblems/#proof-gate-difference"
+  click n_joint_mixed_residual "https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual"
   click n_selected_nearby_tables "https://alingse.github.io/goldbach-subproblems/#proof-selected-nearby-tables"
   click n_finite_neighbor_interval "https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval"
   click n_high_d_partner_count "https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count"
@@ -394,6 +397,7 @@ flowchart LR
 - [51.7 · 平方偏移中两端各自达标的成员有多少](https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean)
 - [51.8 · 在原困难成员上核实新增，或证明该集合为空](https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit)
 - [第 6 项 · 较小公因子修正能增加哪些已覆盖点](https://alingse.github.io/goldbach-subproblems/#proof-gate-difference)
+- [同一起点的原低亏损与两枚余因子的负相关](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)
 - [多少张合法近邻表能恢复原端点已有的真素行](https://alingse.github.io/goldbach-subproblems/#proof-selected-nearby-tables)
 - [第 26 项 · 两张旁表在 524,292 个指定端点上给出真权](https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval)
 - [第 49 项 · 用原端点的合数表判定真素权](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count)

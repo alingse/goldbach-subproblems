@@ -30,21 +30,21 @@ def least_factors(lo, hi):
 
 
 @cache
-def central_tables(shallow, low, middle, high):
-    least = least_factors(CENTRAL_LO, CENTRAL_HI)
-    prime = bytes(p == x for x, p in enumerate(least, CENTRAL_LO))
+def central_tables(first, stop, shallow, low, middle, high):
+    least = least_factors(first, stop)
+    prime = bytes(p == x for x, p in enumerate(least, first))
     rough = bytes(p >= shallow for p in least)
     bands = []
-    primes = primes_through((CENTRAL_HI - 1) // low)
+    primes = primes_through((stop - 1) // low)
     for a, b in ((low, middle), (middle, high)):
         # Enumerate semiprimes independently and compare every row to trial division.
-        assert (b - 1)**2 < CENTRAL_LO and a**3 > CENTRAL_HI
+        assert (b - 1)**2 < first and a**3 > stop
         products = bytearray(len(least))
         for p in primes[bisect_left(primes, a):bisect_left(primes, b)]:
-            first = bisect_left(primes, (CENTRAL_LO + p - 1) // p)
-            last = bisect_left(primes, (CENTRAL_HI + p - 1) // p)
-            for q in primes[first:last]:
-                products[p*q - CENTRAL_LO] = 1
+            i = bisect_left(primes, (first + p - 1) // p)
+            j = bisect_left(primes, (stop + p - 1) // p)
+            for q in primes[i:j]:
+                products[p*q - first] = 1
         assert products == bytes(a <= p < b for p in least)
         bands.append(products)
     return prime, rough, *bands
@@ -60,14 +60,14 @@ def hits(left, right):
     return overlap.to_bytes((overlap.bit_length() + 7) // 8, "little").count(1)
 
 
-def central_certificate(t):
+def central_counts(t, axis_lo, axis_hi):
     stop = t // 2
     start = stop - t // 1024
     cutoffs = [ceil_root(t**p, q) for p, q in ((13, 40), (7, 20), (2, 5), (9, 20))]
     left, right = [], []
-    for flags in central_tables(*cutoffs):
-        left.append(int.from_bytes(flags[start-CENTRAL_LO:stop-CENTRAL_LO], "little"))
-        right.append(int.from_bytes(flags[t-stop+1-CENTRAL_LO:t-start+1-CENTRAL_LO], "big"))
+    for flags in central_tables(axis_lo, axis_hi, *cutoffs):
+        left.append(int.from_bytes(flags[start-axis_lo:stop-axis_lo], "little"))
+        right.append(int.from_bytes(flags[t-stop+1-axis_lo:t-start+1-axis_lo], "big"))
     p, q, low, high = left
     pp, qq, lower, higher = right
     mixed = hits(low, higher) + hits(high, lower)
@@ -75,7 +75,12 @@ def central_certificate(t):
     assert rows <= hits(p, pp)
     divisors = tuple(p for p in trial_factors(t) if p < cutoffs[0])
     model = (stop - start) * local_density(cutoffs[0], divisors)
-    return mixed, model, rows
+    four = mixed + hits(low, lower) + hits(high, higher)
+    return mixed, model, rows, four
+
+
+def central_certificate(t):
+    return central_counts(t, CENTRAL_LO, CENTRAL_HI)[:3]
 
 
 def two_order_weight(x, y):
