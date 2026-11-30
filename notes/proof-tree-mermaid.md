@@ -136,6 +136,7 @@ flowchart LR
   n_quartic_row_cost["已证 · 50.11 · 独立四次和下界怎样与逐格人数合用"]:::proved
   n_expanded_arc_remainder["待证 · 50.12 · 独立下估扩充主弧外的四次加权净额"]:::open
   n_rough_selected_starts["条件推论 · 用短窗内的试除人数确定一个可过门的起点"]:::conditional
+  n_wheel_six_margins["待证 · 步长 6 · 在指定两端用两笔人数保住真对"]:::open
   n_centered_outer_floor["待证 · 真半素的最低扣费怎样放宽逐点门槛"]:::open
   n_reflected_selberg_mass["待证 · 用二阶、三阶权消去极外表的半素数"]:::open
   n_outer_positive_window_complement["待证 · 扣除非目标相消后，极外表还保留多少原目标权"]:::open
@@ -158,6 +159,7 @@ flowchart LR
   n_arc_floor --- n_quartic_row_cost
   n_arc_floor --- n_expanded_arc_remainder
   n_expanded_arc_remainder --- n_rough_selected_starts
+  n_rough_selected_starts --- n_wheel_six_margins
   n_expanded_arc_remainder --- n_centered_outer_floor
   n_expanded_arc_remainder --- n_reflected_selberg_mass
   n_expanded_arc_remainder --- n_outer_positive_window_complement
@@ -187,6 +189,7 @@ flowchart LR
   click n_quartic_row_cost "https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost"
   click n_expanded_arc_remainder "https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder"
   click n_rough_selected_starts "https://alingse.github.io/goldbach-subproblems/#proof-rough-selected-starts"
+  click n_wheel_six_margins "https://alingse.github.io/goldbach-subproblems/#proof-wheel-six-margins"
   click n_centered_outer_floor "https://alingse.github.io/goldbach-subproblems/#proof-centered-outer-floor"
   click n_reflected_selberg_mass "https://alingse.github.io/goldbach-subproblems/#proof-reflected-selberg-mass"
   click n_outer_positive_window_complement "https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement"
@@ -219,6 +222,7 @@ flowchart LR
 - [50.11 · 独立四次和下界怎样与逐格人数合用](https://alingse.github.io/goldbach-subproblems/#proof-quartic-row-cost)
 - [50.12 · 独立下估扩充主弧外的四次加权净额](https://alingse.github.io/goldbach-subproblems/#proof-expanded-arc-remainder)
 - [用短窗内的试除人数确定一个可过门的起点](https://alingse.github.io/goldbach-subproblems/#proof-rough-selected-starts)
+- [步长 6 · 在指定两端用两笔人数保住真对](https://alingse.github.io/goldbach-subproblems/#proof-wheel-six-margins)
 - [真半素的最低扣费怎样放宽逐点门槛](https://alingse.github.io/goldbach-subproblems/#proof-centered-outer-floor)
 - [用二阶、三阶权消去极外表的半素数](https://alingse.github.io/goldbach-subproblems/#proof-reflected-selberg-mass)
 - [扣除非目标相消后，极外表还保留多少原目标权](https://alingse.github.io/goldbach-subproblems/#proof-outer-positive-window-complement)
@@ -463,6 +467,7 @@ flowchart LR
 - [第 49 项 · 直接复用半素数表的坐标能找到多少双素权](https://alingse.github.io/goldbach-subproblems/#proof-semiprime-coordinate-reuse) → [50.10 · 在一段余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows)（在模六子族中，H 的坐标删去后仍可使用 F 的窗口，主项改变 o(X)。）。
 - [50.10 · 在一段余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（模四公式适用于全部合法步长。若能独立下估该窗积分并带回共同因子权重，即可接回原点对。）。
 - [第 50 项 · 在每个原双低点给余弧留下正余量](https://alingse.github.io/goldbach-subproblems/#proof-arc-floor) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（余弧下界给出逐点三选一中的两条路径。）。
+- [步长 6 · 在指定两端用两笔人数保住真对](https://alingse.github.io/goldbach-subproblems/#proof-wheel-six-margins) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（在原 N、N+6 的预定格上给足两端净人数，可乘回对数权支付该起点的父题门槛。）。
 - [第 49 项 · 从两个中央候选表中保住真素配对](https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（同端真素人数乘回对数可给直接真权。）。
 - [十二次幂附近短窗中，小模数的每个首素类都有真权下界](https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes) → [真实边界大模数中，固定正比例的类有足量真权](https://alingse.github.io/goldbach-subproblems/#proof-large-wheel-classes)（在已有小模类的提升中，用逐类上筛把真权总量转成达标类的比例。）。
 - [十二次幂附近短窗中，小模数的每个首素类都有真权下界](https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes) → [官网拆法 515fb254 · 至少半数首素数类同时积累足量真权](https://alingse.github.io/goldbach-subproblems/#proof-half-classes)（对好下端和多对数范围内的公因数，每个既约类都有足量中央真权。）。
