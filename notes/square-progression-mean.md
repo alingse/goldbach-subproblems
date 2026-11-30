@@ -6,6 +6,8 @@ $$m_j=m_0+dj,\qquad 0\le j<K,\qquad d\ge1,\qquad K\ge L^{5/2+\varepsilon}.$$
 
 起点 $m_0$ 和正整数公差 $d$ 均可随 $M$ 改变，只需整段落在上述区间。记 $N_j=2m_j^2$。在题设 Dirichlet GRH 和 Li–Liu 预印本主弧公式下，每个这样的块都有固定正比例的真实起点达标。这个结论也适用于公差很大、在整个倍增窗的人数上界中可能全被列为例外的稀疏同余类。下列渐近估计按纸笔结果登记。[Li–Liu，命题 4.1](https://arxiv.org/html/2610.26756v1#S4) · [整个倍增窗的例外估计](shifted-square-neighborhoods.md)
 
+I 在较长的二次块上用二矩进一步得到同一批成员两端各自过线。若 $K\ge(\log X)^{7+\epsilon}$，至多 $O(K^{2/3}(\log X)^{7/3}(\log(2K))^{1/6})$ 个下标有至少一端未过 $5/8$。D 已独核第二次逼近和模型尾。预先指定的孤点仍可在例外中。[两端二矩推导与 36 个真端点证书](shifted-square-minor-variance.md)
+
 ## 完整有序真权与中央定向真权
 
 设 $R(T)=\sum_{p+q=T}\log p\log q$，对所有**有序**真素数对求和。对偶数 $T$，写 $\mathfrak S(T)=2C_2\prod_{\ell\mid T,\,\ell>2}(\ell-1)/(\ell-2)$，其中 $C_2$ 是孪生素数常数。

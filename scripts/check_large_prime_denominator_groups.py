@@ -3,6 +3,7 @@
 from cmath import exp
 from fractions import Fraction
 from functools import cache
+from itertools import product
 from math import gcd, isqrt, log, tau
 
 
@@ -151,10 +152,59 @@ def check_unit_reflections():
     print(f"Exact unit-class reflections: {checked}")
 
 
+def check_masked_comparison():
+    # The scaled example uses integer weights on primes for exact arithmetic.
+    x, h, cutoff = 46, 15, 6
+    targets = (x - 2, x)
+    original = {p: p.bit_length() for p in primes_below(x + 1)}
+    neighbors = {p: set() for p in original if 2 * p not in targets}
+    for p in neighbors:
+        neighbors[p] = {t - p for t in targets if t - p in neighbors}
+    # Orient each edge toward the larger endpoint.
+    model = {p: 2 ** len(adjacent) * original[p]
+             for p, adjacent in neighbors.items() if all(q < p for q in adjacent)}
+
+    def convolution(weights):
+        return [sum(w * weights.get(s - p, 0) for p, w in weights.items())
+                for s in range(2 * x + 1)]
+
+    r, r_model = convolution(original), convolution(model)
+    assert all(r[t] > 0 and r_model[t] == 0 for t in targets)
+    differences = [modified - true for modified, true in zip(r_model, r)]
+    gap = max(abs(differences[s]) for s in range(2, 2 * x + 1) if s not in targets)
+    normalizing = h - 1  # Unit weight at each integer in (h, 2h).
+    pieces = [(p, m // p) for m in range(h + 1, 2 * h)
+              for p in primes_below(2 * h) if p > cutoff and m % p == 0]
+    absolute_bound = Fraction(4 * x, h) + 2
+    checks = 0
+    for target, other in (targets, tuple(reversed(targets))):
+        kernels = [[(int((s - target) % (p * b) == 0)
+                     - Fraction(int((s - target) % b == 0), p)) / normalizing
+                    for s in range(2, 2 * x + 1)] for p, b in pieces]
+        changes = [sum(d * k for d, k in zip(differences[2:], kernel))
+                   for kernel in kernels]
+        assert sum(map(abs, changes)) <= Fraction(len(pieces), normalizing) * (
+            r[target] + Fraction(r[other], cutoff) + absolute_bound * gap)
+        # Exhaust sign corners and indicator masks for this same modified table.
+        for choices in ((-1, 1), (0, 1)):
+            for mask in product(choices, repeat=len(pieces)):
+                rho = Fraction(sum(map(abs, mask)), normalizing)
+                combined = [sum(c * k for c, k in zip(mask, row)) for row in zip(*kernels)]
+                assert sum(map(abs, combined)) <= rho * absolute_bound
+                assert abs(combined[target - 2]) <= rho
+                assert abs(combined[other - 2]) <= rho / cutoff
+                total_change = sum(c * change for c, change in zip(mask, changes))
+                residual = total_change + combined[target - 2] * r[target]
+                assert abs(residual) <= rho * (absolute_bound * gap + Fraction(r[other], cutoff))
+                checks += 1
+    print(f"Exact masked model comparisons on the two endpoints: {checks:,}")
+
+
 if __name__ == "__main__":
     check_exact()
     check_fourier()
     check_unit_reflections()
+    check_masked_comparison()
     # When p² enters the support, the proposed single-p formula may fail.
     witness = exact_kernel({9: 1}, coefficients({9: 1}), 3, 1)
     assert witness == (Fraction(-1, 9), 0)

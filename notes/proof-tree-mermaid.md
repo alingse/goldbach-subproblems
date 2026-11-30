@@ -237,7 +237,7 @@ flowchart LR
   n_phase_orbit_budget["已证 · 51.4 · 固定模六类，在三点轨道分配相位"]:::proved
   n_singleton_moment_barrier["已结项 · 51.5 · 单点能迫使余弧绝对四次矩保持多大"]:::closed
   n_pointwise_low_recovery["待证 · 51.6 · 在指定下端低点中，数出上端真正达标的人数"]:::open
-  n_square_progression_mean["条件推论 · 51.7 · 任意预定平方下标短块中都有实际达标者"]:::conditional
+  n_square_progression_mean["条件推论 · 51.7 · 平方偏移中两端各自达标的成员有多少"]:::conditional
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
   n_shift_obstruction["已结项 · 第 30 项 · 一个邻近好目标传不回线性原权"]:::closed
   n_nested_rows["条件推论 · 同一端点的 45 个嵌套筛限可合并为一个判据"]:::conditional
@@ -253,7 +253,7 @@ flowchart LR
   n_fixed_low_set --- n_gate_difference
   n_fixed_low_set --- n_shift_obstruction
   n_fixed_low_set --- n_nested_rows
-  n_square_progression_mean -. 预定下标块有正比例实际通过者，逐点比较还需原低名单。 .-> n_pointwise_low_recovery
+  n_square_progression_mean -. 短块有正比例实际通过者；较长二次块有 K−o(K) 个下标两端各过线，指定中心仍可能例外。 .-> n_pointwise_low_recovery
   n_no_carry_budget -. 用构型中实际成员数核算可收回的起点。 .-> n_pointwise_low_recovery
   n_paired_fourth_budget -. 固定同一测试集和预算，加入模类的周期性。 .-> n_phase_orbit_budget
   n_local_sixth_budget -. 在平方短窗用六矩预算替代四矩预算。 .-> n_phase_orbit_budget
@@ -289,7 +289,7 @@ flowchart LR
 - [51.4 · 固定模六类，在三点轨道分配相位](https://alingse.github.io/goldbach-subproblems/#proof-phase-orbit-budget)
 - [51.5 · 单点能迫使余弧绝对四次矩保持多大](https://alingse.github.io/goldbach-subproblems/#proof-singleton-moment-barrier)
 - [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)
-- [51.7 · 任意预定平方下标短块中都有实际达标者](https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean)
+- [51.7 · 平方偏移中两端各自达标的成员有多少](https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean)
 - [第 6 项 · 较小公因子修正能增加哪些已覆盖点](https://alingse.github.io/goldbach-subproblems/#proof-gate-difference)
 - [第 30 项 · 一个邻近好目标传不回线性原权](https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction)
 - [同一端点的 45 个嵌套筛限可合并为一个判据](https://alingse.github.io/goldbach-subproblems/#proof-nested-rows)
@@ -303,7 +303,7 @@ flowchart LR
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows) → [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms)（在平方根附近的完整单元内展开原素数幂和。）。
 - [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（在每个原双低点控制剩余实部，即可达到冻结积分的门槛。）。
 - [50.9 · 完整高导子层的目标行与非目标行](https://alingse.github.io/goldbach-subproblems/#proof-complete-gauss-phases) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（完整高导子层使与分母互素的两素目标行逐条非负，余下的行仍须合计。）。
-- [51.7 · 任意预定平方下标短块中都有实际达标者](https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean) → [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)（预定下标块有正比例实际通过者，逐点比较还需原低名单。）。
+- [51.7 · 平方偏移中两端各自达标的成员有多少](https://alingse.github.io/goldbach-subproblems/#proof-square-progression-mean) → [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)（短块有正比例实际通过者；较长二次块有 K−o(K) 个下标两端各过线，指定中心仍可能例外。）。
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（移去可估部分后，保留同一端点的有符号积分。）。
 - [50.1 · 相位零带内的负部小于 M/16](https://alingse.github.io/goldbach-subproblems/#proof-zero-band) → [50.6 · 在每个指定双低点独立下估带外净额](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor)（零带内负部已控制，带外达到 −7M/16 就足够。）。
 - [51.1 · 加法不进位时，两端共用单端名额](https://alingse.github.io/goldbach-subproblems/#proof-no-carry-budget) → [51.6 · 在指定下端低点中，数出上端真正达标的人数](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery)（用构型中实际成员数核算可收回的起点。）。
