@@ -1,7 +1,10 @@
 """Exact finite checks for the ordered-row reflection and twelfth-power wheels."""
 
 from collections import Counter
-from math import gcd, isqrt
+from fractions import Fraction
+from math import gcd, isqrt, lcm
+
+from check_common_half_shift import mobius, ramanujan
 
 
 def is_prime(n):
@@ -59,6 +62,27 @@ def check_wheels(limit=500):
     print(f"Legal pairs: {interior:,} strict interior, {boundary} boundary, {shifted} fixed offsets")
 
 
+def check_major_coefficients():
+    checks = 0
+    for d in range(1, 19):
+        classes = [a for a in range(d) if gcd(a, d) == 1]
+        for q in range(1, 31):
+            period = lcm(q, d)
+            units = [u for u in range(period) if gcd(u, period) == 1]
+            phi_q = sum(gcd(r, q) == 1 for r in range(q))
+            for target in (d, 2 * d, 3 * d, 5 * d):
+                predicted = Fraction(mobius(q) ** 2 * ramanujan(q, target),
+                                     len(classes) * phi_q ** 2)
+                for a in classes:
+                    restricted_sum = sum(ramanujan(q, u - target)
+                                         for u in units if u % d == a)
+                    observed = Fraction(mobius(q) * restricted_sum, len(units) * phi_q)
+                    assert observed == predicted, (d, q, target, a, observed, predicted)
+                    checks += 1
+    print(f"Major-arc residue coefficients: {checks:,} exact rational identities")
+
+
 if __name__ == "__main__":
     check_ordered_rows()
     check_wheels()
+    check_major_coefficients()
