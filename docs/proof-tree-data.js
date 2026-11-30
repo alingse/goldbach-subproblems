@@ -98,7 +98,7 @@
         id: "coverage", title: "好端点与共同剩余类的覆盖", detail: "先找能直接达到父题门槛的点对，再考察尚未覆盖的点对。半数既约类是官网给出的另一套充分拆法。",
         nodes: [
           {id:"fifth-prime-position", parent:"pointwise-choice", title:"五个位置中，真素数能否落在原来那一处", status:"partial", owner:"A，C 复核平均式",
-            detail:"W=6 时，对照人数逐点有下界。每个偶数模 30 类中，在密度一的起点上，两端原位置去重人数至少约为对照的 1.85023 倍。W=2、N 模 210 余 8 时，单看上端可保 0.93093 倍。两项均无须 GRH。", use:"若同一指定点的原位置命中人数超过对照人数的统一正比例，即可得到该步长的父题量级。", gap:"原下端不足的名单可能完全落在例外中，尚缺以这份名单为分母的估计。", links:[["局部常数、二阶矩与步长二",repo+"notes/fifth-prime-position.md"]]},
+            detail:"W=6 时，对照人数逐点有下界。每个偶数模 30 类中，在密度一的起点上，两端原位置去重人数至少约为对照的 1.85023 倍。W=2、N 模 210 余 8 时，单看上端可保 0.93093 倍。两项均无须 GRH。", use:"若同一指定点的原位置命中人数超过对照人数的统一正比例，即可得到该步长的父题量级。", gap:"在同一行辅助 z 为素的中央表中，尚须逐个起点证明扣去半素数后保有对照数除以 log N 的固定正比例。", links:[["局部常数、二阶矩与步长二",repo+"notes/fifth-prime-position.md"]]},
           {id:"upper-endpoint-dominance",parent:"pointwise-choice",title:"同一窄带内，下端不足时有多少上端能达标",status:"conditional",owner:"J 推导，H 复核",
             detail:"W=2、N 模 210 余 8。在特意让 N+2 含许多小素因子的短进程中，固定一个首素区间。GRH 下充分大时，每个下端的带内真权都低于父门，超过 24.5% 的起点由同带上端单独过门。",use:"有限名单有 5 个起点在同带补足。改用完整权 4/3 测试线，64 个起点中有 37 个下端低于线、上端高于线。",gap:"完整下端还可由带外的素数对达标。对预先点名的单个下标仍缺下界。",links:[["纸笔推导与三个范围的有限表",repo+"notes/upper-endpoint-dominance.md"],["整数复算",repo+"scripts/check_upper_endpoint_dominance.py"]]},
           {id:"pointwise-choice",title:"直接真素下界或两份余弧下界，逐对任选其一",status:"conditional",owner:"A、B、F",
@@ -245,7 +245,7 @@
             detail:"在 W=2、N≡2 (mod 6) 的分支，中央首项是真素数，补数为真素数或平方自由半素数。每端以 U_T=(N/4)𝔖(T)/log²T 计数，𝔖(T) 是本端的奇异级数。",
             use:"令 S=N+2，b_T 为半素损失人数除以 U_T，再减同端归一全合数人数。已知 R(N)<κNG(N)、κ≤1/400 时，若 b_N+b_S≤1.5263284，则 R(S) 达到 SG(S)/11000；若合计≤1.410，则达到 SG(S)/27。G(t)=t/φ(t)。",gap:"在原逐端筛输入下，足长预定短窗除 O(√H logᶜX) 个起点外，全合数表可给上端 SG(S)/27。指定低名单仍可全部落在例外中，名单上两端实际费用的独立界尚缺。",links:[certificates,rows,["同一上端两种证书的重合",repo+"notes/upper-gate-overlap.md"]],refs:["tag-parity","reflection-covariance"]},
           {id:"remote-prime-differences",parent:"candidate-floor",title:"两个远素数的非零差能辨识多少原候选",status:"partial",owner:"C 给判别，J 核两窗和误报",
-            detail:"在题设 GRH 下，用两个不相交的远素数区间检测每个原伙伴。缩短这两个区间所在的尺度后，可能误报的合数只剩因子接近的半素数。",use:"另一坐标为真素且每个原位置只计一次时，用二维上筛可在每个指定端点扣除误报人数。",gap:"仍须独立下估同一起点的达标人数。若按同一行的辅助构型数加权，还须控制误报的总权。",links:[["判别公式、短尺度和逐端误报界",repo+"notes/remote-prime-differences.md"]]},
+            detail:"在题设 GRH 下，用两个不相交的远素数区间检测每个原伙伴。另用两个双素数乘积的差，可无条件为所有原坐标统一打分，合数得零。",use:"另一坐标为真素且每个原位置只计一次时，用二维上筛可在每个指定端点扣除误报人数。",gap:"仍须独立下估同一起点的达标人数。在 A 的原五素表上，逐位置乘回构型数之后，总亏损已经低于验收单位。",links:[["判别公式、短尺度和逐端误报界",repo+"notes/remote-prime-differences.md"]]},
           {id:"crossed-prime-margins",parent:"candidate-floor",title:"49.1 · 两侧分组不同，能保证多少双素行",status:"proved",owner:"J",
             detail:"对同一批候选，给定首素的各组人数、伙伴素的另一些分组人数及交叉格容量。整数最大流给出这些数据能强迫的最少重叠人数，且有配置达到此数。",use:"N=120074、W=2 的两个端点，整表人数都给零，交叉分组分别保证 87、120 行。每端的计数均可独立复跑。",gap:"在指定原点取得两侧人数并把下界换算为有序对数权。同一批真行的多种证书取较强者。",links:[["交叉分组的精确下界",repo+"notes/crossed-prime-margins.md"],["最大流、割及真实端点复算",repo+"scripts/check_crossed_prime_margins.py"]]},
           {id:"disjoint-physical-credit",parent:"candidate-floor",title:"49.2 · 在同一原点合计中央、外段和预留窄带的真权",status:"conditional",owner:"B、C、E、G、H、I，J 核对",
