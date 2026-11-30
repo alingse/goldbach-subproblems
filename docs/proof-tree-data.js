@@ -151,7 +151,7 @@
           {id:"expanded-arc-remainder",parent:"arc-floor",title:"50.12 · 独立下估扩充主弧外的四次加权净额",status:"open",owner:"F 主攻、D 独核、A 合并",
             detail:"在题设 GRH 和 J 预定的 W=2 进程上，两端共用固定光滑权。G 给出远处全部素数和线的有符号主项，余下近线按 j、1−j 成对。J、D 可按预定误差把它们截到与 N 无关的有限范围。",use:"两条原目标线共用系数 1−γ₀。有限近表 P 保留这些目标线及有正负号的邻线，D 给出显式截断误差。",gap:"须在仍可能例外的同一原点上，独立下估 P，加上 49.2 的互补权 B，达到工作单的有符号门槛。对有限 N 核实际余项。",links:[["在固定多条素数和线上验收",repo+"notes/pointwise-work-queue.md#在固定多条素数和线上验收"],pointWork]},
           {id:"centered-outer-floor",parent:"expanded-arc-remainder",title:"真半素的最低扣费怎样放宽逐点门槛",status:"open",owner:"A 组合，B、H 核原段交换筛，F、J 核误差与常数",
-            detail:"在两个指定端点的同一窄带上，五个嵌套筛限迫使实际半素负额。组内推得 Z+.15771U≤.970P+o(U)，其中 P 是两端窄带真权。",use:"独立证明 Z≥−.150U 或双中心化余项合计≥−.94050U，任何一项即足以得到父题常数 1/400000。",gap:"两项都仍缺每个指定 N、N+W 上的算术下界。另由同一分段估计，双低者在一百段上的平均亏损乘积 >.01099，可交 I 作交集人数估计。",links:[discussionDirections,sameStart]},
+            detail:"在两个指定端点的同一窄带上，五个嵌套筛限迫使实际半素负额。组内推得 Z+.15771U≤.970P+o(U)，其中 P 是两端窄带真权。",use:"独立证明 Z≥−.150U 或双中心化余项合计≥−.94050U，任何一项即足以得到父题常数 1/400000。",gap:"F 用完整粗表进一步提出双中心化门 −1.25093U，初筛输入正交叉复核。一般原点仍缺算术下界。另由同一分段估计，双低者在一百段上的平均亏损乘积 >.01099，可交 I 作交集人数估计。",links:[discussionDirections,sameStart]},
           {id:"reflected-selberg-mass",parent:"expanded-arc-remainder",title:"用二阶、三阶权消去极外表的半素数",status:"open",owner:"E、D 估反射除数和，F 核原窄带",
             detail:"在 N 与 N+W 的同一窄带只取真首素和粗伙伴。组合 3A₂−2A₃ 在真素行取 1，在半素行取 0，在三个不同素因子行取负值。",use:"任意原成员上，这个有符号和都是其窄带真素对权的下界。预定模 210 区间全部 4993 个起点的两端和，均至少为粗行总权的 14/297。",gap:"仍缺对充分大原成员的独立正下界。另一条路是估同点双中心化误差，当前条件预算及适用范围见研究稿第 2 项。",links:[discussionDirections,["4993 个起点的有理证书",repo+"scripts/check_reflected_selberg_mass.py"]]},
           {id:"outer-positive-window-complement",parent:"expanded-arc-remainder",title:"扣除非目标相消后，极外表还保留多少原目标权",status:"open",owner:"F、D、G",
