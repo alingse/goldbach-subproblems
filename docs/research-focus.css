@@ -1,0 +1,25 @@
+.goal-terms summary { color: #dce8d6; cursor: pointer; font-size: 13px; }
+.goal-terms { margin-bottom: 5px; }
+.research-focus { border-top: 1px solid var(--ink); padding: 13px 0 16px; }
+.focus-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 9px; }
+.focus-head h2 { font: 650 22px/1.35 var(--serif); }
+.focus-head nav { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13px; }
+.focus-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+.focus-item { display: grid; align-content: start; grid-template-columns: auto 1fr; gap: 3px 9px; padding: 9px 4px 2px; border-top: 2px solid #477363; text-decoration: none; }
+.focus-number { font: 650 13px/1.7 ui-monospace, monospace; color: var(--leaf); }
+.focus-item strong { color: var(--ink); font: 650 17px/1.4 var(--serif); }
+.focus-result { grid-column: 1 / -1; font-size: 14px; line-height: 1.55; color: var(--sub); }
+.focus-item:hover strong, .focus-item:focus-visible strong { text-decoration: underline; }
+.focus-open { border-top-color: #975a37; }
+.focus-open .focus-number { color: #885033; }
+@media (max-width: 700px) {
+  .site-header .hero { padding: 13px 0; gap: 11px; }
+  .site-header h1 { font-size: clamp(25px, 7.6vw, 37px); }
+  .site-header h1 br { display: none; }
+  .research-focus { padding: 10px 0 12px; }
+  .focus-head { gap: 3px 10px; margin-bottom: 5px; }
+  .focus-list { grid-template-columns: 1fr; }
+  .focus-item { padding: 6px 0; border-top: 1px solid var(--rule); row-gap: 1px; }
+  .focus-item strong { font-size: 15px; }
+  .focus-result { grid-column: 2; font-size: 13px; line-height: 1.4; }
+}

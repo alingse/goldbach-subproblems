@@ -27,6 +27,7 @@ flowchart LR
   n_square_all_shifts["已证 · 50.4 · 平方起点的两个端点同时覆盖全部合法步长"]:::proved
   n_small_cutoff_cancellation["已结项 · 50.5 · 小截点的同一合数标签正负两项逐行相消"]:::closed
   n_pointwise_outside_floor["待证 · 50.6 · 在每个指定双低点独立下估带外净额"]:::open
+  n_residual_rational_windows["条件推论 · 50.7 · 每个原端点可移去的有理窗口"]:::conditional
   n_major_arc["已证 · 冻结窄主弧已有统一正下界"]:::proved
   n_endpoint_weights["已证 · 第 10 项 · 两端可用不同的筛选多项式"]:::proved
   n_phase_slices["已结项 · 只改相位区间，净额仍按整段固定比例分配"]:::closed
@@ -37,6 +38,7 @@ flowchart LR
   n_arc_floor --- n_square_all_shifts
   n_arc_floor --- n_small_cutoff_cancellation
   n_arc_floor --- n_pointwise_outside_floor
+  n_pointwise_outside_floor --- n_residual_rational_windows
   n_arc_floor --- n_major_arc
   n_arc_floor --- n_endpoint_weights
   n_zero_band --- n_phase_slices
@@ -63,19 +65,38 @@ flowchart LR
   n_low_points["在原低点集合上计数、传回与排除"]:::branch
   n_two_shift_floor --- n_low_points
   n_fixed_low_set["待证 · 固定 W=2，原困难集合至少有多少点通过"]:::open
-  n_adjacent_count["部分交付 · 第 51 项 · 在同一短窗计数间距恰为 2 的双低对"]:::partial
+  n_adjacent_count["部分交付 · 第 51 项 · 同一短窗内相距 2 的两端能同时低多少次"]:::partial
+  n_no_carry_budget["已证 · 51.1 · 加法不进位时，两端共用单端名额"]:::proved
+  n_paired_fourth_budget["已证 · 51.2 · 固定步长，两端亏损共用四次矩"]:::proved
+  n_local_sixth_budget["已证 · 51.3 · 两倍平方起点在预定短窗的六次矩界"]:::proved
+  n_phase_orbit_budget["已证 · 51.4 · 固定模六类，在三点轨道分配相位"]:::proved
+  n_singleton_moment_barrier["已结项 · 51.5 · 单点能迫使余弧绝对四次矩保持多大"]:::closed
+  n_pointwise_low_recovery["待证 · 51.6 · 在指定下端低点中，数出上端真正达标的人数"]:::open
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
   n_shift_obstruction["已结项 · 第 30 项 · 一个邻近好目标传不回线性原权"]:::closed
   n_nested_rows["条件推论 · 同一端点的 45 个嵌套筛限可合并为一个判据"]:::conditional
   n_low_points --- n_fixed_low_set
   n_fixed_low_set --- n_adjacent_count
+  n_adjacent_count --- n_no_carry_budget
+  n_adjacent_count --- n_paired_fourth_budget
+  n_adjacent_count --- n_local_sixth_budget
+  n_adjacent_count --- n_phase_orbit_budget
+  n_adjacent_count --- n_singleton_moment_barrier
+  n_adjacent_count --- n_pointwise_low_recovery
   n_fixed_low_set --- n_gate_difference
   n_fixed_low_set --- n_shift_obstruction
   n_fixed_low_set --- n_nested_rows
-  n_arc_floor -. 余弧择一条件 .-> n_pointwise_choice
-  n_candidate_floor -. 直接真素下界的候选来源 .-> n_pointwise_choice
-  n_fermat_base -. 替换带外积分中的系数 .-> n_arc_floor
-  n_nearby_classes -. 检验邻点能否传回 .-> n_shift_obstruction
+  n_arc_floor -. 余弧下界给出逐点三选一中的两条路径。 .-> n_pointwise_choice
+  n_candidate_floor -. 同端真素人数乘回对数可给直接真权。 .-> n_pointwise_choice
+  n_fermat_base -. 在原端点和原权下替换带外积分的系数。 .-> n_arc_floor
+  n_nearby_classes -. 检验邻近目标的保证能否传回原点。 .-> n_shift_obstruction
+  n_residual_rational_windows -. 移去可估部分后，保留同一端点的有符号积分。 .-> n_pointwise_outside_floor
+  n_zero_band -. 零带内负部已控制，带外达到 −7M/16 就足够。 .-> n_pointwise_outside_floor
+  n_no_carry_budget -. 用构型中实际成员数核算可收回的起点。 .-> n_pointwise_low_recovery
+  n_paired_fourth_budget -. 固定同一测试集和预算，加入模类的周期性。 .-> n_phase_orbit_budget
+  n_local_sixth_budget -. 在平方短窗用六矩预算替代四矩预算。 .-> n_phase_orbit_budget
+  n_phase_orbit_budget -. 将双低人数上界与原分母 d 比较。 .-> n_pointwise_low_recovery
+  n_singleton_moment_barrier -. 孤点的矩估计障碍提示须直接估计有符号余项。 .-> n_pointwise_outside_floor
   click n_two_shift_floor "https://alingse.github.io/goldbach-subproblems/#proof-two-shift-floor"
   click n_coverage "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-coverage"
   click n_pointwise_choice "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice"
@@ -93,6 +114,7 @@ flowchart LR
   click n_square_all_shifts "https://alingse.github.io/goldbach-subproblems/#proof-square-all-shifts"
   click n_small_cutoff_cancellation "https://alingse.github.io/goldbach-subproblems/#proof-small-cutoff-cancellation"
   click n_pointwise_outside_floor "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-outside-floor"
+  click n_residual_rational_windows "https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows"
   click n_major_arc "https://alingse.github.io/goldbach-subproblems/#proof-major-arc"
   click n_endpoint_weights "https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights"
   click n_phase_slices "https://alingse.github.io/goldbach-subproblems/#proof-phase-slices"
@@ -109,6 +131,12 @@ flowchart LR
   click n_low_points "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-low-points"
   click n_fixed_low_set "https://alingse.github.io/goldbach-subproblems/#proof-fixed-low-set"
   click n_adjacent_count "https://alingse.github.io/goldbach-subproblems/#proof-adjacent-count"
+  click n_no_carry_budget "https://alingse.github.io/goldbach-subproblems/#proof-no-carry-budget"
+  click n_paired_fourth_budget "https://alingse.github.io/goldbach-subproblems/#proof-paired-fourth-budget"
+  click n_local_sixth_budget "https://alingse.github.io/goldbach-subproblems/#proof-local-sixth-budget"
+  click n_phase_orbit_budget "https://alingse.github.io/goldbach-subproblems/#proof-phase-orbit-budget"
+  click n_singleton_moment_barrier "https://alingse.github.io/goldbach-subproblems/#proof-singleton-moment-barrier"
+  click n_pointwise_low_recovery "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-low-recovery"
   click n_gate_difference "https://alingse.github.io/goldbach-subproblems/#proof-gate-difference"
   click n_shift_obstruction "https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction"
   click n_nested_rows "https://alingse.github.io/goldbach-subproblems/#proof-nested-rows"

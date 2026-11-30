@@ -4,6 +4,8 @@
 
 **[打开当前研究地图](https://alingse.github.io/goldbach-subproblems/) · [查看 51 个原题](https://alingse.github.io/goldbach-subproblems/#all-tasks) · [直达第 50 项及子编号](https://alingse.github.io/goldbach-subproblems/#task-50)**
 
+[各人当前结果与下游](notes/lemma-inventory.md#team-update) · [50.7 指定端点可移走的窗口](notes/residual-rational-windows.md) · [51.4 固定间距的双低预算](notes/mod3-paired-deficits.md)
+
 每个原题都有结论、证据与剩余工作。地图显示各命题如何衔接，细分编号沿用父题号。可以在线查阅、下载或重新生成 Mermaid 图。[命题树](https://alingse.github.io/goldbach-subproblems/#proof-tree) · [Mermaid 总览与分支图](notes/proof-tree-mermaid.md) · [完整图源](docs/proof-tree.mmd)
 
 ## 研究笔记与证明

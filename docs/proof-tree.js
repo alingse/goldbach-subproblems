@@ -13,28 +13,22 @@
     const all = new Map([[tree.root.id, tree.root]]);
     const children = new Map();
     const parentOf = new Map();
-    const addresses = new Map();
+    const branchOf = new Map();
     const refs = new Map();
+    const uses = tree.uses || [];
     const collapsed = new Set();
     let filtered = false;
 
     for (const branch of tree.branches) {
       for (const node of branch.nodes) {
         all.set(node.id, node);
+        branchOf.set(node.id, branch);
         const parent = node.parent || branch.id;
         parentOf.set(node.id, parent);
         if (!children.has(parent)) children.set(parent, []);
         children.get(parent).push(node);
       }
     }
-    function indexChildren(parent, address) {
-      (children.get(parent) || []).forEach((node, index) => {
-        const code = address + '.' + (index + 1);
-        addresses.set(node.id, code);
-        indexChildren(node.id, code);
-      });
-    }
-    tree.branches.forEach((branch, index) => indexChildren(branch.id, String(index + 1)));
     for (const node of all.values()) {
       for (const target of node.refs || []) {
         if (!all.has(target) || target === node.id) continue;
@@ -62,7 +56,7 @@
     function isPending(node) {
       return node.status === 'open' || node.status === 'partial';
     }
-    const intro = el('p', 'pt-intro', '从父命题往下读，每个子节点给出一项输入或一种证明尝试。点开节点可查它在什么条件下足以推进上一级。');
+    const intro = el('p', 'pt-intro', '树线表示问题与子问题。点开命题，可查看它采用的结果、供哪些下游使用，以及还缺什么条件。');
     const toolbar = el('div', 'pt-toolbar');
     const modes = el('div', 'pt-modes');
     modes.setAttribute('role', 'group');
@@ -129,12 +123,14 @@
       choice.id = 'proof-' + node.id;
       choice.setAttribute('aria-haspopup', 'dialog');
       const meta = el('span', 'pt-node-meta');
-      meta.append(el('span', 'pt-address', isRoot ? '父命题' : addresses.get(node.id)), status(node));
+      const numbered = node.title.match(/^(第 [0-9、]+ 项|[0-9]+\.[0-9]+) · (.+)$/u);
+      if (isRoot || numbered) meta.append(el('span', 'pt-address', isRoot ? '父命题' : numbered[1]));
+      meta.append(status(node));
       if (filtered && !isRoot && !isPending(node)) {
         choice.classList.add('pt-context');
         meta.append(el('span', 'pt-context-label', '关联背景'));
       }
-      choice.append(meta, el('span', 'pt-node-title', node.title));
+      choice.append(meta, el('span', 'pt-node-title', numbered ? numbered[2] : node.title));
       choice.addEventListener('click', () => visit(node));
       return choice;
     }
@@ -148,7 +144,15 @@
       const bar = el('div', 'pt-dialog-bar');
       const permalink = el('a', 'pt-permalink', '此命题链接');
       permalink.href = nodeHash(node);
-      bar.append(el('span', 'pt-address', addresses.get(node.id) || '父命题'), status(node), permalink, close);
+      bar.append(status(node), permalink, close);
+      const parent = all.get(parentOf.get(node.id));
+      const breadcrumb = el('div', 'pt-breadcrumb');
+      if (branchOf.has(node.id)) breadcrumb.append(el('span', '', branchOf.get(node.id).title));
+      if (parent) {
+        const up = button('pt-parent', parent.title);
+        up.addEventListener('click', () => visit(parent));
+        breadcrumb.append(el('span', 'pt-breadcrumb-sep', '›'), up);
+      }
       const fields = el('dl', 'pt-fields');
       for (const [label, value] of [['研究者', node.owner], ['命题范围', node.detail],
         ['用在哪里', node.use], ['证明边界', node.gap]]) {
@@ -167,16 +171,30 @@
         }
       }
       if (taskLinks.childElementCount) fields.append(el('dt', '', '原编号目录'), taskLinks);
-      if (refs.has(node.id)) {
-        const related = el('dd', 'pt-related');
-        for (const id of refs.get(node.id)) {
-          const next = all.get(id);
-          const link = button('pt-ref', next.title);
-          link.addEventListener('click', () => visit(next));
-          related.append(link);
+      const directional = new Set();
+      for (const [label, from, to] of [['本命题采用', 1, 0], ['用于下游', 0, 1]]) {
+        const group = el('dd', 'pt-connections');
+        for (const edge of uses) {
+          if (edge[from] !== node.id) continue;
+          const target = all.get(edge[to]);
+          if (!target) continue;
+          directional.add(target.id);
+          const link = button('pt-connection');
+          link.append(el('strong', '', target.title), el('span', '', edge[2]));
+          link.addEventListener('click', () => visit(target));
+          group.append(link);
         }
-        fields.append(el('dt', '', '关联命题'), related);
+        if (group.childElementCount) fields.append(el('dt', '', label), group);
       }
+      const related = el('dd', 'pt-related');
+      for (const id of refs.get(node.id) || []) {
+        if (directional.has(id)) continue;
+        const next = all.get(id);
+        const link = button('pt-ref', next.title);
+        link.addEventListener('click', () => visit(next));
+        related.append(link);
+      }
+      if (related.childElementCount) fields.append(el('dt', '', '相关命题'), related);
       if (node.links && node.links.length) {
         const sources = el('dd', 'pt-sources');
         for (const [label, url] of node.links) {
@@ -186,7 +204,7 @@
         }
         fields.append(el('dt', '', '查阅来源'), sources);
       }
-      dialog.replaceChildren(bar, heading, fields);
+      dialog.replaceChildren(bar, breadcrumb, heading, fields);
       if (!dialog.open) dialog.showModal();
       close.focus({preventScroll: true});
       dialog.scrollTop = 0;
@@ -229,6 +247,10 @@
         if (node === tree.root || !isPending(node)) continue;
         keep.add(node.id);
         for (const id of refs.get(node.id) || []) keep.add(id);
+        for (const [source, target] of uses) {
+          if (source === node.id) keep.add(target);
+          if (target === node.id) keep.add(source);
+        }
         for (const child of children.get(node.id) || []) keep.add(child.id);
       }
       for (let id of [...keep]) {

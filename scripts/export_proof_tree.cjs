@@ -9,7 +9,7 @@ const mapUrl = "https://alingse.github.io/goldbach-subproblems/#proof-";
 const dataPath = path.join(rootPath, "docs/proof-tree-data.js");
 const context = {window: {}};
 vm.runInNewContext(fs.readFileSync(dataPath, "utf8"), context, {filename: dataPath});
-const {root, branches} = context.window.GOLDBACH_TREE;
+const {root, branches, uses: handoffs} = context.window.GOLDBACH_TREE;
 
 const statuses = {
   open: ["待证", "#fff0e8", "#a74d26"],
@@ -20,14 +20,6 @@ const statuses = {
   branch: ["", "#ebece7", "#777e73"],
 };
 
-// Documented uses across branches. Each entry must still occur in the data's refs.
-// Other references can be explored in the interactive view.
-const handoffs = [
-  ["arc-floor", "pointwise-choice", "余弧择一条件"],
-  ["candidate-floor", "pointwise-choice", "直接真素下界的候选来源"],
-  ["fermat-base", "arc-floor", "替换带外积分中的系数"],
-  ["nearby-classes", "shift-obstruction", "检验邻点能否传回"],
-];
 const allNodes = new Map();
 for (const node of [root, ...branches, ...branches.flatMap(branch => branch.nodes)]) {
   if (!/^[a-z][a-z0-9-]*$/.test(node.id) || allNodes.has(node.id)) {
@@ -36,8 +28,8 @@ for (const node of [root, ...branches, ...branches.flatMap(branch => branch.node
   allNodes.set(node.id, node);
 }
 for (const [source, target] of handoffs) {
-  if (!allNodes.get(source)?.refs?.includes(target) && !allNodes.get(target)?.refs?.includes(source)) {
-    throw Error("Missing reference for handoff: " + source + " / " + target);
+  if (!allNodes.has(source) || !allNodes.has(target) || source === target) {
+    throw Error("Invalid proof dependency: " + source + " / " + target);
   }
 }
 
@@ -73,7 +65,8 @@ function diagram(top, groups, includeChildren, crossLinks = []) {
     }
   }
   for (const [a, b, label] of crossLinks) {
-    lines.push("  " + nodeId(a) + " -. " + label + " .-> " + nodeId(b));
+    if (!visible.has(a) || !visible.has(b)) continue;
+    lines.push("  " + nodeId(a) + " -. " + quote(label) + " .-> " + nodeId(b));
   }
   for (const id of visible) {
     lines.push('  click ' + nodeId(id) + ' "' + url(allNodes.get(id)) + '"');
@@ -109,11 +102,11 @@ const markdown = [
 ];
 for (const branch of branches) {
   markdown.push("", '<a id="branch-' + branch.id + '"></a>', "", "## " + branch.title, "", branch.detail, "",
-    "```mermaid", diagram(branch, [branch], true), "```", "",
+    "```mermaid", diagram(branch, [branch], true, handoffs), "```", "",
     "在交互图查看本支各命题的适用范围和证明。", "");
   for (const node of branch.nodes) markdown.push("- " + link(node));
 }
-markdown.push("", "## 跨分支使用的结果", "");
+markdown.push("", "## 各结果的直接用途", "");
 for (const [a,b,label] of handoffs) {
   markdown.push("- " + link(allNodes.get(a)) + " → " + link(allNodes.get(b)) + "（" + label + "）。");
 }

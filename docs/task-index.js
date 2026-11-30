@@ -11,6 +11,7 @@
     ['有限样本', /样本|算例|有限区间|有限实例|有限核对|数值例/]
   ];
   const ordered = [...tasks].sort((a,b) => Number(a.id)-Number(b.id));
+  const subCodes = new Set(ordered.flatMap(task => (task.subtasks || []).map(sub => sub.code)));
   const delivered = ordered.filter(t => t.state === 'delivered').length;
   const partial = ordered.filter(t => t.state === 'partial').length;
   document.getElementById('task-totals').textContent = '全部 ' + ordered.length + ' 项 · 已交 ' + delivered + ' · 部分 ' + partial;
@@ -30,7 +31,12 @@
     return Array.isArray(value) ? value.join('、') : String(value || '');
   }
   function field(list, title, value) {
-    if (value) list.append(el('dt','',title),el('dd','',text(value)));
+    if (!value) return;
+    const description = el('dd');
+    for (const part of text(value).split(/\b(\d+\.\d+)\b/)) {
+      description.append(subCodes.has(part) ? link(part,'#task-'+part) : part);
+    }
+    list.append(el('dt','',title),description);
   }
   const form = el('form','ti-filters');
   form.setAttribute('role','search');
@@ -51,7 +57,7 @@
   }
   const query = control('编号或关键词',el('input'));
   query.type = 'search';
-  query.placeholder = '例如 50、50.2、半素数';
+  query.placeholder = '例如 50.2、51.5、半素数';
   const state = menu('交付状态',[['','全部状态'],...Object.entries(states)]);
   const kinds = [...new Set(ordered.map(t=>t.kind).filter(Boolean))];
   const kind = menu('结论性质',[['','全部性质'],...kinds.map(value=>[value,value])]);
@@ -62,7 +68,20 @@
   const counter = el('p','ti-count');
   counter.setAttribute('role','status');
   const results = el('div','ti-results');
-  host.replaceChildren(form,counter,results);
+  const shortcuts = el('nav','ti-links');
+  shortcuts.setAttribute('aria-label','分项编号快捷入口');
+  for (const task of ordered.filter(task => task.subtasks?.length)) {
+    const group = el('span','ti-links');
+    group.append(el('strong','','第 '+task.id+' 项'));
+    for (const sub of task.subtasks) {
+      const shortcut = link(sub.code,'#task-'+sub.code);
+      shortcut.title = sub.title;
+      shortcut.setAttribute('aria-label',sub.code+' '+sub.title);
+      group.append(shortcut);
+    }
+    shortcuts.append(group);
+  }
+  host.replaceChildren(form,shortcuts,counter,results);
 
   const indexed = new Map();
   const nodeSources = new Map((window.GOLDBACH_TREE?.branches || [])
@@ -109,6 +128,7 @@
         field(details,'研究者',sub.owner);
         field(details,'已得结果',sub.result);
         field(details,'缺口与后续',sub.next);
+        field(details,'证据与范围',sub.evidence);
         child.append(head,details,linksFor(sub.code,sub));
         group.append(child);
       }
@@ -127,7 +147,7 @@
 
   function termsFor(task) {
     const terms = [task.title,task.result,task.next,text(task.evidence),task.branch,task.kind];
-    for (const sub of task.subtasks || []) terms.push(sub.title,sub.owner,sub.state,sub.result,sub.next);
+    for (const sub of task.subtasks || []) terms.push(sub.code,sub.title,sub.owner,sub.state,sub.result,sub.next,sub.evidence);
     return terms.join(' ').toLowerCase();
   }
   function selectedCode(q) {
@@ -142,7 +162,7 @@
     for (const [task,row] of rowList) {
       const codeMatches = String(task.id)===code || (task.subtasks || []).some(sub=>String(sub.code)===code);
       const matches = (!state.value || state.value===task.state) && (!kind.value || kind.value===task.kind) &&
-        (!evidenceMatch || evidenceMatch.test(text(task.evidence))) &&
+        (!evidenceMatch || evidenceMatch.test([task.evidence,...(task.subtasks || []).map(sub=>sub.evidence)].join(' '))) &&
         (!q || (code ? codeMatches : termsFor(task).includes(q)));
       row.hidden = !matches;
       if (matches) {

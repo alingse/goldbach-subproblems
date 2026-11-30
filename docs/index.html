@@ -7,6 +7,7 @@
   <title>两个端点，一个统一下界 · 哥德巴赫研究图</title>
   <link rel="stylesheet" href="task-index.css">
   <link rel="stylesheet" href="proof-tree.css">
+  <link rel="stylesheet" href="research-focus.css">
   <script defer src="task-index-data.js"></script>
   <script defer src="proof-tree-data.js"></script>
   <script defer src="proof-tree.js"></script>
@@ -18,7 +19,7 @@
     <div class="mast"><b>哥德巴赫研究图</b><nav aria-label="主导航"><a href="#proof-tree">命题树</a><a href="#all-tasks">原编号目录</a><a href="#reading">研究笔记</a></nav></div>
     <div class="hero">
       <div>
-        <p class="date">研究进展 · 2026 年 11 月 30 日</p>
+        <p class="date">研究进展 · <time datetime="2026-11-30">2026 年 11 月 30 日</time></p>
         <h1>两个端点，<br>一个统一下界</h1>
         <p class="standfirst">把两个偶数分别写成素数之和。即使它们只相隔 2，也要证明每一对充分大的指定偶数合起来有足够多的表示。</p>
         <p class="hero-count" id="task-totals" aria-live="polite">原编号研究清单</p>
@@ -27,12 +28,42 @@
       <aside class="goal" aria-labelledby="goal-title">
         <h2 id="goal-title">待证的统一下界</h2>
         <p class="formula">R(N) + R(N + W) ≥ cN · G</p>
-        <p>R(T) 按有序素数对 p + q = T 累加 log p · log q。取 g = gcd(N,W)，公共素因子修正为 G = g/φ(g)。题设允许 Dirichlet GRH，要求同一个 c &gt; 0 适用于每个充分大的偶数 N 和每个满足 W¹² ≤ N 的平方自由偶数 W ≥ 2。</p>
+        <details class="goal-terms" open>
+          <summary>符号和允许的步长</summary>
+          <p>R(T) 按有序素数对 p + q = T 累加 log p · log q。取 g = gcd(N,W)，公共素因子修正为 G = g/φ(g)。题设允许 Dirichlet GRH，要求同一个 c &gt; 0 适用于每个充分大的偶数 N 和每个满足 W¹² ≤ N 的平方自由偶数 W ≥ 2。</p>
+        </details>
         <a href="https://www.goldbach.tech/?lang=zh&amp;lemma=L-goldbach-cut-50a40513c436e24f66c452da#lemmas">打开官网领取题 50a40513</a>
       </aside>
     </div>
   </header>
+  <script>if (matchMedia('(max-width: 700px)').matches) document.querySelector('.goal-terms').open = false;</script>
   <main id="main">
+    <section class="research-focus" aria-labelledby="focus-title">
+      <div class="focus-head">
+        <h2 id="focus-title">这轮数学进展</h2>
+        <nav aria-label="研究进展补充阅读">
+          <a href="https://github.com/alingse/goldbach-subproblems/blob/main/notes/lemma-inventory.md#team-update">A–I 人员进度表</a>
+          <a href="#proof-singleton-moment-barrier">51.5 孤点为何仍难排除</a>
+        </nav>
+      </div>
+      <div class="focus-list">
+        <a class="focus-item" href="#proof-square-all-shifts">
+          <span class="focus-number">50.4</span>
+          <strong>平方起点覆盖全部步长</strong>
+          <span class="focus-result">在 GRH 下，对几乎所有平方下标 m，从 N = 2m² 出发的每个合法步长，两端真素权都达到各自主项的 5/8。</span>
+        </a>
+        <a class="focus-item" href="#proof-phase-orbit-budget">
+          <span class="focus-number">51.4</span>
+          <strong>相距 2 的双低人数界</strong>
+          <span class="focus-result">起点模 6 余 2 时，按真素数的模 3 类分开计算，双低人数上界的首项可取未分模单端余弧预算的 1/4。</span>
+        </a>
+        <a class="focus-item focus-open" href="#proof-pointwise-outside-floor">
+          <span class="focus-number">50.6</span>
+          <strong>指定双低点仍待突破</strong>
+          <span class="focus-result">给定一个尚未过门的 N 和 W，还需在这两个端点上独立下估余弧的带外贡献，或直接找出足量的真素配对。</span>
+        </a>
+      </div>
+    </section>
     <section class="map" id="proof-tree" aria-labelledby="proof-tree-title">
       <div class="section-head"><h2 id="proof-tree-title">命题之间怎样衔接？</h2><a href="#all-tasks">查全部原编号 ↓</a></div>
       <div id="proof-tree-app"></div>

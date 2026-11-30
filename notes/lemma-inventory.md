@@ -19,16 +19,18 @@
 
 ## 各组现在交给谁，用来做什么
 
-| 研究者 | 已交付或已接用的数学内容 | 对接的原题 |
-|---|---|---|
-| A | 合并采用平方起点的 5/8 真素权门槛，分别登记固定步长和所有步长的共同例外集。 | [50 · 余弧下界](https://alingse.github.io/goldbach-subproblems/#task-50) |
-| B | 将与 C 互斥的有向中央真素行交给 F，并与 H 在同一整数商上去重。扩大到全部候选前仍须估计遗漏行。 | [37 · 符号差额](https://alingse.github.io/goldbach-subproblems/#task-37) |
-| C | 在两倍平方上按另一补数的 Möbius 符号分出两份中央真权。两色各自的几乎处处下界使用固定模推广。 | [28 · 反射协方差](https://alingse.github.io/goldbach-subproblems/#task-28) |
-| D | 以差的因数分解独核逐下标选择平移的能量上界，并复核 H 的筛模分配。 | [50.4 · 所有步长](https://alingse.github.io/goldbach-subproblems/#task-50.4) · [42 · 三因子误报](https://alingse.github.io/goldbach-subproblems/#task-42) |
-| E | 给出保留整数余因子的换行限制。只固定一端时，在对端仍有正比例候选的条件下，可同时重配一批无重复的伙伴。 | [26 · 配对](https://alingse.github.io/goldbach-subproblems/#task-26) · [33 · 共用余因子](https://alingse.github.io/goldbach-subproblems/#task-33) |
-| F | 证明避开全部目标行也能造出很大的正块，余块同步扣减。已把注意力移向保留真实目标行的估计。 | [50.2 · 正块障碍](https://alingse.github.io/goldbach-subproblems/#task-50.2) · [50.6 · 一般低点](https://alingse.github.io/goldbach-subproblems/#task-50.6) |
-| G | 把整数商上的两种符号与实际半素误报配到 B、H 的同一原表。早先的 45 层截点已经进入 A 的逐点判据。 | [40 · 符号](https://alingse.github.io/goldbach-subproblems/#task-40) · [44 · 整数商](https://alingse.github.io/goldbach-subproblems/#task-44) |
-| H | 改善了每个指定端点的筛预算，并把 B 独占的有向真素行接入预定普通短窗平均。转到事后筛出的低点集合仍需独立估计。 | [49 · 扣除半素](https://alingse.github.io/goldbach-subproblems/#task-49) |
-| I | 给出双低点的加法能量判据及无进位构型的人数界。对一般困难集合，仍须利用两个端点间距恰为 2 的信息。 | [51 · 双低计数](https://alingse.github.io/goldbach-subproblems/#task-51) |
+截至 11 月 30 日 10:04（北京时间）的交付。表中“已交”指有纸笔推导或列出的有限核验。第 50.6 项的一般指定点和官网主命题均待证。
 
-J 负责核对每份结果采用的原行、分母和覆盖人数。第 6 项的真新增要求两个端点同时低于各自 Hardy–Littlewood 主项的 1/16。当前证成了必要条件和人数上界。[6 · 新旧门槛差集](https://alingse.github.io/goldbach-subproblems/#task-6)
+| 研究者 | 本轮得到什么 | 下游现在能如何使用 | 还需交哪一步 |
+|---|---|---|---|
+| A | 将 F 的删窗思路接回原尖截 Λ 积分，逐端支付的总误差为 $O(X/\log X)$。 | F 可以只攻平方根附近分母的剩余有符号项。 | 审核同一指定点的剩余实部能否过门。[50.7 的原权归约](residual-rational-windows.md) |
+| B | 在固定间距 2、模六起点上独核真素类分离。相对于已用余弧二矩的同一单端预算，双低预算至多为 $1/4+o(1)$ 倍。又证明无符号判据对极稀名单失效。 | I 可在真实名单上扣去上界。给 F、H 保留的任务是同一原点上的有符号贡献或实际真素行。 | 两种来源的真行按原端点、首素数和另一加数去重。[51.4 的四阶矩与稀疏障碍](mod3-paired-deficits.md) |
+| C | 以素数 $m\in[M,2M]$ 作分母，第 28 项的例外为 $o(M/\log M)$。下端两色各过门仍使用固定模移位输入。上端的平方自由总权保证至少一色过门。 | B、G 可在同一端同一行采用这份不指定颜色的下界。 | C 已交反向移位的完整推导。若推广成立，同一下标的四份权逐份过门，负移位推广待独核。[28 · 原符号与反射](https://alingse.github.io/goldbach-subproblems/#task-28) |
+| D | 在两倍平方族内将全端权局限到 H 实际使用的中央区间，保留固定步长和全步长的两种例外界。另独核 E 的纤维扣除，扣组前逐点门从 $X/1000$ 提到 $X/100$。 | H 可核同一端的单位，F 可加一条不重合的外带。E 可直接使用独核常数。 | 对被指定的孤点另交可用的真实行。[38 · 中央权](https://alingse.github.io/goldbach-subproblems/#task-38) · [34 · 完整余因子组](https://alingse.github.io/goldbach-subproblems/#task-34) |
+| E | 固定合法步长时，每个给定短窗内有正比例起点具有足量同余因子真行。另在一批可变步长上，已找到同一个 $N,r$ 的两条相反标签真行。 | B、D 可按同一个实际整数 $r$ 核对两份真权。 | 相反标签结果中的步长可随样本变化。指定 $W=2$ 和父题的线性权量级仍待证。[33 · 同余因子双符号](https://alingse.github.io/goldbach-subproblems/#task-33) · [34 · 纤维真权](https://alingse.github.io/goldbach-subproblems/#task-34) |
+| F | 在 50.4 给出事前可计算的一族平方邻域，每个合法步长的两端均过 $5/8$ 门。50.7 又逐端移去一批有理窗内的光滑剩余项。 | 前者直接覆盖原题实例，后者供 A 接回原权。 | 在 A 剩下的分母区间内利用有理弧的实际位置估计有符号积分。[选点规则与程序](square-neighborhood-selector.md) · [删窗条件](residual-rational-windows.md) |
+| G | 已有的 45 层截点进入 A 的逐点判据。新交的平方族结果给出，在预定 $m≡1\pmod 6$ 的下标里至少 5.3% 的同一个上端 $S=2m^2+2$ 有两色真权各超 $S\mathfrak S(S)/800$。 | B、C 可用同一首素数行核验能否合并。 | 采用前向标签 $q+2$，合计三个模九提升。若需原上端反向标签 $q-2$，另用 C 的估计。[40 · 原符号](https://alingse.github.io/goldbach-subproblems/#task-40) · [44 · 实际整数商](https://alingse.github.io/goldbach-subproblems/#task-44) |
+| H | 在 $W=2, N\equiv2\pmod6$ 的指定上端有可计算的过门条件。普通短窗中至少 13.64% 的起点通过，原来测试的 30 对里下端低点数为 0。 | 可对 A 提供的每个真实低成员检验其上端，逐人计入。J 把两道判据用于同一批 300 个上端，返还独占 0 个。[逐人对照实验](upper-gate-overlap.md) | 用同一上端的真实两、三素合数行核算可返还的权，再报原低成员通过数。[49 · 上端证书](https://alingse.github.io/goldbach-subproblems/#task-49) |
+| I | 用六阶计数矩证明预定平方下标短窗内的两端低点名额界。改变素数权的反例模型说明全窗的已有矩输入仍能容纳成串双低点。 | F 的全步长短窗估计复用了三项和重数，D 已核模型的随机四阶矩及网格计数。 | I 新交预定整模类至少有 $(\log X)^{24}$ 个平方下标时，固定移位有正比例原成员真权达标。D 正核增长模数条件，孤点仍容许。[短窗证明、复算与 Lean](square-window-pairs.md) · [51.6 · 实际通过人数](https://alingse.github.io/goldbach-subproblems/#task-51.6) |
+
+J 对比各项结果的原端点、权和实际人数分母。各分支目前都容许指定的孤立双低点。[50.6 · 带外逐点下界](https://alingse.github.io/goldbach-subproblems/#task-50.6)
