@@ -42,3 +42,7 @@ $$
 取 $\eta=1/2$、$D=\lfloor Y^5\rfloor$。除 $O_\varepsilon(Y^{77/78+\varepsilon})$ 个下标外，每个前半段 $[w^{12},w^{12}+D/2]$ 的偶数 $N$，其每个合法步长 $W$ 都满足 $W\le N^{1/12}\le 3Y\le D/2$。令 $g=\gcd(N,W)$。因 $g$ 同时整除两端，两个端点 $T=N,N+W$ 各自给出 $R(T)\ge C_2Tg/(2\varphi(g))$。若好下标 $w$ 偶且平方自由，可取 $N=w^{12}+jw$、$0\le jw\le D/2$、$W=w$，此时 $g=w$。固定多项式 $w^{12},w^{12}+w$ 上另有 Perelli 已发表的无条件结论。[固定边界与半数类](perelli-wheel-boundary.md) · [Perelli 原刊推论 1](https://ems.press/journals/rmi/articles/5197)
 
 指定的 $w$ 仍可能例外，相邻偶下标中心相距 $\asymp Y^{11}$。在 $D\asymp Y^6$ 处还能看出本论证的限制。取 $Z\asymp Y$ 个偶平方自由下标，取 $d\asymp D$、$2\le d\le D$ 为偶数，把每个 $w^{12}$ 向上取整到 $d$ 的倍数 $T_w$。这些点都合法地落在相应窗口内。任取固定的 $s$，其 $s$ 项和仅有 $O_s(Y^{12}/d)$ 个可能值。Cauchy 不等式给出至少 $\gg_s dZ^{2s}/Y^{12}$ 次碰撞。$s=78$ 时为 $\gg DY^{144}$，达到上面任意选位的无符号矩上界的幂次。要跨过这个宽度，仍需利用真实坏端点的额外约束，或改进素数和输入。该构造对取整点的真实素数表示数没有给出上界。
+
+## 原步长附近没有其他合法步长时
+
+A 又预先挑出一批平方自由偶数 $w$。它们与最近的其他平方自由偶数至少相隔 $\lfloor\log Y/(4\log\log Y)\rfloor+1$，且 $w/\varphi(w)\sim e^\gamma\log\log Y$。在这批 $Y^{5/12+o(1)}$ 个步长自身中，失守整窗的比例仍为 $O_\eta(Y^{-1/80})$。对留下的每个 $w$，可取 $N=w^{12}+jw$、$(j+1)w\le Y^5$。此时 $w$ 是保持完整公因数的唯一合法步长，两个原端各自都有真权。旧全表的例外数足以容纳这一整份新名单，须在新名单内重新估计。渐近界使用上述解析输入，步长最大性与同公因数唯一性已在 Lean 4.36.0 复核。[原子族的构造及坏人数推导](isolated-boundary-shifts.md) · [边界引理](../examples/IsolatedBoundaryShift.lean)

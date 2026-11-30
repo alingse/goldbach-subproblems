@@ -51,8 +51,10 @@ flowchart LR
   n_digital_prime_residues["条件推论 · 好窗中每个相容首素余类各有多少真权"]:::conditional
   n_sidon_window_exceptions["条件推论 · 旧整数名单上还容许多少双低起点"]:::conditional
   n_frozen_digit_selectors["条件推论 · 事先确定两条整窗达标的起点序列"]:::conditional
-  n_occupied_four_rows["部分交付 · 共同候选覆盖多少短窗才能认证原端点"]:::partial
+  n_occupied_four_rows["部分交付 · 两轴占位后的四行分组能认证多少真对"]:::partial
   n_cubic_signed_windows["条件推论 · 三次起点附近每个偶数的带符号净权"]:::conditional
+  n_cubic_progression_windows["条件推论 · 每条指定参数余类里各有多少三次好窗"]:::conditional
+  n_primorial_step_comparison["条件推论 · 固定一个起点，换合法步长还剩多少真权"]:::conditional
   n_twelfth_power_windows["条件推论 · 十二次幂附近的整段偶数同时满足真权渐近式"]:::conditional
   n_fixed_start_wheel_steps["已证 · 2.1 · 固定每个起点，几乎所有合法步长的上端各自达标"]:::proved
   n_fixed_gcd_step_layers["条件推论 · 2.2 · 固定同一个公因数，估计层内的例外步长"]:::conditional
@@ -72,6 +74,8 @@ flowchart LR
   n_hexadecimal_window_coverage --- n_frozen_digit_selectors
   n_pointwise_choice --- n_occupied_four_rows
   n_pointwise_choice --- n_cubic_signed_windows
+  n_cubic_signed_windows --- n_cubic_progression_windows
+  n_pointwise_choice --- n_primorial_step_comparison
   n_pointwise_choice --- n_twelfth_power_windows
   n_pointwise_choice --- n_fixed_start_wheel_steps
   n_fixed_start_wheel_steps --- n_fixed_gcd_step_layers
@@ -87,10 +91,15 @@ flowchart LR
   n_polylog_wheel_classes -. 在已有小模类的提升中，用逐类上筛把真权总量转成达标类的比例。 .-> n_large_wheel_classes
   n_polylog_wheel_classes -. 对好下端和多对数范围内的公因数，每个既约类都有足量中央真权。 .-> n_half_classes
   n_hexadecimal_window_coverage -. 好窗内的原窄带真权同时支付全部合法步长，两类旧窗之外仍有定量覆盖。 .-> n_pointwise_choice
+  n_hexadecimal_window_coverage -. C 沿用数位整窗的扰动矩，按相容的首素余类重算主项。 .-> n_digital_prime_residues
+  n_hexadecimal_window_coverage -. B 将数位矩限制到预先冻结大部分位的子族，由此能选定两条序列。 .-> n_frozen_digit_selectors
   n_digital_prime_residues -. 一端只用一个相容的模 35 首素类，两个原端合计足够付父题。 .-> n_pointwise_choice
   n_frozen_digit_selectors -. 两条事先计算的数位序列提供独立的真权下界，可验筛后四人组成组的实际收获。 .-> n_occupied_four_rows
   n_cubic_signed_windows -. 三次中心好窗中每一个原端的带符号净额可直接换取真素权。 .-> n_pointwise_choice
+  n_cubic_signed_windows -. D 保留 E 在原端的同一带符号估计，重算每条参数进程自己的八次矩。 .-> n_cubic_progression_windows
+  n_cubic_signed_windows -. E 的好窗给独立真对人数。B 的分组公式遂保证每端至少约 0.0875 Q_T 个合格组。 .-> n_occupied_four_rows
   n_occupied_four_rows -. 同一原端点的共同候选窗若有足够的覆盖率，扣去误报后可保证真素数对。 .-> n_pointwise_choice
+  n_primorial_step_comparison -. 同一好下标右窗内的各偶端都有原窄带真权，窗口包含这个下标的所有合法步长。 .-> n_pointwise_choice
   n_twelfth_power_windows -. 几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。 .-> n_pointwise_choice
   click n_coverage "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-coverage"
   click n_pointwise_choice "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice"
@@ -101,6 +110,8 @@ flowchart LR
   click n_frozen_digit_selectors "https://alingse.github.io/goldbach-subproblems/#proof-frozen-digit-selectors"
   click n_occupied_four_rows "https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows"
   click n_cubic_signed_windows "https://alingse.github.io/goldbach-subproblems/#proof-cubic-signed-windows"
+  click n_cubic_progression_windows "https://alingse.github.io/goldbach-subproblems/#proof-cubic-progression-windows"
+  click n_primorial_step_comparison "https://alingse.github.io/goldbach-subproblems/#proof-primorial-step-comparison"
   click n_twelfth_power_windows "https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows"
   click n_fixed_start_wheel_steps "https://alingse.github.io/goldbach-subproblems/#proof-fixed-start-wheel-steps"
   click n_fixed_gcd_step_layers "https://alingse.github.io/goldbach-subproblems/#proof-fixed-gcd-step-layers"
@@ -128,8 +139,10 @@ flowchart LR
 - [好窗中每个相容首素余类各有多少真权](https://alingse.github.io/goldbach-subproblems/#proof-digital-prime-residues)
 - [旧整数名单上还容许多少双低起点](https://alingse.github.io/goldbach-subproblems/#proof-sidon-window-exceptions)
 - [事先确定两条整窗达标的起点序列](https://alingse.github.io/goldbach-subproblems/#proof-frozen-digit-selectors)
-- [共同候选覆盖多少短窗才能认证原端点](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows)
+- [两轴占位后的四行分组能认证多少真对](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows)
 - [三次起点附近每个偶数的带符号净权](https://alingse.github.io/goldbach-subproblems/#proof-cubic-signed-windows)
+- [每条指定参数余类里各有多少三次好窗](https://alingse.github.io/goldbach-subproblems/#proof-cubic-progression-windows)
+- [固定一个起点，换合法步长还剩多少真权](https://alingse.github.io/goldbach-subproblems/#proof-primorial-step-comparison)
 - [十二次幂附近的整段偶数同时满足真权渐近式](https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows)
 - [2.1 · 固定每个起点，几乎所有合法步长的上端各自达标](https://alingse.github.io/goldbach-subproblems/#proof-fixed-start-wheel-steps)
 - [2.2 · 固定同一个公因数，估计层内的例外步长](https://alingse.github.io/goldbach-subproblems/#proof-fixed-gcd-step-layers)
@@ -369,6 +382,8 @@ flowchart LR
   n_original_set_audit["待证 · 51.8 · 在原困难成员上核实新增，或证明该集合为空"]:::open
   n_gate_difference["部分交付 · 第 6 项 · 较小公因子修正能增加哪些已覆盖点"]:::partial
   n_joint_mixed_residual["待证 · 51.8 · 同一个起点上两种失败能重合多少"]:::open
+  n_digit_sphere_mixed_gates["条件推论 · 同一份翻位名单能否同时通过两道门"]:::conditional
+  n_single_endpoint_prime_margins["已结项 · 单侧素数统计能辨别孤立双低吗"]:::closed
   n_mixed_label_deficit["部分交付 · 51.8.1 · 混合不足者必须留下多少逐标签亏损"]:::partial
   n_convolution_low_count["条件推论 · 高阶卷积降低两张名单各自的例外数"]:::conditional
   n_low_list_conditional_weight["待证 · 51.8.2 · 在原双低名单上估计这些亏损"]:::open
@@ -394,6 +409,8 @@ flowchart LR
   n_adjacent_count --- n_original_set_audit
   n_fixed_low_set --- n_gate_difference
   n_original_set_audit --- n_joint_mixed_residual
+  n_joint_mixed_residual --- n_digit_sphere_mixed_gates
+  n_joint_mixed_residual --- n_single_endpoint_prime_margins
   n_joint_mixed_residual --- n_mixed_label_deficit
   n_joint_mixed_residual --- n_convolution_low_count
   n_joint_mixed_residual --- n_low_list_conditional_weight
@@ -411,6 +428,7 @@ flowchart LR
   n_low_list_conditional_weight -. 条件总量除以每人最低贡献，给双名单交集一个可比较的上界。 .-> n_joint_mixed_residual
   n_mixed_enough_net -. 混合充足的成员扣清中央费用，或加同点极外权后直接验原门。 .-> n_original_set_audit
   n_rest_denominator_loss -. 在任何剩余子族排除其余分母的必要负额，即可在该子族排除共同门失守。 .-> n_original_set_audit
+  n_digit_sphere_mixed_gates -. 在同一翻位子族上，同时验两个端点的混合人数和外段真权，得到局部的共同例外界。 .-> n_joint_mixed_residual
   n_high_d_partner_count -. 在原端点一旦满足高 d 条件，该端的真权就足以支付这一对的下界。 .-> n_pointwise_low_recovery
   n_square_progression_mean -. 短块有正比例实际通过者；较长二次块有 K−o(K) 个下标两端各过线，指定中心仍可能例外。 .-> n_pointwise_low_recovery
   n_central_prefix_saving -. 同一点一旦取得矩阵节省，就能直接换算成真素配对权。 .-> n_pointwise_low_recovery
@@ -432,6 +450,8 @@ flowchart LR
   click n_original_set_audit "https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit"
   click n_gate_difference "https://alingse.github.io/goldbach-subproblems/#proof-gate-difference"
   click n_joint_mixed_residual "https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual"
+  click n_digit_sphere_mixed_gates "https://alingse.github.io/goldbach-subproblems/#proof-digit-sphere-mixed-gates"
+  click n_single_endpoint_prime_margins "https://alingse.github.io/goldbach-subproblems/#proof-single-endpoint-prime-margins"
   click n_mixed_label_deficit "https://alingse.github.io/goldbach-subproblems/#proof-mixed-label-deficit"
   click n_convolution_low_count "https://alingse.github.io/goldbach-subproblems/#proof-convolution-low-count"
   click n_low_list_conditional_weight "https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight"
@@ -467,6 +487,8 @@ flowchart LR
 - [51.8 · 在原困难成员上核实新增，或证明该集合为空](https://alingse.github.io/goldbach-subproblems/#proof-original-set-audit)
 - [第 6 项 · 较小公因子修正能增加哪些已覆盖点](https://alingse.github.io/goldbach-subproblems/#proof-gate-difference)
 - [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)
+- [同一份翻位名单能否同时通过两道门](https://alingse.github.io/goldbach-subproblems/#proof-digit-sphere-mixed-gates)
+- [单侧素数统计能辨别孤立双低吗](https://alingse.github.io/goldbach-subproblems/#proof-single-endpoint-prime-margins)
 - [51.8.1 · 混合不足者必须留下多少逐标签亏损](https://alingse.github.io/goldbach-subproblems/#proof-mixed-label-deficit)
 - [高阶卷积降低两张名单各自的例外数](https://alingse.github.io/goldbach-subproblems/#proof-convolution-low-count)
 - [51.8.2 · 在原双低名单上估计这些亏损](https://alingse.github.io/goldbach-subproblems/#proof-low-list-conditional-weight)
@@ -505,11 +527,19 @@ flowchart LR
 - [十二次幂附近短窗中，小模数的每个首素类都有真权下界](https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes) → [真实边界大模数中，固定正比例的类有足量真权](https://alingse.github.io/goldbach-subproblems/#proof-large-wheel-classes)（在已有小模类的提升中，用逐类上筛把真权总量转成达标类的比例。）。
 - [十二次幂附近短窗中，小模数的每个首素类都有真权下界](https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes) → [官网拆法 515fb254 · 至少半数首素数类同时积累足量真权](https://alingse.github.io/goldbach-subproblems/#proof-half-classes)（对好下端和多对数范围内的公因数，每个既约类都有足量中央真权。）。
 - [十六进制数位中心附近的整段真素数对](https://alingse.github.io/goldbach-subproblems/#proof-hexadecimal-window-coverage) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（好窗内的原窄带真权同时支付全部合法步长，两类旧窗之外仍有定量覆盖。）。
+- [十六进制数位中心附近的整段真素数对](https://alingse.github.io/goldbach-subproblems/#proof-hexadecimal-window-coverage) → [好窗中每个相容首素余类各有多少真权](https://alingse.github.io/goldbach-subproblems/#proof-digital-prime-residues)（C 沿用数位整窗的扰动矩，按相容的首素余类重算主项。）。
+- [十六进制数位中心附近的整段真素数对](https://alingse.github.io/goldbach-subproblems/#proof-hexadecimal-window-coverage) → [事先确定两条整窗达标的起点序列](https://alingse.github.io/goldbach-subproblems/#proof-frozen-digit-selectors)（B 将数位矩限制到预先冻结大部分位的子族，由此能选定两条序列。）。
 - [好窗中每个相容首素余类各有多少真权](https://alingse.github.io/goldbach-subproblems/#proof-digital-prime-residues) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（一端只用一个相容的模 35 首素类，两个原端合计足够付父题。）。
-- [事先确定两条整窗达标的起点序列](https://alingse.github.io/goldbach-subproblems/#proof-frozen-digit-selectors) → [共同候选覆盖多少短窗才能认证原端点](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows)（两条事先计算的数位序列提供独立的真权下界，可验筛后四人组成组的实际收获。）。
+- [事先确定两条整窗达标的起点序列](https://alingse.github.io/goldbach-subproblems/#proof-frozen-digit-selectors) → [两轴占位后的四行分组能认证多少真对](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows)（两条事先计算的数位序列提供独立的真权下界，可验筛后四人组成组的实际收获。）。
 - [三次起点附近每个偶数的带符号净权](https://alingse.github.io/goldbach-subproblems/#proof-cubic-signed-windows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（三次中心好窗中每一个原端的带符号净额可直接换取真素权。）。
-- [共同候选覆盖多少短窗才能认证原端点](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（同一原端点的共同候选窗若有足够的覆盖率，扣去误报后可保证真素数对。）。
+- [三次起点附近每个偶数的带符号净权](https://alingse.github.io/goldbach-subproblems/#proof-cubic-signed-windows) → [每条指定参数余类里各有多少三次好窗](https://alingse.github.io/goldbach-subproblems/#proof-cubic-progression-windows)（D 保留 E 在原端的同一带符号估计，重算每条参数进程自己的八次矩。）。
+- [三次起点附近每个偶数的带符号净权](https://alingse.github.io/goldbach-subproblems/#proof-cubic-signed-windows) → [两轴占位后的四行分组能认证多少真对](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows)（E 的好窗给独立真对人数。B 的分组公式遂保证每端至少约 0.0875 Q_T 个合格组。）。
+- [两轴占位后的四行分组能认证多少真对](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（同一原端点的共同候选窗若有足够的覆盖率，扣去误报后可保证真素数对。）。
+- [同一份翻位名单能否同时通过两道门](https://alingse.github.io/goldbach-subproblems/#proof-digit-sphere-mixed-gates) → [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)（在同一翻位子族上，同时验两个端点的混合人数和外段真权，得到局部的共同例外界。）。
+- [同一份翻位名单能否同时通过两道门](https://alingse.github.io/goldbach-subproblems/#proof-digit-sphere-mixed-gates) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（I 的好成员各自在 N 与 N+2 收回有序真权，可直接支付该步长。）。
+- [单侧素数统计能辨别孤立双低吗](https://alingse.github.io/goldbach-subproblems/#proof-single-endpoint-prime-margins) → [步长 6 · 在指定两端用两笔人数保住真对](https://alingse.github.io/goldbach-subproblems/#proof-wheel-six-margins)（J 的反例保住小模单侧前缀却能清空两条指定和线。原步长 6 的净人数还须读出同一行的两侧。）。
 - [旧整数名单上还容许多少双低起点](https://alingse.github.io/goldbach-subproblems/#proof-sidon-window-exceptions) → [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)（在原先构造的同一份整数名单上，任何混合不足与真实双低的交集都受新的双低人数上界约束。）。
+- [固定一个起点，换合法步长还剩多少真权](https://alingse.github.io/goldbach-subproblems/#proof-primorial-step-comparison) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（同一好下标右窗内的各偶端都有原窄带真权，窗口包含这个下标的所有合法步长。）。
 - [十二次幂附近的整段偶数同时满足真权渐近式](https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。）。
 - [第 42 项 · 用另一加数作底数，限制三素因子误报](https://alingse.github.io/goldbach-subproblems/#proof-fermat-base) → [第 50 项 · 在每个原双低点给余弧留下正余量](https://alingse.github.io/goldbach-subproblems/#proof-arc-floor)（在原端点和原权下替换带外积分的系数。）。
 - [第 26 项 · 两张旁表在 524,292 个指定端点上给出真权](https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（在六的十二次幂附近，每个合法点对的两个端点都取得了实际真素权。）。
