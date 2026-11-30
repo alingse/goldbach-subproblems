@@ -28,6 +28,7 @@
       ["square-progression-mean", "pointwise-low-recovery", "短块有正比例实际通过者；较长二次块有 K−o(K) 个下标两端各过线，指定中心仍可能例外。"],
       ["residual-rational-windows", "pointwise-outside-floor", "移去可估部分后，保留同一端点的有符号积分。"],
       ["zero-band", "pointwise-outside-floor", "零带内负部已控制，带外达到 −7M/16 就足够。"],
+      ["central-prefix-saving", "pointwise-low-recovery", "同一点一旦取得矩阵节省，就能直接换算成真素配对权。"],
       ["no-carry-budget", "pointwise-low-recovery", "用构型中实际成员数核算可收回的起点。"],
       ["paired-fourth-budget", "phase-orbit-budget", "固定同一测试集和预算，加入模类的周期性。"],
       ["local-sixth-budget", "phase-orbit-budget", "在平方短窗用六矩预算替代四矩预算。"],
@@ -37,7 +38,7 @@
     root: {
       id: "two-shift-floor", title: "两个指定偶数的素数配对总权有统一正下界", status: "open",
       detail: "令 R(T) 为所有有序素数对 p+q=T 的 log p·log q 之和，g=gcd(N,W)，U=N·g/φ(g)。题设允许 Dirichlet GRH。要找一个 c>0，使每个充分大偶数 N 和每个偶平方自由 W≥2、W¹²≤N 都有 R(N)+R(N+W)≥cU。",
-      use: "A 按 #0968 逐对验收。不同方法可各自覆盖一批原点对，只要并集覆盖全部、各分支的常数有统一正下界。",
+      use: "A 按原点对验收。先对 W=2、N≡2 (mod 6) 的低下端，核 B、H 在同一上端的合数计数能否强迫真权下界。C、F 同时研究两张双合数表以外的真行。推广须覆盖全部点对并取统一正常数。",
       gap: "仍可能有 N 趋于无穷的合法点对，使两端真素权之和除以 U 趋于零。即使 W=2，也须排除这样的序列。",
       links: [["官网领取题 50a40513", task("cut-50a40513c436e24f66c452da")], ["上层轮模总题", task("wheel-two-shift-floor")], notes]
     },
@@ -183,6 +184,9 @@
           {id:"pointwise-low-recovery",parent:"adjacent-count",title:"51.6 · 在指定下端低点中，数出上端真正达标的人数",status:"open",owner:"A、I、B、C、F",
             detail:"在同一窗口的同一条门槛线上，令 d 是实际下端低点数，B 是对这批人同时两端低的可用上界。上端达标者至少 max(0,d−⌊B⌋)。若 B≥d，此计数允许所有人仍然双低。",
             use:"B 在 #1044 给出加权判据。若同一名单的下端实际亏损与上端主项足以超过两个素数类的混合矩上界，就保证至少一名成员的上端达标。",gap:"当有效人数 (Σa)²/Σa²=o((log X/log log X)²)，这个判据无法触发。对预定非空原困难集，仍缺能保证新增的真素行或有符号下界。",links:[phaseBudget,notes],refs:["pointwise-outside-floor","candidate-floor"]},
+          {id:"central-prefix-saving",parent:"pointwise-low-recovery",title:"同一双端中央矩阵比空表低多少即可过门",status:"conditional",owner:"I、J",
+            detail:"两端使用同一中央区间，先合并首素位置上的行权，再计算前缀差的平方和 Q。若实际 Q 比该点空表基准 Q₀ 少 1.695%，则充分大的原点两端真权之和至少为 N·g/(400φ(g))。任一固定的正节省都能给父题某个正常数。",
+            use:"离散极值和奇异级数给出百分比；3 整除两个端点时 1.273% 即可，恰好整除一个端点时 1.133% 即可。",gap:"仍须从算术上证明指定原成员的矩阵确实有相应节省。半素伙伴的 Λ 权为零。",links:[["前缀方差、局部因子与适用范围",repo+"notes/central-prefix-variance.md"],["有理数复算",repo+"scripts/check_central_prefix_variance.py"]]},
           {id:"square-progression-mean",parent:"adjacent-count",title:"51.7 · 平方偏移中两端各自达标的成员有多少",status:"conditional",owner:"I、D、F",
             detail:"取 M≤m₀+dj≤2M 的 K 项等差块，公差和起点任定，X 与 M² 同阶。题设 GRH 和文献解析估计下，K≥(log X)^(5/2+ε) 时，正比例成员的下端真权超过 (5/8)N𝔖(N)。取 W=2 也可直接对两端总权过两主项合计的 5/8 计数。",
             use:"下端达标的同一成员可对所有合法 W 支付父题所需正尺度。D 的固定 W 中央真行平均也给两端合计门。I 的二矩进一步保证较长块中同一批下标的两端各自过线。",gap:"同一预定偶平移、两端都是 [3X/4,X] 内偶数时，若二次块 K≥(log X)^(7+ε)，则除 o(K) 个下标外，两端分别过各自的 5/8 门。D 已核第二次逼近及模型尾；指定中心仍可能例外。",links:[["短块长度、强迫局部因子与真权",repo+"notes/square-progression-mean.md"],["较长块的例外上界与真实端点核验",repo+"notes/shifted-square-minor-variance.md"]]},
