@@ -20,6 +20,8 @@
 
   window.GOLDBACH_TREE = {
     uses: [
+      ["unconditional-wheel-windows", "disjoint-logarithmic-steps", "在预选进程的原两端附近，每个偶数均有足量真权，可以同时分配全局不重用的真素数对。"],
+      ["log-window-exceptions", "disjoint-logarithmic-steps", "对已有合计真权的原起点，可以同时保留每步的陈氏配额和正比例步长的真素配额。"],
       ["log-window-major-arcs", "logarithmic-step-menu", "在同一起点的合法上端中至多去掉一个，就有足额主弧总和；尚需同批次弧的单侧下界。"],
       ["log-window-exceptions", "logarithmic-step-menu", "给出单对数窗口可能失守的起点数，剩余起点须逐点处理。"],
       ["w6-sieve-survivors", "pointwise-choice", "两端各筛到自己的截止后，若合计仍有足量的行，便可兑现固定步长六的真权。"],
@@ -106,6 +108,8 @@
             detail:"W=6 时，对照人数逐点有下界。每个偶数模 30 类中，在密度一的起点上，两端原位置去重人数至少约为对照的 1.85023 倍。W=2、N 模 210 余 8 时，单看上端可保 0.93093 倍。两项均无须 GRH。", use:"若同一指定点的原位置命中人数超过对照人数的统一正比例，即可得到该步长的父题量级。", gap:"在同一行辅助 z 为素的中央表中，尚须逐个起点证明扣去半素数后保有对照数除以 log N 的固定正比例。", links:[["局部常数、二阶矩与步长二",repo+"notes/fifth-prime-position.md"]]},
           {id:"logarithmic-step-menu",parent:"pointwise-choice",title:"任意起点在 N 加一个对数以内能否找到好步长",status:"partial",owner:"A、I 的对数平方估计，J 核步长窗口",
             detail:"Dirichlet GRH 下，从每个充分大的偶数 N 出发，在 C log² N 的范围内，正比例的偶平方自由步长单靠原上端便有足额真权。",use:"在单对数窗口，两边各算方差再用柯西不等式，误差预算至少达到主项的渐近量级，比例下界为 1。固定同一 N 后，两窗实际交叉项若能给主项留下固定正比例，便足以选出一个合规步长。",gap:"若只到 N+log N，是否对每个充分大的 N 都至少有一个步长给出原要求的合计下界，仍开放。",links:[["窗口、证明尺度与有限例子",repo+"notes/two-fixed-steps.md#把可选上端放宽到-n-加一个对数"],["单对数窗口的障碍、充分条件与复算",repo+"notes/reflected-logarithmic-window.md"]]},
+          {id:"disjoint-logarithmic-steps",parent:"logarithmic-step-menu",title:"对数窗的不同步长能否各用不同的加数",status:"partial",owner:"H 的不交配对，J 核真权与有限证书",
+            detail:"对任意充分大的偶数 N，无需 GRH，每个偶平方自由 h≤log N 同时有足量不共用任何加数的陈氏配对，一项为素数，另一项为素数或半素数。",use:"若同一窗口的上端原本合计有足额真权，还能同时为正比例的步长保留足额真素数对。A 的预选等差数列给出每个充分大尺度的两簇全真素实例。",gap:"一般指定 N 的窗口仍可能缺少双素总权。八个起点的十步真素配额已独立逐行核对。",links:[["适用范围、匹配证明与最优配额",repo+"notes/disjoint-logarithmic-steps.md"],["80 组实际配对",repo+"examples/disjoint-log-step-pairs.tsv"]]},
           {id:"log-window-exceptions",parent:"logarithmic-step-menu",title:"单对数窗中有正比例好步长的起点有多少",status:"conditional",owner:"J 综合 A 的余弧估计与 I 的窗口二阶矩",
             detail:"取 H=⌊log X⌋。在题设 GRH 下，除 O(√X log²X) 个偶起点外，[X,2X] 中每个偶数 N 都有至少 cH 个合法 W≤H，仅用 N+W 的有序真素数配对权便达到该步长的公因数门槛。",use:"合计同一窗的余弧以后再对起点作均方，保留不同步长间的素数差。",gap:"任意点名的 N 仍可能例外。这是组内纸笔推论。",links:[["窗口均方与合法步长人数",repo+"notes/logarithmic-window-exceptions.md"]]},
           {id:"log-window-major-arcs",parent:"logarithmic-step-menu",title:"任意对数窗中至多一个偶数缺少足额主弧",status:"proved",owner:"C 的固定差论证，J 接入对数窗",
@@ -148,6 +152,8 @@
             detail:"在模 210 余 8 的起点上，选择不同的固定素数因子时，步长二与六的完整两端权比可以沿两族分别趋于无穷或零。胜出的上端只取一个首素类也足够。",use:"同一个下端可原额用于两个步长。完整下端低于 τN 且选定上端窄带高于 HN，对任给固定 H>0 可有正下密度，当且仅当 τ>2C₂。",gap:"原父门下的完整下端不足名单可能是稀薄的；密度结论仍容许指定孤点。",links:[["二阶矩、完整权临界值和两个合法原点",repo+"notes/primorial-step-comparison.md"]]},
           {id:"primorial-step-comparison",parent:"pointwise-choice",title:"固定一个起点，换合法步长还剩多少真权",status:"conditional",owner:"C 的原族与 J 的整窗推论",
             detail:"在素数连乘积构造的预定名单中，对几乎所有下标，原窄带内步长 6 与 2 的两端真权比趋近 33/35。只取另一补数含因子 5 的行，比值趋近 11/5。",use:"原中心三和之差是素数连乘积的倍数。由此保住整个右窗的六次矩，同一个好起点的所有合法上端均有真权。",gap:"指定一个下标仍可能例外。有限同点试验另按一个固定子段统计 W=2、6、10、14 的真对数。",links:[["三种比值、整窗推导与四步长实测",repo+"notes/primorial-step-comparison.md"],["四步长整数复算",repo+"scripts/check_same_start_steps.py"]]},
+          {id:"unconditional-wheel-windows",parent:"pointwise-choice",title:"预选十二次幂附近的无条件小步长与最大步长",status:"proved",owner:"A 综合 C 的例外导子与多项式估计，I 核等差数列",
+            detail:"每个充分大尺度，旧名次名单可预选一个 w，在长度 Y^γ 的好窗中，每一对都在窗内的合规对数幂小步长达到两端合计下界。",use:"另在预定整数等差数列中选 w，可使 w¹²+jw 及 w¹²+(j+1)w 两处邻域内的每个偶数逐端达标，在两个中心保住原最大步长 w 和完整公因数。",gap:"选取规则覆盖特定底数。一般指定起点仍可能例外。解析推论为纸笔，有限同余选择引理已在本地 Lean 核验。",links:[["两份名单与无条件推导",repo+"notes/twelfth-power-windows.md"]]},
           {id:"twelfth-power-windows",parent:"pointwise-choice",title:"十二次幂附近的整段偶数同时满足真权渐近式",status:"conditional",owner:"A",
             detail:"A 在题设 GRH 下用已发表引理得到纸笔推导。对固定相对误差 η 和 0≤D≤Y⁶，区间 [w¹²,w¹²+D] 内有偶数超出误差的下标 w∈[Y,2Y] 至多 Oη,ε(Y^(12/13+ε)(1+D)^(1/78)) 个。",
             use:"D=⌊Y⁵⌋ 时，在 C 预选的 Y^(1−o(1)) 个底数中，除 O(Y^(−1/80)) 的比例外，整窗每个偶数的相对误差至多 Y^(−1/8192)。取 N=w¹²+jw、(j+1)w≤Y⁵、W=w，合规底数的两个原端保有完整公因数 w。",gap:"指定下标仍可例外，相邻偶下标的中心距约为 Y¹¹。任意选取见证的等和矩在 D 约为 Y⁶ 时允许例外数达 Y 的量级。",links:[["整段定理、计算及障碍",repo+"notes/twelfth-power-windows.md"],["扰动等和计数的 Lean 引理",repo+"examples/PerturbedPowerMoment.lean"],primeMoments],refs:["perelli-wheel-boundary"]},

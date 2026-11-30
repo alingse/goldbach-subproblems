@@ -47,6 +47,7 @@ flowchart LR
   n_coverage["好端点与共同剩余类的覆盖"]:::branch
   n_fifth_prime_position["部分交付 · 五个位置中，真素数能否落在原来那一处"]:::partial
   n_logarithmic_step_menu["部分交付 · 任意起点在 N 加一个对数以内能否找到好步长"]:::partial
+  n_disjoint_logarithmic_steps["部分交付 · 对数窗的不同步长能否各用不同的加数"]:::partial
   n_log_window_exceptions["条件推论 · 单对数窗中有正比例好步长的起点有多少"]:::conditional
   n_log_window_major_arcs["已证 · 任意对数窗中至多一个偶数缺少足额主弧"]:::proved
   n_two_fixed_steps["部分交付 · 步长二和六能否覆盖同一个指定起点"]:::partial
@@ -67,6 +68,7 @@ flowchart LR
   n_cubic_progression_windows["条件推论 · 每条指定参数余类里各有多少三次好窗"]:::conditional
   n_steps_no_uniform_transfer["已证 · 在同一原起点，步长二和六能互相保证多少完整真权"]:::proved
   n_primorial_step_comparison["条件推论 · 固定一个起点，换合法步长还剩多少真权"]:::conditional
+  n_unconditional_wheel_windows["已证 · 预选十二次幂附近的无条件小步长与最大步长"]:::proved
   n_twelfth_power_windows["条件推论 · 十二次幂附近的整段偶数同时满足真权渐近式"]:::conditional
   n_fixed_start_wheel_steps["已证 · 2.1 · 固定每个起点，几乎所有合法步长的上端各自达标"]:::proved
   n_fixed_gcd_step_layers["条件推论 · 2.2 · 固定同一个公因数，估计层内的例外步长"]:::conditional
@@ -80,6 +82,7 @@ flowchart LR
   n_two_step_route["条件推论 · 官网拆法 25f7853f · 固定步长 2 与其余步长分别证明"]:::conditional
   n_pointwise_choice --- n_fifth_prime_position
   n_pointwise_choice --- n_logarithmic_step_menu
+  n_logarithmic_step_menu --- n_disjoint_logarithmic_steps
   n_logarithmic_step_menu --- n_log_window_exceptions
   n_logarithmic_step_menu --- n_log_window_major_arcs
   n_pointwise_choice --- n_two_fixed_steps
@@ -100,6 +103,7 @@ flowchart LR
   n_cubic_signed_windows --- n_cubic_progression_windows
   n_primorial_step_comparison --- n_steps_no_uniform_transfer
   n_pointwise_choice --- n_primorial_step_comparison
+  n_pointwise_choice --- n_unconditional_wheel_windows
   n_pointwise_choice --- n_twelfth_power_windows
   n_pointwise_choice --- n_fixed_start_wheel_steps
   n_fixed_start_wheel_steps --- n_fixed_gcd_step_layers
@@ -111,6 +115,8 @@ flowchart LR
   n_half_classes --- n_fixed_step_exceptions
   n_coverage --- n_single_point_route
   n_coverage --- n_two_step_route
+  n_unconditional_wheel_windows -. 在预选进程的原两端附近，每个偶数均有足量真权，可以同时分配全局不重用的真素数对。 .-> n_disjoint_logarithmic_steps
+  n_log_window_exceptions -. 对已有合计真权的原起点，可以同时保留每步的陈氏配额和正比例步长的真素配额。 .-> n_disjoint_logarithmic_steps
   n_log_window_major_arcs -. 在同一起点的合法上端中至多去掉一个，就有足额主弧总和；尚需同批次弧的单侧下界。 .-> n_logarithmic_step_menu
   n_log_window_exceptions -. 给出单对数窗口可能失守的起点数，剩余起点须逐点处理。 .-> n_logarithmic_step_menu
   n_fixed_start_wheel_steps -. 对每个大偶数起点，已过线的每个上端可单独支付该步长的父题权重。 .-> n_pointwise_choice
@@ -138,6 +144,7 @@ flowchart LR
   click n_coverage "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-coverage"
   click n_fifth_prime_position "https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position"
   click n_logarithmic_step_menu "https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu"
+  click n_disjoint_logarithmic_steps "https://alingse.github.io/goldbach-subproblems/#proof-disjoint-logarithmic-steps"
   click n_log_window_exceptions "https://alingse.github.io/goldbach-subproblems/#proof-log-window-exceptions"
   click n_log_window_major_arcs "https://alingse.github.io/goldbach-subproblems/#proof-log-window-major-arcs"
   click n_two_fixed_steps "https://alingse.github.io/goldbach-subproblems/#proof-two-fixed-steps"
@@ -158,6 +165,7 @@ flowchart LR
   click n_cubic_progression_windows "https://alingse.github.io/goldbach-subproblems/#proof-cubic-progression-windows"
   click n_steps_no_uniform_transfer "https://alingse.github.io/goldbach-subproblems/#proof-steps-no-uniform-transfer"
   click n_primorial_step_comparison "https://alingse.github.io/goldbach-subproblems/#proof-primorial-step-comparison"
+  click n_unconditional_wheel_windows "https://alingse.github.io/goldbach-subproblems/#proof-unconditional-wheel-windows"
   click n_twelfth_power_windows "https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows"
   click n_fixed_start_wheel_steps "https://alingse.github.io/goldbach-subproblems/#proof-fixed-start-wheel-steps"
   click n_fixed_gcd_step_layers "https://alingse.github.io/goldbach-subproblems/#proof-fixed-gcd-step-layers"
@@ -181,6 +189,7 @@ flowchart LR
 
 - [五个位置中，真素数能否落在原来那一处](https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position)
 - [任意起点在 N 加一个对数以内能否找到好步长](https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu)
+- [对数窗的不同步长能否各用不同的加数](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-logarithmic-steps)
 - [单对数窗中有正比例好步长的起点有多少](https://alingse.github.io/goldbach-subproblems/#proof-log-window-exceptions)
 - [任意对数窗中至多一个偶数缺少足额主弧](https://alingse.github.io/goldbach-subproblems/#proof-log-window-major-arcs)
 - [步长二和六能否覆盖同一个指定起点](https://alingse.github.io/goldbach-subproblems/#proof-two-fixed-steps)
@@ -201,6 +210,7 @@ flowchart LR
 - [每条指定参数余类里各有多少三次好窗](https://alingse.github.io/goldbach-subproblems/#proof-cubic-progression-windows)
 - [在同一原起点，步长二和六能互相保证多少完整真权](https://alingse.github.io/goldbach-subproblems/#proof-steps-no-uniform-transfer)
 - [固定一个起点，换合法步长还剩多少真权](https://alingse.github.io/goldbach-subproblems/#proof-primorial-step-comparison)
+- [预选十二次幂附近的无条件小步长与最大步长](https://alingse.github.io/goldbach-subproblems/#proof-unconditional-wheel-windows)
 - [十二次幂附近的整段偶数同时满足真权渐近式](https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows)
 - [2.1 · 固定每个起点，几乎所有合法步长的上端各自达标](https://alingse.github.io/goldbach-subproblems/#proof-fixed-start-wheel-steps)
 - [2.2 · 固定同一个公因数，估计层内的例外步长](https://alingse.github.io/goldbach-subproblems/#proof-fixed-gcd-step-layers)
@@ -591,6 +601,8 @@ flowchart LR
 
 ## 各结果的直接用途
 
+- [预选十二次幂附近的无条件小步长与最大步长](https://alingse.github.io/goldbach-subproblems/#proof-unconditional-wheel-windows) → [对数窗的不同步长能否各用不同的加数](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-logarithmic-steps)（在预选进程的原两端附近，每个偶数均有足量真权，可以同时分配全局不重用的真素数对。）。
+- [单对数窗中有正比例好步长的起点有多少](https://alingse.github.io/goldbach-subproblems/#proof-log-window-exceptions) → [对数窗的不同步长能否各用不同的加数](https://alingse.github.io/goldbach-subproblems/#proof-disjoint-logarithmic-steps)（对已有合计真权的原起点，可以同时保留每步的陈氏配额和正比例步长的真素配额。）。
 - [任意对数窗中至多一个偶数缺少足额主弧](https://alingse.github.io/goldbach-subproblems/#proof-log-window-major-arcs) → [任意起点在 N 加一个对数以内能否找到好步长](https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu)（在同一起点的合法上端中至多去掉一个，就有足额主弧总和；尚需同批次弧的单侧下界。）。
 - [单对数窗中有正比例好步长的起点有多少](https://alingse.github.io/goldbach-subproblems/#proof-log-window-exceptions) → [任意起点在 N 加一个对数以内能否找到好步长](https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu)（给出单对数窗口可能失守的起点数，剩余起点须逐点处理。）。
 - [步长六的两张表筛到哪里足以恢复真素数对](https://alingse.github.io/goldbach-subproblems/#proof-w6-sieve-survivors) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（两端各筛到自己的截止后，若合计仍有足量的行，便可兑现固定步长六的真权。）。
