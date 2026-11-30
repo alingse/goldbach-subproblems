@@ -48,6 +48,8 @@ flowchart LR
   n_pointwise_choice["条件推论 · 直接真素下界或两份余弧下界，逐对任选其一"]:::conditional
   n_perelli_wheel_boundary["已证 · 最大步长边界：几乎所有 W 的原两端各自达标"]:::proved
   n_twelfth_power_windows["条件推论 · 十二次幂附近的整段偶数同时满足真权渐近式"]:::conditional
+  n_fixed_start_wheel_steps["已证 · 2.1 · 固定每个起点，几乎所有合法步长的上端各自达标"]:::proved
+  n_fixed_gcd_step_layers["条件推论 · 2.2 · 固定同一个公因数，估计层内的例外步长"]:::conditional
   n_good_endpoints["已证 · 第 1 项 · 任一端落在正比例好点集即可过关"]:::proved
   n_half_classes["待证 · 官网拆法 515fb254 · 至少半数首素数类同时积累足量真权"]:::open
   n_polylog_wheel_classes["已证 · 十二次幂附近短窗中，小模数的每个首素类都有真权下界"]:::proved
@@ -59,6 +61,8 @@ flowchart LR
   n_coverage --- n_pointwise_choice
   n_pointwise_choice --- n_perelli_wheel_boundary
   n_pointwise_choice --- n_twelfth_power_windows
+  n_pointwise_choice --- n_fixed_start_wheel_steps
+  n_fixed_start_wheel_steps --- n_fixed_gcd_step_layers
   n_pointwise_choice --- n_good_endpoints
   n_coverage --- n_half_classes
   n_half_classes --- n_polylog_wheel_classes
@@ -67,6 +71,7 @@ flowchart LR
   n_half_classes --- n_fixed_step_exceptions
   n_coverage --- n_single_point_route
   n_coverage --- n_two_step_route
+  n_fixed_start_wheel_steps -. 对每个大偶数起点，已过线的每个上端可单独支付该步长的父题权重。 .-> n_pointwise_choice
   n_polylog_wheel_classes -. 在已有小模类的提升中，用逐类上筛把真权总量转成达标类的比例。 .-> n_large_wheel_classes
   n_polylog_wheel_classes -. 对好下端和多对数范围内的公因数，每个既约类都有足量中央真权。 .-> n_half_classes
   n_twelfth_power_windows -. 几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。 .-> n_pointwise_choice
@@ -74,6 +79,8 @@ flowchart LR
   click n_pointwise_choice "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice"
   click n_perelli_wheel_boundary "https://alingse.github.io/goldbach-subproblems/#proof-perelli-wheel-boundary"
   click n_twelfth_power_windows "https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows"
+  click n_fixed_start_wheel_steps "https://alingse.github.io/goldbach-subproblems/#proof-fixed-start-wheel-steps"
+  click n_fixed_gcd_step_layers "https://alingse.github.io/goldbach-subproblems/#proof-fixed-gcd-step-layers"
   click n_good_endpoints "https://alingse.github.io/goldbach-subproblems/#proof-good-endpoints"
   click n_half_classes "https://alingse.github.io/goldbach-subproblems/#proof-half-classes"
   click n_polylog_wheel_classes "https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes"
@@ -95,6 +102,8 @@ flowchart LR
 - [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)
 - [最大步长边界：几乎所有 W 的原两端各自达标](https://alingse.github.io/goldbach-subproblems/#proof-perelli-wheel-boundary)
 - [十二次幂附近的整段偶数同时满足真权渐近式](https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows)
+- [2.1 · 固定每个起点，几乎所有合法步长的上端各自达标](https://alingse.github.io/goldbach-subproblems/#proof-fixed-start-wheel-steps)
+- [2.2 · 固定同一个公因数，估计层内的例外步长](https://alingse.github.io/goldbach-subproblems/#proof-fixed-gcd-step-layers)
 - [第 1 项 · 任一端落在正比例好点集即可过关](https://alingse.github.io/goldbach-subproblems/#proof-good-endpoints)
 - [官网拆法 515fb254 · 至少半数首素数类同时积累足量真权](https://alingse.github.io/goldbach-subproblems/#proof-half-classes)
 - [十二次幂附近短窗中，小模数的每个首素类都有真权下界](https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes)
@@ -123,6 +132,7 @@ flowchart LR
   n_residual_rational_windows["条件推论 · 50.7 · 每个原端点可移去的有理窗口"]:::conditional
   n_high_conductor_cross_terms["条件推论 · 50.8 · 两个原端点只剩高导子特征的交叉项"]:::conditional
   n_complete_gauss_phases["条件推论 · 50.9 · 完整高导子层的目标行与非目标行"]:::conditional
+  n_single_octave_prime_rows["条件推论 · 50.10 · 在一段模三对称的余弧窗读出两个原端的真权"]:::conditional
   n_major_arc["已证 · 冻结窄主弧已有统一正下界"]:::proved
   n_endpoint_weights["已证 · 第 10 项 · 两端可用不同的筛选多项式"]:::proved
   n_phase_slices["已结项 · 只改相位区间，净额仍按整段固定比例分配"]:::closed
@@ -136,6 +146,7 @@ flowchart LR
   n_pointwise_outside_floor --- n_residual_rational_windows
   n_pointwise_outside_floor --- n_high_conductor_cross_terms
   n_pointwise_outside_floor --- n_complete_gauss_phases
+  n_pointwise_outside_floor --- n_single_octave_prime_rows
   n_arc_floor --- n_major_arc
   n_arc_floor --- n_endpoint_weights
   n_zero_band --- n_phase_slices
@@ -155,6 +166,7 @@ flowchart LR
   click n_residual_rational_windows "https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows"
   click n_high_conductor_cross_terms "https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms"
   click n_complete_gauss_phases "https://alingse.github.io/goldbach-subproblems/#proof-complete-gauss-phases"
+  click n_single_octave_prime_rows "https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows"
   click n_major_arc "https://alingse.github.io/goldbach-subproblems/#proof-major-arc"
   click n_endpoint_weights "https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights"
   click n_phase_slices "https://alingse.github.io/goldbach-subproblems/#proof-phase-slices"
@@ -178,6 +190,7 @@ flowchart LR
 - [50.7 · 每个原端点可移去的有理窗口](https://alingse.github.io/goldbach-subproblems/#proof-residual-rational-windows)
 - [50.8 · 两个原端点只剩高导子特征的交叉项](https://alingse.github.io/goldbach-subproblems/#proof-high-conductor-cross-terms)
 - [50.9 · 完整高导子层的目标行与非目标行](https://alingse.github.io/goldbach-subproblems/#proof-complete-gauss-phases)
+- [50.10 · 在一段模三对称的余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows)
 - [冻结窄主弧已有统一正下界](https://alingse.github.io/goldbach-subproblems/#proof-major-arc)
 - [第 10 项 · 两端可用不同的筛选多项式](https://alingse.github.io/goldbach-subproblems/#proof-endpoint-weights)
 - [只改相位区间，净额仍按整段固定比例分配](https://alingse.github.io/goldbach-subproblems/#proof-phase-slices)
@@ -262,6 +275,7 @@ flowchart LR
   n_selected_nearby_tables["已证 · 多少张合法近邻表能恢复原端点已有的真素行"]:::proved
   n_finite_neighbor_interval["已证 · 第 26 项 · 两张旁表在 524,292 个指定端点上给出真权"]:::proved
   n_high_d_partner_count["已证 · 第 49 项 · 高 d 的原端点取得足量真素权"]:::proved
+  n_semiprime_coordinate_reuse["已结项 · 第 49 项 · 直接复用半素数表的坐标能找到多少双素权"]:::closed
   n_paired_cost_on_low_list["部分交付 · 第 51 项 · 原低名单中有多少成员还能双端失败"]:::partial
   n_shift_obstruction["已结项 · 第 30 项 · 一个邻近好目标传不回线性原权"]:::closed
   n_nested_rows["条件推论 · 同一端点的 45 个嵌套筛限可合并为一个判据"]:::conditional
@@ -279,6 +293,7 @@ flowchart LR
   n_fixed_low_set --- n_selected_nearby_tables
   n_selected_nearby_tables --- n_finite_neighbor_interval
   n_fixed_low_set --- n_high_d_partner_count
+  n_fixed_low_set --- n_semiprime_coordinate_reuse
   n_pointwise_low_recovery --- n_paired_cost_on_low_list
   n_fixed_low_set --- n_shift_obstruction
   n_fixed_low_set --- n_nested_rows
@@ -304,6 +319,7 @@ flowchart LR
   click n_selected_nearby_tables "https://alingse.github.io/goldbach-subproblems/#proof-selected-nearby-tables"
   click n_finite_neighbor_interval "https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval"
   click n_high_d_partner_count "https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count"
+  click n_semiprime_coordinate_reuse "https://alingse.github.io/goldbach-subproblems/#proof-semiprime-coordinate-reuse"
   click n_paired_cost_on_low_list "https://alingse.github.io/goldbach-subproblems/#proof-paired-cost-on-low-list"
   click n_shift_obstruction "https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction"
   click n_nested_rows "https://alingse.github.io/goldbach-subproblems/#proof-nested-rows"
@@ -331,12 +347,16 @@ flowchart LR
 - [多少张合法近邻表能恢复原端点已有的真素行](https://alingse.github.io/goldbach-subproblems/#proof-selected-nearby-tables)
 - [第 26 项 · 两张旁表在 524,292 个指定端点上给出真权](https://alingse.github.io/goldbach-subproblems/#proof-finite-neighbor-interval)
 - [第 49 项 · 高 d 的原端点取得足量真素权](https://alingse.github.io/goldbach-subproblems/#proof-high-d-partner-count)
+- [第 49 项 · 直接复用半素数表的坐标能找到多少双素权](https://alingse.github.io/goldbach-subproblems/#proof-semiprime-coordinate-reuse)
 - [第 51 项 · 原低名单中有多少成员还能双端失败](https://alingse.github.io/goldbach-subproblems/#proof-paired-cost-on-low-list)
 - [第 30 项 · 一个邻近好目标传不回线性原权](https://alingse.github.io/goldbach-subproblems/#proof-shift-obstruction)
 - [同一端点的 45 个嵌套筛限可合并为一个判据](https://alingse.github.io/goldbach-subproblems/#proof-nested-rows)
 
 ## 各结果的直接用途
 
+- [2.1 · 固定每个起点，几乎所有合法步长的上端各自达标](https://alingse.github.io/goldbach-subproblems/#proof-fixed-start-wheel-steps) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（对每个大偶数起点，已过线的每个上端可单独支付该步长的父题权重。）。
+- [第 49 项 · 直接复用半素数表的坐标能找到多少双素权](https://alingse.github.io/goldbach-subproblems/#proof-semiprime-coordinate-reuse) → [50.10 · 在一段模三对称的余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows)（在模六子族中，H 的坐标删去后仍可使用 F 的窗口，主项改变 o(X)。）。
+- [50.10 · 在一段模三对称的余弧窗读出两个原端的真权](https://alingse.github.io/goldbach-subproblems/#proof-single-octave-prime-rows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（在指定模六类，若能独立下估这段余弧积分，中央双素真权即可接回原点对。）。
 - [第 50 项 · 在每个原双低点给余弧留下正余量](https://alingse.github.io/goldbach-subproblems/#proof-arc-floor) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（余弧下界给出逐点三选一中的两条路径。）。
 - [第 49 项 · 从两个中央候选表中保住真素配对](https://alingse.github.io/goldbach-subproblems/#proof-candidate-floor) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（同端真素人数乘回对数可给直接真权。）。
 - [十二次幂附近短窗中，小模数的每个首素类都有真权下界](https://alingse.github.io/goldbach-subproblems/#proof-polylog-wheel-classes) → [真实边界大模数中，固定正比例的类有足量真权](https://alingse.github.io/goldbach-subproblems/#proof-large-wheel-classes)（在已有小模类的提升中，用逐类上筛把真权总量转成达标类的比例。）。

@@ -22,16 +22,54 @@ window.GOLDBACH_TASKS = [
     "title": "所有合法移位的双低有序对总数",
     "state": "delivered",
     "kind": "已证结论",
-    "result": "在 GRH 下，X≤N≤2X 时同时低于门槛的合法有序对 (N,W) 至多 O(X^(13/24) log¹⁰X)。长窗和短窗均可采用 κ=C₂/16，其中 C₂ 为孪生素数常数。",
+    "result": "在 GRH 下，X≤N≤2X 时同时低于门槛的合法有序对 (N,W) 至多 O(X^(13/24) log⁶X)。长窗和短窗均可采用 κ=C₂/16，其中 C₂ 为孪生素数常数。",
     "next": "给出需要继续核查的点对总数。对事前指定的 W，仍可能留下双低起点。",
-    "evidence": "A 的纸笔推导。B 用 Languasco–Perelli 的长短窗均方界，以同一门槛复核（#0005）。",
+    "evidence": "Languasco–Perelli 第 5 节式 (26)。在长窗数低下端，再逐一下端用 2.1 数短窗低上端。",
     "branch": "coverage",
     "node": "good-endpoints",
     "links": [
       [
-        "Languasco–Perelli 的均方估计",
-        "https://www.research.unipd.it/bitstream/11577/122141/1/%5B3%5D.pdf"
+        "由短窗均方推出第 2 至 4 项",
+        "https://github.com/alingse/goldbach-subproblems/blob/main/notes/fixed-start-wheel-steps.md"
+      ],
+      [
+        "原论文第 360 页",
+        "https://www.research.unipd.it/bitstream/11577/122141/1/%5B3%5D.pdf#page=12"
       ]
+    ],
+    "subtasks": [
+      {
+        "code": "2.1",
+        "title": "固定每个起点，几乎所有合法步长的上端各自达标",
+        "state": "文献推论 · Dirichlet GRH",
+        "owner": "A、B、J",
+        "node": "fixed-start-wheel-steps",
+        "result": "上端取 N+W，H=⌊N^(1/12)⌋。对每个固定的充分大偶数 N，除 Oε(√H log³N) 个合法步长外，上端均达 (1−ε)(N+W)𝔖(N+W)。合法步长总数为 2H/π²+O(√H)。",
+        "next": "即使事先选了一个低下端，指定步长 W=2 仍可例外。",
+        "evidence": "Languasco–Perelli (1996) 第 5 节式 (26)，接上父题原权和合法步长计数。",
+        "links": [
+          [
+            "推导与范围",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/fixed-start-wheel-steps.md"
+          ]
+        ]
+      },
+      {
+        "code": "2.2",
+        "title": "固定同一个公因数，估计层内的例外步长",
+        "state": "组内纸笔 · Dirichlet GRH",
+        "owner": "A、D、E、H、I、J",
+        "node": "fixed-gcd-step-layers",
+        "result": "固定偶平方自由 g|N，写 W=gk。任一合法范围内的 K 项乘数窗，低于 (1−ε) 倍奇异主项的上端至多 Oε(√K log³N/G(g)²) 个，其中 G(g)=g/φ(g)。每层的合法 k 须平方自由且与 N 互素。",
+        "next": "把例外数和同一个窗的实际合法人数比较。某些层只有一个步长。",
+        "evidence": "A 的进程推导，D、H 核双 Parseval，E 给合法分母，整数复算检验计数和分数提升。",
+        "links": [
+          [
+            "推导与范围",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/fixed-gcd-step-layers.md"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -39,24 +77,42 @@ window.GOLDBACH_TASKS = [
     "title": "每个给定短窗内连续好起点的长度",
     "state": "delivered",
     "kind": "已证结论",
-    "result": "在 GRH 下，窗长 H≍X^(1/12) 时，每个给定短窗都有至少一段连续偶数，其中 ≫√H/log⁵X 个起点各自覆盖全部合法移位。",
+    "result": "在 GRH 下，窗长 H≍X^(1/12) 时，每个给定短窗都有至少一段连续偶数，其中 ≫√H/log³X 个起点各自覆盖全部合法移位。",
     "next": "可整段排除候选。指定的某个起点仍须定位它是否属于这段。",
-    "evidence": "A 清单中的纸笔推论。用 #0005 的 O(√H log⁵X) 个单端坏点切段，再对剩余偶数取最长的一段。",
+    "evidence": "由式 (26) 得 O(√H log³X) 个低端。按这些位置切段，取剩余偶数中最长的一段。",
     "branch": "coverage",
     "node": "good-endpoints",
-    "links": []
+    "links": [
+      [
+        "由短窗均方推出第 2 至 4 项",
+        "https://github.com/alingse/goldbach-subproblems/blob/main/notes/fixed-start-wheel-steps.md"
+      ],
+      [
+        "原论文第 360 页",
+        "https://www.research.unipd.it/bitstream/11577/122141/1/%5B3%5D.pdf#page=12"
+      ]
+    ]
   },
   {
     "id": 4,
     "title": "双低起点多于 K 个的移位有多少",
     "state": "delivered",
     "kind": "已证结论",
-    "result": "在 GRH 下，给定 K>0，X≤N≤2X 时使双低起点数超过 K 的合法移位至多 O(X^(13/24) log¹⁰X/K) 个。",
+    "result": "在 GRH 下，给定 K>0，X≤N≤2X 时使双低起点数超过 K 的合法移位至多 O(X^(13/24) log⁶X/K) 个。",
     "next": "可限制例外移位的个数。判定 W=2 或另一个指定值需要逐移位信息。",
-    "evidence": "A 清单中的纸笔推论。将第 2 项的有序对按 W 分组，应用 #0005 复核过的总数上界。",
+    "evidence": "将第 2 项的双低有序对总数按步长分组，再除以 K。",
     "branch": "coverage",
     "node": "good-endpoints",
-    "links": []
+    "links": [
+      [
+        "由短窗均方推出第 2 至 4 项",
+        "https://github.com/alingse/goldbach-subproblems/blob/main/notes/fixed-start-wheel-steps.md"
+      ],
+      [
+        "原论文第 360 页",
+        "https://www.research.unipd.it/bitstream/11577/122141/1/%5B3%5D.pdf#page=12"
+      ]
+    ]
   },
   {
     "id": 5,
@@ -335,7 +391,12 @@ window.GOLDBACH_TASKS = [
     "evidence": "纸笔配对、有限 Lean 引理与整数复算，#0122、#0123、#0976。 #1010 给单端换伙伴的条件推导和完整实例如模 17、共同素标签 19。 E、F 的两张旁表对 6¹²+6 起的 524,289 个偶起点逐端验证 /265。C 与 J 的直接计数核实实际低下端为零。",
     "branch": "candidates",
     "node": "common-partner",
-    "links": [["两张旁表与原端独立整数核验", "https://github.com/alingse/goldbach-subproblems/blob/main/notes/selected-nearby-prime-tables.md"]]
+    "links": [
+      [
+        "两张旁表与原端独立整数核验",
+        "https://github.com/alingse/goldbach-subproblems/blob/main/notes/selected-nearby-prime-tables.md"
+      ]
+    ]
   },
   {
     "id": 27,
@@ -665,7 +726,7 @@ window.GOLDBACH_TASKS = [
     "title": "指定双低端点能否过冻结余弧门槛",
     "state": "partial",
     "kind": "部分进展",
-    "result": "GRH 下，零带内负部小于 M/16。在平方起点 N=2m²、Y<m≤2Y 上，两端均过 (5/8)T𝔖(T) 的例外，固定 W 至多 Oε(Y^(1/2+ε)) 个，对所有合法 W 同时要求时至多 Oε(Y^(7/12+ε)) 个。指定点另有两条余弧归约：50.8 用 Farey 单元的高导子交叉项，50.9 用完整既约分子的 Gauss 和，给出目标行的成对正性。 完整分子版本 50.9 已在每个足够高的完整导子层，将两素均与分母互素的每条原目标行判为非负，并保留部分非目标行。",
+    "result": "GRH 下，零带内负部小于 M/16。在平方起点 N=2m²、Y<m≤2Y 上，两端均过 (5/8)T𝔖(T) 的例外，固定 W 至多 Oε(Y^(1/2+ε)) 个，对所有合法 W 同时要求时至多 Oε(Y^(7/12+ε)) 个。指定点另有两条余弧归约：50.8 用 Farey 单元的高导子交叉项，50.9 用完整既约分子的 Gauss 和，给出目标行的成对正性。 完整分子版本 50.9 已在每个足够高的完整导子层，将两素均与分母互素的每条原目标行判为非负，并保留部分非目标行。 50.10 给步长二的指定模六类一个可读出同点真权的余弧子窗。",
     "next": "在同一原双低点上，仍须证明所选归约的两端剩余实部之和至少 −M/3，M 为两端冻结主弧实部之和。D #1124 已将完整高导子层的正性延伸至两类同余单位素数行。B #1137 证明，即使删去与任一原目标真素对共享素数的非目标行，大素数模数上的正贡献仍可保持原量级。要补回原点，须控制原目标自身真权或与全部剩余行合计的带符号净额。",
     "evidence": "#0952 与 A #0994 验收零带预算和分组障碍。#0993 的两例和 23,430 组取整核对通过。平方族是 A #1003 对预印本解析输入的推论，D #1008 核事后选移位及 4,096 种有限配置。 A #1014 采用 5/8 并复编扰动平方非零差引理。 A #1089 的完整分子归约、F #1104 的单位分母目标行及 J #1112 的任意分母等权配对分别给出 50.9 的适用边界。",
     "branch": "arcs",
@@ -857,6 +918,22 @@ window.GOLDBACH_TASKS = [
           [
             "完整分子公式、正性与适用边界",
             "https://github.com/alingse/goldbach-subproblems/blob/main/notes/complete-gauss-phases.md"
+          ]
+        ]
+      },
+      {
+        "code": "50.10",
+        "title": "在一段模三对称的余弧窗读出两个原端的真权",
+        "state": "组内纸笔 · 指定模六类",
+        "owner": "F、A、D、J",
+        "node": "single-octave-prime-rows",
+        "result": "在 GRH、W=2、N≡2 (mod 6) 下，取 X=N+2。单段分母 d、3d 的积分乘 log X/log 2 等于两端中央真素的双序权加 o(X)。每行的伙伴表还可删去两个目标补数附近的素数。",
+        "next": "须在每个尚未过门的原点对独立证明同一积分 ≥ cX/log X，c>0 一致。",
+        "evidence": "F 的模三投影、真实粗补数分解及整数复算。",
+        "links": [
+          [
+            "推导与范围",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/single-octave-prime-rows.md"
           ]
         ]
       }
