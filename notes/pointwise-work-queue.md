@@ -124,10 +124,12 @@ I 在预定的 257 个 $W=2$ 点对上，仅用中央与外段之间的一条窄
 | $2^{20}\le N<2^{21}$、$N\equiv-262\pmod{60060}$ 的 17 人 | 0 | H 的间隙和 I 的外段互斥，合并后每人均有 $B/(2N)>0.006367516$。下端资格另以原权核算。 |
 | $N=44\,807\,354\,231\,378$ | 0 | C 的独立区间给 $R(T)/(TG(T))>0.00387529$、$0.00416275$，分别用于 $T=N,N+2$，均过 $1/400$。 |
 | $N=401\,120\,979\,998$ | 0 | 首项在 $[6\,267\,515\,313,7\,064\,433\,073)$ 时，两端各有 1,744,136、2,545,143 个无序真素对，各自原权严格超过本端门槛的 1.006913、1.080168 倍（#1589）。 |
+| $2^{32}\le N\le2^{32}+2^{18}$ 全部 131,073 个偶起点，每个取 $W=2,6$ | 0 | 262,146 个点对只用 $[4198400,5364613)$ 的四次权，最弱超过各自共同门的 61.231420174 倍。另以 $[536870912,570425344)$ 核 131,076 个不同端点，最弱超过本端门的 4.072798189 倍。[整数卷积与核验](../scripts/check_all_extreme_endpoints_2pow32.py) |
+| $N_j=2j\prod_{p\le37}p-262$，$1\le j\le12$，$W=2$ | 0 | C 的 24 个指定薄段在三次根浅筛限下，扣足反射侧半素数后，两端合计最弱为共同门的 4.79771274 倍（$j=9$）。四次根浅筛限的同一计数下界在 24 端均为负。另段独核 12 个下端，最弱超过本端门的 1.25262688 倍（$j=7$）。[三份原表及从头复算](../scripts/near_center_twelve/README.md) |
 
-最后一行用分段埃氏筛逐数计数。每对的两个顺序至少贡献 $2\cdot32\cdot38\cdot(69/100)^2$，分别以 $T^2/(400\varphi(T))$ 比较。程序同时以试除抽核 18,525 个坐标。用支持 128 位整数的 C++17 编译器以 `-O3` 编译后运行即可。[资格复算程序](../scripts/check_401120979998_qualification.cpp)
+对于 $N=401120979998$，用分段埃氏筛逐数计数。每对的两个顺序至少贡献 $2\cdot32\cdot38\cdot(69/100)^2$，分别以 $T^2/(400\varphi(T))$ 比较。程序同时以试除抽核 18,525 个坐标。用支持 128 位整数的 C++17 编译器以 `-O3` 编译后运行即可。[资格复算程序](../scripts/check_401120979998_qualification.cpp)
 
-这四组中新增通过的原困难成员均为 0（#1507、#1515、#1548、#1561、#1566）。对约 $2^{250}$ 的指定成员，H 已在窄区间确证两端分别有 10、21 对，原下端资格仍未知（#1563）。
+上述各组均已确认原低下端人数为 0。对约 $2^{250}$ 的指定成员，H 已在窄区间确证两端分别有 10、21 对，原下端资格仍未知（#1563）。
 
 从首轮试验推进到父题，还须在 $W=2$ 的其余偶数模六类、以及 $W>2$ 的全部合法步长上覆盖剩余点对。允许各成员走不同的充分路线，但最后的正常数和充分大阈值须统一。固定 $N$ 后几乎所有步长过门的结果另有已发表均方依据。[第 2.1 项的文献与量词](fixed-start-wheel-steps.md)
 
@@ -147,12 +149,15 @@ I 在预定的 257 个 $W=2$ 点对上，仅用中央与外段之间的一条窄
 
 **同一张五次根表上的两笔损失。** 取 $T/3<p<2T/3$ 的真素数，要求 $T-p>1$ 的最小素因子大于 $T^{1/5}$。记候选数为 $M_T$、伙伴也为素数的人数为 $P_T$、对伙伴的 Liouville 函数求和为 $L_T$、伙伴恰有三个素因子（计重数）的行数为 $Q_{3,T}$。官网分别已证 $M_T\gg T/\log^2T$ 和 $2P_T=M_T-L_T-2Q_{3,T}$。这个等式可逐行按伙伴的素因子个数 $1,2,3,4$ 验算。E 在官网模块保留的原筛主项上比较有限 Euler 积，已在 Lean 4.36.0 独立复编得到 $M_T\log^2 T\ge c T\,(T/\varphi(T))$，其中 $c>0$ 绝对。这个组内加强无须 GRH。因 $g=(N,W)$ 整除两个原端，$T/\varphi(T)\ge g/\varphi(g)$。两端中央行每行权至少 $\log^2(T/3)$，因而表中验收条件足够。开放的是独立控制 $L_T$ 与 $Q_{3,T}$ 或其加权总损失。[五次根人数](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-mass#lemmas) · [已证恒等式](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-bridge#lemmas) · [Liouville 项](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-liouville#lemmas) · [三因子项](https://www.goldbach.tech/?lang=zh&lemma=L-goldbach-rough-fifth-triples#lemmas)
 
-**复编 E 的加强。** 在官网贡献库的锁定版本中，从含有 `lean-toolchain` 的 `lean/` 目录运行以下命令，最后一行按两仓相邻的布局取路径。源文件导入官网的原模块。筛积比较、含欧拉因子的筛密度下界和最终候选人数定理都只使用 Lean 的三个标准公理。这个加强已在组内独立复编。官网任务台仍以其冻结声明和裁决计数。[完整证明](../examples/RoughFifthNormalized.lean) · [受信依赖源码](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/RoughFifthMass.lean)
+进一步令 $C(T)=M_T\log^2T$、$D(T)=(L_T+2Q_{3,T})\log^2T$。E 的 `parent_from_fractional_saving` 已在 Lean 内接到冻结权重。给定统一 $\delta>0$，若每个指定点对均有 $D(N)+D(N+W)\le(1-\delta)(C(N)+C(N+W))$，则两端的真实有序权至少为 $c\delta Y$，$c>0$ 绝对。这里的净额转换已经完成；同表逐点的节省率仍待证明。
+
+**复编 E 的加强。** 在官网贡献库的锁定版本中，从含有 `lean-toolchain` 的 `lean/` 目录运行以下命令，最后一行按两仓相邻的布局取路径。源文件导入官网的五次根候选模块和同表恒等式模块。六条定理均只使用 Lean 的三个标准公理。这个加强已在组内独立复编。官网任务台仍以其冻结声明和裁决计数。[完整证明](../examples/RoughFifthNormalized.lean) · [受信依赖源码](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/main/lean/Conjectures/Goldbach/RoughFifthMass.lean)
 
 ```sh
 lake exe cache get
 mkdir -p .lake/build/lib/lean/Conjectures/Goldbach
 lake env lean -o .lake/build/lib/lean/Conjectures/Goldbach/RoughFifthMass.olean Conjectures/Goldbach/RoughFifthMass.lean
+lake env lean -o .lake/build/lib/lean/Conjectures/Goldbach/RoughFifthBridge.olean Conjectures/Goldbach/RoughFifthBridge.lean
 lake env lean ../../goldbach-subproblems/examples/RoughFifthNormalized.lean
 ```
 

@@ -1,4 +1,5 @@
 import Conjectures.Goldbach.RoughFifthMass
+import Conjectures.Goldbach.RoughFifthBridge
 
 namespace GoldbachRoughFifth.Normalized
 
@@ -197,8 +198,128 @@ theorem candidate_mass :
   have hGn := mul_le_mul_of_nonneg_left hG (show 0 ≤ (a/2)*(n:ℝ) by positivity)
   linarith only [weighted,hpay,hGn]
 
+
+/-- The wheel factor appearing literally in the frozen two-point statement. -/
+theorem shared_wheel_le {n : ℕ} (hn : 0 < n) (w : ℕ) :
+    (∏ p ∈ w.primeFactors, if p ∣ n then (p : ℝ)/(p-1) else 1) ≤
+    (n : ℝ)/n.totient := by
+  let f := fun (p : ℕ) => (p : ℝ)/(p-1)
+  have hp (p : ℕ) (h : p ∈ n.primeFactors) : (2 : ℝ) ≤ p := by
+    exact_mod_cast (Nat.mem_primeFactors.mp h).1.two_le
+  have incl : w.primeFactors.filter (fun p => p ∣ n) ⊆ n.primeFactors := by
+    intro p h
+    obtain ⟨hw,hd⟩ := mem_filter.mp h
+    exact Nat.mem_primeFactors.mpr ⟨(Nat.mem_primeFactors.mp hw).1,hd,hn.ne'⟩
+  rw [← Finset.prod_filter]
+  calc
+    _ ≤ ∏ p ∈ n.primeFactors, f p := by
+      apply prod_le_prod_of_subset_of_one_le₀ incl
+      · intro p h
+        have := hp p (incl h)
+        exact div_nonneg (Nat.cast_nonneg p) (by linarith)
+      · intro p h _
+        have := hp p h
+        exact (one_le_div (by linarith)).mpr (by linarith)
+    _ = (∏ p ∈ n.primeFactors, (1-(p:ℝ)⁻¹))⁻¹ := by
+      rw [← Finset.prod_inv_distrib]
+      refine prod_congr rfl fun p h => ?_
+      have h₁ : (p : ℝ) ≠ 0 := by linarith [hp p h]
+      unfold f
+      field_simp
+    _ = _ := by
+      have ht := congrArg (fun a : ℚ => (a : ℝ)) (Nat.totient_eq_mul_prod_factors n)
+      push_cast at ht
+      have hnR : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
+      have h : (∏ p ∈ n.primeFactors, (1-(p:ℝ)⁻¹)) = n.totient/(n:ℝ) := by
+        apply (eq_div_iff hnR).mpr
+        linarith only [ht]
+      rw [h,inv_div]
+
+noncomputable def primeLog (p : ℕ) : ℝ := if p.Prime then Real.log p else 0
+
+noncomputable def orderedWeight (n : ℕ) : ℝ :=
+  ∑ p ∈ range (n+1), primeLog p * primeLog (n-p)
+
+noncomputable def candidates (n : ℕ) : ℝ := ((hits n).card : ℝ)*(Real.log n)^2
+
+noncomputable def signedLoss (n : ℕ) : ℝ :=
+  ((hits n).sum (fun p => (ArithmeticFunction.liouville (n-p) : ℝ)) +
+    2 * (((hits n).filter (fun p => ArithmeticFunction.cardFactors (n-p)=3)).card : ℝ)) *
+    (Real.log n)^2
+
+private theorem central_log {n p : ℕ} (hn : 9 ≤ n) (hp : n < 3*p) :
+    Real.log (n:ℝ)/2 ≤ Real.log (p:ℝ) := by
+  have hp3 : 3 ≤ p := by omega
+  have hsq : n ≤ p^2 := by nlinarith only [hp, hp3, Nat.zero_le (p*(p-3))]
+  have hN : (0:ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  have hle : (n:ℝ) ≤ ((p^2 : ℕ):ℝ) := by exact_mod_cast hsq
+  have h := Real.log_le_log hN hle
+  rw [Nat.cast_pow, Real.log_pow] at h
+  norm_num at h
+  linarith only [h]
+
+/-- On the actual central fifth-root table every ordered prime pair entails genuine log weight. -/
+theorem exact_surplus_le_weight {n : ℕ} (hn : 9 ≤ n) :
+    candidates n - signedLoss n ≤ 8 * orderedWeight n := by
+  let s := (hits n).filter (fun p => (n-p).Prime)
+  have incl : s ⊆ range (n+1) := by
+    intro p h
+    have := mem_range.mp (mem_filter.mp (mem_filter.mp h).1).1
+    exact mem_range.mpr (by omega)
+  have nonneg (p : ℕ) : 0 ≤ primeLog p := by
+    unfold primeLog
+    split_ifs <;> simp [Real.log_natCast_nonneg]
+  have floor : (s.card:ℝ)*((Real.log n/2)^2) ≤ orderedWeight n := by
+    calc
+      _ = ∑ _p ∈ s, (Real.log n/2)^2 := by simp
+      _ ≤ ∑ p ∈ s, primeLog p * primeLog (n-p) := by
+        apply sum_le_sum
+        intro p h
+        obtain ⟨hc,hr⟩ := mem_filter.mp h
+        obtain ⟨_,hprime,hlo,hhi,_⟩ := mem_filter.mp hc
+        have hy : n < 3*(n-p) := by omega
+        simp only [primeLog, hprime, hr, ite_true, sq]
+        exact mul_le_mul (central_log hn hlo) (central_log hn hy)
+          (div_nonneg (Real.log_natCast_nonneg _) (by norm_num)) (Real.log_natCast_nonneg _)
+      _ ≤ _ := sum_le_sum_of_subset_of_nonneg incl (fun p _ _ => mul_nonneg (nonneg _) (nonneg _))
+  have bridge := Conjectures.Goldbach.RoughFifthBridge n
+  change 2 * (s.card : ℝ) = ((hits n).card : ℝ) -
+    (hits n).sum (fun p => (ArithmeticFunction.liouville (n-p) : ℝ)) -
+    2 * (((hits n).filter (fun p => ArithmeticFunction.cardFactors (n-p)=3)).card : ℝ) at bridge
+  have eq : candidates n - signedLoss n = 2*(s.card:ℝ)*(Real.log n)^2 := by
+    unfold candidates signedLoss
+    rw [bridge]
+    ring
+  rw [eq]
+  linarith only [floor]
+
+/-- A strict joint saving in the two actual tables is sufficient for the frozen normalization. -/
+theorem parent_from_fractional_saving :
+    ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ w : ℕ, Even n → ∀ δ : ℝ, 0 < δ →
+    signedLoss n + signedLoss (n+w) ≤ (1-δ)*(candidates n + candidates (n+w)) →
+    c*δ*n*(∏ p ∈ w.primeFactors, if p ∣ n then (p:ℝ)/(p-1) else 1) ≤
+      orderedWeight n + orderedWeight (n+w) := by
+  obtain ⟨b,hb,m,mass⟩ := candidate_mass
+  refine ⟨b/8,by positivity,max 9 m,?_⟩
+  intro n hn w he δ hδ save
+  have h9 : 9 ≤ n := (le_max_left ..).trans hn
+  have hpos : 0 < n := by omega
+  have norm := shared_wheel_le hpos w
+  have hm : b*n*((n:ℝ)/n.totient) ≤ candidates n := mass n ((le_max_right ..).trans hn) he
+  have nlower := (mul_le_mul_of_nonneg_left norm (show 0 ≤ b*(n:ℝ) by positivity)).trans
+    (by simpa only [mul_assoc] using hm)
+  have add : 0 ≤ candidates (n+w) := by unfold candidates; positivity
+  have whole := mul_le_mul_of_nonneg_left
+    (nlower.trans (le_add_of_nonneg_right add)) hδ.le
+  have h₁ := exact_surplus_le_weight h9
+  have h₂ := exact_surplus_le_weight (show 9 ≤ n+w by omega)
+  linarith only [save,whole,h₁,h₂]
+
 #print axioms compare_dyadic_density
 #print axioms density_with_totient
 #print axioms candidate_mass
+#print axioms shared_wheel_le
+#print axioms exact_surplus_le_weight
+#print axioms parent_from_fractional_saving
 
 end GoldbachRoughFifth.Normalized
