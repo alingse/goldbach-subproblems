@@ -46,7 +46,8 @@ flowchart LR
 flowchart LR
   n_coverage["好端点与共同剩余类的覆盖"]:::branch
   n_fifth_prime_position["部分交付 · 五个位置中，真素数能否落在原来那一处"]:::partial
-  n_short_progression_two_tables["条件推论 · 短等差数列中至少 2/13 的起点在两张表同时达标"]:::conditional
+  n_two_fixed_steps["部分交付 · 步长二和六能否覆盖同一个指定起点"]:::partial
+  n_short_progression_two_tables["条件推论 · 短等差数列中超过 22% 的起点在两张表同时达标"]:::conditional
   n_upper_endpoint_dominance["条件推论 · 同一窄带内，下端不足时有多少上端能达标"]:::conditional
   n_pointwise_choice["条件推论 · 直接真素下界或两份余弧下界，逐对任选其一"]:::conditional
   n_perelli_wheel_boundary["已证 · 最大步长边界：几乎所有 W 的原两端各自达标"]:::proved
@@ -74,6 +75,7 @@ flowchart LR
   n_single_point_route["待证 · 官网拆法 4e4c5955 · 单个偶数的配对权有统一下界"]:::open
   n_two_step_route["条件推论 · 官网拆法 25f7853f · 固定步长 2 与其余步长分别证明"]:::conditional
   n_pointwise_choice --- n_fifth_prime_position
+  n_pointwise_choice --- n_two_fixed_steps
   n_fifth_prime_position --- n_short_progression_two_tables
   n_pointwise_choice --- n_upper_endpoint_dominance
   n_coverage --- n_pointwise_choice
@@ -125,6 +127,7 @@ flowchart LR
   n_twelfth_power_windows -. 几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。 .-> n_pointwise_choice
   click n_coverage "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-coverage"
   click n_fifth_prime_position "https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position"
+  click n_two_fixed_steps "https://alingse.github.io/goldbach-subproblems/#proof-two-fixed-steps"
   click n_short_progression_two_tables "https://alingse.github.io/goldbach-subproblems/#proof-short-progression-two-tables"
   click n_upper_endpoint_dominance "https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance"
   click n_pointwise_choice "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice"
@@ -163,7 +166,8 @@ flowchart LR
 在交互图查看本支各命题的适用范围和证明。
 
 - [五个位置中，真素数能否落在原来那一处](https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position)
-- [短等差数列中至少 2/13 的起点在两张表同时达标](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-two-tables)
+- [步长二和六能否覆盖同一个指定起点](https://alingse.github.io/goldbach-subproblems/#proof-two-fixed-steps)
+- [短等差数列中超过 22% 的起点在两张表同时达标](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-two-tables)
 - [同一窄带内，下端不足时有多少上端能达标](https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance)
 - [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)
 - [最大步长边界：几乎所有 W 的原两端各自达标](https://alingse.github.io/goldbach-subproblems/#proof-perelli-wheel-boundary)
@@ -611,7 +615,7 @@ flowchart LR
 - [四个位置需要多少种平移图样](https://alingse.github.io/goldbach-subproblems/#proof-four-position-patterns) → [两轴占位后的四行分组能认证多少真对](https://alingse.github.io/goldbach-subproblems/#proof-occupied-four-rows)（图样种数给原四人下界方案的必要条件。）。
 - [半素矩形能在另一端收回真权吗](https://alingse.github.io/goldbach-subproblems/#proof-cross-endpoint-factor-rectangles) → [步长 6 · 在指定两端用两笔人数保住真对](https://alingse.github.io/goldbach-subproblems/#proof-wheel-six-margins)（跨端回收只有低阶，原端仍须独立支付合数损失。）。
 - [五个位置中，真素数能否落在原来那一处](https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（逐指定起点控制原位置命中与对照之比，能覆盖固定步长 6。）。
-- [每条短进程中有多少原起点能过门](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-four-groups) → [短等差数列中至少 2/13 的起点在两张表同时达标](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-two-tables)（两端共用短等差数列上的同一份三角权，由原两端的真素数对估计两张表同时达标的比例。）。
+- [每条短进程中有多少原起点能过门](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-four-groups) → [短等差数列中超过 22% 的起点在两张表同时达标](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-two-tables)（两端共用短等差数列上的同一份三角权，由原两端的真素数对估计两张表同时达标的比例。）。
 - [指定起点能在多少邻点找到同一枚首素数](https://alingse.github.io/goldbach-subproblems/#proof-anchor-shared-primes) → [51.8 · 同一个起点上两种失败能重合多少](https://alingse.github.io/goldbach-subproblems/#proof-joint-mixed-residual)（原处亏损会迫使同一批邻点的两列共享读数同时偏低。）。
 - [固定一个起点，换合法步长还剩多少真权](https://alingse.github.io/goldbach-subproblems/#proof-primorial-step-comparison) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（同一好下标右窗内的各偶端都有原窄带真权，窗口包含这个下标的所有合法步长。）。
 - [十二次幂附近的整段偶数同时满足真权渐近式](https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows) → [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)（几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。）。
