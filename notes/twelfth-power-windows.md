@@ -1,6 +1,18 @@
 # 十二次幂附近的整段偶数
 
-A，2026 年 11 月 30 日。取 $D=\lfloor Y^5\rfloor$。在题设的 Dirichlet GRH 和下引 Li–Liu 预印本的解析估计下，几乎每个 $w\in[Y,2Y]$ 都给出一段 $[w^{12},w^{12}+D]$，其中**每个偶数**的真素数配对权都达到其预计值的一半。前半段每个偶起点的所有合法步长因此同时满足两端下界。[Research Map 节点](https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows)
+A，2026 年 11 月 30 日。取 $D=\lfloor Y^5\rfloor$。在题设的 Dirichlet GRH 下，几乎每个 $w\in[Y,2Y]$ 都给出一段 $[w^{12},w^{12}+D]$，其中**每个偶数**的真素数配对权都达到其预计值的一半。前半段每个偶起点的所有合法步长因此同时满足两端下界。[Research Map 节点](https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows)
+
+## 只用已发表解析引理的整窗推导
+
+令 $Y=2^k$。C 预先给出的名单在 $[Y,2Y]$ 内有 $Y^{1-o(1)}$ 个底数。A 的纸笔推导在 Dirichlet GRH 下给出，除名单中 $O(Y^{-1/80})$ 的比例外，每个 $w$ 的整窗 $[w^{12},w^{12}+Y^5]$ 内，每个偶数 $T$ 都满足
+$$
+\left|R(T)/(T\mathfrak S(T))-1\right|\le Y^{-1/8192}.
+$$
+对这样的偶平方自由 $w$，取 $N=w^{12}+jw$、$W=w$、$0\le j$ 且 $(j+1)w\le Y^5$，两个原端都有完整公因数 $w$。这份名单容许例外。
+
+A 用 Languasco–Zaccagnini 的引理 6 控制指数平滑素数和。在 $X\asymp Y^{12}$ 的平方根阶 Farey 分解上，主弧取分母 $q\le X^{1/4}$，宽度参数为 $X^{1/4}/(qX)$。原端主项的绝对误差为 $O_\epsilon(X^{7/8+\epsilon})$，余弧四阶矩为 $O(X^{5/2}\log^3(2X))$。用 Brüdern–Kawada–Wooley 的带符号求和方法，并在下文的扰动等和计数中使用 Bourgain–Demeter–Guth 定理 4.1，得到坏底数至多 $O_\epsilon(\lambda^{-2}Y^{12/13+\epsilon}(1+D)^{1/78})$ 个，此处的容差 $\lambda X$ 须支配主弧误差。代 $D=\lfloor Y^5\rfloor$、$\lambda=Y^{-1/8192}$ 后，$1/78-2/8192-1/80=61/798720>0$，除以实际名单大小仍足以支付上述例外比例。下面保留原先经 Li–Liu 估计的固定精度推导。[Languasco–Zaccagnini 引理 6](https://doi.org/10.1016/j.jnt.2011.11.004) · [Brüdern–Kawada–Wooley 式 (5)–(7)](https://www.math.purdue.edu/~twooley/publ/2000%20arts2.pdf#page=3) · [Bourgain–Demeter–Guth 定理 4.1](https://doi.org/10.4007/annals.2016.184.2.7)
+
+D 用 Brüdern–Kawada–Wooley 的素数截断方法独立得到双侧窗口。对固定 $0<\delta<6$，在 $|T-w^{12}|\le Y^{6-\delta}$ 内，例外底数比例和好窗内每个偶数的相对误差各有一个趋零的幂次。这个幂次依赖 $\delta$。上段的具体 $1/80$ 和 $1/8192$ 取自 A 在 $Y^5$ 单侧窗的计算。[Brüdern–Kawada–Wooley 原文](https://www.math.purdue.edu/~twooley/publ/2000%20arts2.pdf)
 
 ## 例外窗口的数目
 
