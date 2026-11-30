@@ -44,3 +44,11 @@ $$
 |8589934622|169，148，180|0，0，0|100|1.708|
 
 有限结果说明邻端都足额与测试权下中心全空可以同现。程序另从 2 到 2000 穷举了所有偶起点的完整三和图，在余 2 模 30 的合规类中观测到的最大分量恰有四点。运行 `python3 -B scripts/check_two_step_prime_graph.py` 即可复核。[素数图、区间筛和有理对数界](../scripts/check_two_step_prime_graph.py)
+
+## 把可选上端放宽到 N 加一个对数
+
+给定充分大的偶数 $N$，取自然对数，允许从 $2\le W\le\lfloor\log N\rfloor$ 的偶平方自由整数中选一项。要求在同一个原点上满足 $R(N)+R(N+W)\ge cN G(\gcd(N,W))$，其中 $G(n)=n/\varphi(n)$，常数 $c>0$ 与 $N$ 无关。对充分大的 $N$，这些步长全部满足 $W^{12}\le N$。这个单对数窗口的逐点结论仍开放。
+
+A、I 的纸笔推导在 Dirichlet GRH 下覆盖 $H=\lceil C\log^2(2N)\rceil$。对每个足够大的偶数 $N$，至少 $c_0H$ 个合法 $W\le H$ 仅靠上端就满足 $R(N+W)\gg N G(\gcd(N,W))$。常数 $C$ 要足够大。计算的起点一直是原 $N$。在两条素数轴分别滑动半宽 $h=\lfloor H/2\rfloor$ 的窗，用固定同余条件剔除步长的小素平方因子。组内证明用 Prachar 的 GRH 方差界控制两轴的误差，给相对于乘积主项的预算 $O_M(\log N/\sqrt h+\log^2 N/h)$，其中 $M$ 是事先固定的有限筛模数。取足够大常数倍的对数平方可使误差小于主项，取对数一次方时该估计仍太大。Languasco 在额外的黎曼零点对相关估计下给出长度为足够大常数倍 $\log N$ 的区间保证含一个可表示为两素数之和的偶数；该结论本身只要求存在表示。[Prachar 方差界的来源与参数](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/2A642B29431D84EB19FB1FD635998E51/S0008414X00019465a.pdf#page=1) · [Languasco，推论，第 94 页](https://www.research.unipd.it/bitstream/11577/122138/1/%5B4%5D.pdf#page=2)
+
+在事先选定的 $N=56693912375312$ 上，$W\le\log N$ 与 $W^{12}\le N$ 共同允许 $2,6,10,14$。只计较小素数在 $[8641N/8000000,8647N/8000000)$ 中的真对，按各自实际的 $NG(\gcd(N,W))/400000$ 验收，只有步长 10 达标。放宽到整个 $[1080N/10^6,1081N/10^6)$ 后，四个步长都达标。这里改变的是计入的较小素数范围，各目标和始终固定。[可选步长与逐项原权复算](../scripts/check_log_step_menu.py)

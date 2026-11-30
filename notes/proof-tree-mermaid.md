@@ -46,9 +46,11 @@ flowchart LR
 flowchart LR
   n_coverage["好端点与共同剩余类的覆盖"]:::branch
   n_fifth_prime_position["部分交付 · 五个位置中，真素数能否落在原来那一处"]:::partial
+  n_logarithmic_step_menu["部分交付 · 任意起点在 N 加一个对数以内能否找到好步长"]:::partial
   n_two_fixed_steps["部分交付 · 步长二和六能否覆盖同一个指定起点"]:::partial
   n_short_progression_two_tables["条件推论 · 短等差数列中超过 22% 的起点在两张表同时达标"]:::conditional
   n_upper_endpoint_dominance["条件推论 · 同一窄带内，下端不足时有多少上端能达标"]:::conditional
+  n_whole_endpoint_candidate_gap["部分交付 · 任意原端点的完整候选权与剩余次弧"]:::partial
   n_pointwise_choice["条件推论 · 直接真素下界或两份余弧下界，逐对任选其一"]:::conditional
   n_perelli_wheel_boundary["已证 · 最大步长边界：几乎所有 W 的原两端各自达标"]:::proved
   n_hexadecimal_window_coverage["条件推论 · 十六进制数位中心附近的整段真素数对"]:::conditional
@@ -75,9 +77,11 @@ flowchart LR
   n_single_point_route["待证 · 官网拆法 4e4c5955 · 单个偶数的配对权有统一下界"]:::open
   n_two_step_route["条件推论 · 官网拆法 25f7853f · 固定步长 2 与其余步长分别证明"]:::conditional
   n_pointwise_choice --- n_fifth_prime_position
+  n_pointwise_choice --- n_logarithmic_step_menu
   n_pointwise_choice --- n_two_fixed_steps
   n_fifth_prime_position --- n_short_progression_two_tables
   n_pointwise_choice --- n_upper_endpoint_dominance
+  n_pointwise_choice --- n_whole_endpoint_candidate_gap
   n_coverage --- n_pointwise_choice
   n_pointwise_choice --- n_perelli_wheel_boundary
   n_pointwise_choice --- n_hexadecimal_window_coverage
@@ -127,9 +131,11 @@ flowchart LR
   n_twelfth_power_windows -. 几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。 .-> n_pointwise_choice
   click n_coverage "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-coverage"
   click n_fifth_prime_position "https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position"
+  click n_logarithmic_step_menu "https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu"
   click n_two_fixed_steps "https://alingse.github.io/goldbach-subproblems/#proof-two-fixed-steps"
   click n_short_progression_two_tables "https://alingse.github.io/goldbach-subproblems/#proof-short-progression-two-tables"
   click n_upper_endpoint_dominance "https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance"
+  click n_whole_endpoint_candidate_gap "https://alingse.github.io/goldbach-subproblems/#proof-whole-endpoint-candidate-gap"
   click n_pointwise_choice "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice"
   click n_perelli_wheel_boundary "https://alingse.github.io/goldbach-subproblems/#proof-perelli-wheel-boundary"
   click n_hexadecimal_window_coverage "https://alingse.github.io/goldbach-subproblems/#proof-hexadecimal-window-coverage"
@@ -166,9 +172,11 @@ flowchart LR
 在交互图查看本支各命题的适用范围和证明。
 
 - [五个位置中，真素数能否落在原来那一处](https://alingse.github.io/goldbach-subproblems/#proof-fifth-prime-position)
+- [任意起点在 N 加一个对数以内能否找到好步长](https://alingse.github.io/goldbach-subproblems/#proof-logarithmic-step-menu)
 - [步长二和六能否覆盖同一个指定起点](https://alingse.github.io/goldbach-subproblems/#proof-two-fixed-steps)
 - [短等差数列中超过 22% 的起点在两张表同时达标](https://alingse.github.io/goldbach-subproblems/#proof-short-progression-two-tables)
 - [同一窄带内，下端不足时有多少上端能达标](https://alingse.github.io/goldbach-subproblems/#proof-upper-endpoint-dominance)
+- [任意原端点的完整候选权与剩余次弧](https://alingse.github.io/goldbach-subproblems/#proof-whole-endpoint-candidate-gap)
 - [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)
 - [最大步长边界：几乎所有 W 的原两端各自达标](https://alingse.github.io/goldbach-subproblems/#proof-perelli-wheel-boundary)
 - [十六进制数位中心附近的整段真素数对](https://alingse.github.io/goldbach-subproblems/#proof-hexadecimal-window-coverage)
