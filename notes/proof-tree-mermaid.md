@@ -46,6 +46,7 @@ flowchart LR
 flowchart LR
   n_coverage["好端点与共同剩余类的覆盖"]:::branch
   n_pointwise_choice["条件推论 · 直接真素下界或两份余弧下界，逐对任选其一"]:::conditional
+  n_perelli_wheel_boundary["已证 · 最大步长边界：几乎所有 W 的原两端各自达标"]:::proved
   n_good_endpoints["已证 · 第 1 项 · 任一端落在正比例好点集即可过关"]:::proved
   n_half_classes["待证 · 官网拆法 515fb254 · 至少半数首素数类同时积累足量真权"]:::open
   n_nearby_classes["已证 · 预定步长附近，两外端可共用同一批好类"]:::proved
@@ -53,6 +54,7 @@ flowchart LR
   n_single_point_route["待证 · 官网拆法 4e4c5955 · 单个偶数的配对权有统一下界"]:::open
   n_two_step_route["条件推论 · 官网拆法 25f7853f · 固定步长 2 与其余步长分别证明"]:::conditional
   n_coverage --- n_pointwise_choice
+  n_pointwise_choice --- n_perelli_wheel_boundary
   n_pointwise_choice --- n_good_endpoints
   n_coverage --- n_half_classes
   n_half_classes --- n_nearby_classes
@@ -61,6 +63,7 @@ flowchart LR
   n_coverage --- n_two_step_route
   click n_coverage "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-coverage"
   click n_pointwise_choice "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice"
+  click n_perelli_wheel_boundary "https://alingse.github.io/goldbach-subproblems/#proof-perelli-wheel-boundary"
   click n_good_endpoints "https://alingse.github.io/goldbach-subproblems/#proof-good-endpoints"
   click n_half_classes "https://alingse.github.io/goldbach-subproblems/#proof-half-classes"
   click n_nearby_classes "https://alingse.github.io/goldbach-subproblems/#proof-nearby-classes"
@@ -78,6 +81,7 @@ flowchart LR
 在交互图查看本支各命题的适用范围和证明。
 
 - [直接真素下界或两份余弧下界，逐对任选其一](https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice)
+- [最大步长边界：几乎所有 W 的原两端各自达标](https://alingse.github.io/goldbach-subproblems/#proof-perelli-wheel-boundary)
 - [第 1 项 · 任一端落在正比例好点集即可过关](https://alingse.github.io/goldbach-subproblems/#proof-good-endpoints)
 - [官网拆法 515fb254 · 至少半数首素数类同时积累足量真权](https://alingse.github.io/goldbach-subproblems/#proof-half-classes)
 - [预定步长附近，两外端可共用同一批好类](https://alingse.github.io/goldbach-subproblems/#proof-nearby-classes)
