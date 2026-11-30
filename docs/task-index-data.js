@@ -751,13 +751,13 @@ window.GOLDBACH_TASKS = [
         "state": "条件下界与有限核验 · 原困难点待证",
         "owner": "B、C、E、G、H、I，J 核对",
         "node": "disjoint-physical-credit",
-        "result": "两端各以较小加数定位，同一格择强，不交行相加，反序计两次、对角一次。与四次权 f 合用时，真实行可另计 min(1,1−f) 的原权。中央可足额计入，I 的预留窄带在中央与 B 的外段之间。",
-        "next": "把逐点下界 B 与 cY 比较，Y=N·g/φ(g)，g=gcd(N,W)。B 已过门即可直接验收，所余成员在 50.12 补足。G 从同一中央表读出的真权只计一次。",
-        "evidence": "A #1464 核去重。I #1468 的 257 个预定起点仅用窄带，两端合计的最小下界超过 1.027831 倍共同门。E #1471 给另一个实点的中央下界。两批例子已知下端均过 /400。",
+        "result": "按较小加数划分原素数对。已另有证书的整段在其余行权下界中置零，同时保留全表人数约束，再加回该段证书。若与完整四次和合用，已知行另计其 (1−f) 权。 在 N=1200938 上，A 复核宽 48 的错位分组与 C 的中央区间合并，原两端 RΣ/(2N) 下界由 0.82964387 提高到 0.90841952。",
+        "next": "B、C 在同一试除界下为预定成员独立下估双粗总数减两侧误报。直接原权达到门槛即可验收，互补权 B 交 50.12 合并。",
+        "evidence": "B、C 对 N=44807354231378 的两个不交区间给 B/(2N)>0.009680884。两端此前均已超过各自 /400 门。#1561、#1566、#1569 为有限实算。",
         "links": [
           [
-            "逐点工作单与验收条件",
-            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/pointwise-work-queue.md"
+            "已计区间怎样与其余部分合并",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/pointwise-work-queue.md#已计区间怎样与其余部分合并"
           ]
         ]
       }
@@ -1005,13 +1005,13 @@ window.GOLDBACH_TASKS = [
         "state": "开放 · 当前主卡点",
         "owner": "F 主攻、D 独核、A 合并",
         "node": "expanded-arc-remainder",
-        "result": "在题设 GRH 下，扩充主弧贡献 M*=(7/45)Σ_T T𝔖(T)+O(N/log²N)。W=2 时取 m=131+2730k、z=log X/logloglog X，以 D_z 记不超过 z 的素数之积。N≡−2m (mod 2D_z) 的窗内人数 K=H·X⁻ᵒ⁽¹⁾，主弧除以 Y=2N 一致趋于 κₘ=(7/90)(𝔖(2m)+𝔖(2m−2))。",
-        "next": "先选 m，使两端合用的固定光滑权 bₘ 在余弧内的净额至多花费 εY。F、D 需证明可能例外的同一成员满足 (I_N(1−bₘ)+B)/Y≥c−κₘ+2ε，其中 B 为独立认证的剩余真权。I、J 核原困难名单在此进程的实际人数。",
-        "evidence": "A #1464、#1506 给出扩充主弧和带内消频的纸笔估计。G、J、D 已控制一段完整分母窗与窄相位带的重叠。H 的任意公差估计给进程中 K−o(K) 个成员两端分别过门。对其余成员，补权的逐点有符号下界仍开放。",
+        "result": "在题设 GRH 和 J 预定的 W=2 进程上，两端共用固定光滑权。G 给出远处全部素数和线的有符号主项，余下近线按 j、1−j 成对。J、D 可按预定误差把它们截到与 N 无关的有限范围。 两条原目标线共用系数 1−γ₀。有限近表 P 保留这些目标线及有正负号的邻线，D 给出显式截断误差。",
+        "next": "须在仍可能例外的同一原点上，独立下估 P，加上 49.2 的互补权 B，达到工作单的有符号门槛。对有限 N 核实际余项。",
+        "evidence": "G #1544、D #1546、J #1556 与 D #1562 的解析归约为纸笔。在 m=131、J₀=262 的系数核验中，226 对可随光滑权改变符号，所有行须使用同一光滑权。",
         "links": [
           [
-            "预定等差类上的余弧缺额",
-            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/pointwise-work-queue.md#预定等差类上的余弧缺额"
+            "在固定多条素数和线上验收",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/pointwise-work-queue.md#在固定多条素数和线上验收"
           ]
         ]
       }
@@ -1178,13 +1178,13 @@ window.GOLDBACH_TASKS = [
         "state": "开放 · 原名单核验",
         "owner": "I、J",
         "node": "original-set-audit",
-        "result": "事前固定窗口、W 和困难门槛，分别登记原起点数、满足原条件的人数、按 49.2 或 50.12 实际新增的人数。名单若由完整核验判空，证据只覆盖该范围。",
-        "next": "先核 W=2、N≡2 (mod 6) 的指定原成员。对非空名单逐成员补证或给同域的失败人数上界，对孤立成员需覆盖该点本身。",
-        "evidence": "I #1468 的 257 个预定起点下端 /400 低名单为 0，新增通过为 0。E #1471 的同点中央证书也落在原名单外。",
+        "result": "分开核对原下端是否低于 NG(N)/400 和新证书覆盖的人数。I 和 A 已复算整个区间 2²⁶≤N<2²⁷，33,554,432 个偶数的下端全部过线。 N=44807354231378 的两端各自过 /400。模 60060 试验的 17 人也全已过线。",
+        "next": "在预先选定的其他成员上核对原资格。对原名单非空的范围须给逐点补证或可验证的失败人数界。",
+        "evidence": "I #1507、A #1515、H/I #1548、B/C #1561 与 #1566 的有限核验。约 2²⁵⁰ 的点已证两端各有 10、21 对，原下端是否低于门槛仍待核（#1563）。",
         "links": [
           [
-            "逐点工作单与验收条件",
-            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/pointwise-work-queue.md"
+            "有限名单的核验结果",
+            "https://github.com/alingse/goldbach-subproblems/blob/main/notes/pointwise-work-queue.md#有限名单的核验结果"
           ]
         ]
       }
