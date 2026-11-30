@@ -6,6 +6,7 @@ flowchart LR
   n_two_shift_floor --- n_coverage
   n_pointwise_choice["条件推论 · 直接真素下界或两份余弧下界，逐对任选其一"]:::conditional
   n_perelli_wheel_boundary["已证 · 最大步长边界：几乎所有 W 的原两端各自达标"]:::proved
+  n_hexadecimal_window_coverage["条件推论 · 十六进制数位中心附近的整段真素数对"]:::conditional
   n_twelfth_power_windows["条件推论 · 十二次幂附近的整段偶数同时满足真权渐近式"]:::conditional
   n_fixed_start_wheel_steps["已证 · 2.1 · 固定每个起点，几乎所有合法步长的上端各自达标"]:::proved
   n_fixed_gcd_step_layers["条件推论 · 2.2 · 固定同一个公因数，估计层内的例外步长"]:::conditional
@@ -19,6 +20,7 @@ flowchart LR
   n_two_step_route["条件推论 · 官网拆法 25f7853f · 固定步长 2 与其余步长分别证明"]:::conditional
   n_coverage --- n_pointwise_choice
   n_pointwise_choice --- n_perelli_wheel_boundary
+  n_pointwise_choice --- n_hexadecimal_window_coverage
   n_pointwise_choice --- n_twelfth_power_windows
   n_pointwise_choice --- n_fixed_start_wheel_steps
   n_fixed_start_wheel_steps --- n_fixed_gcd_step_layers
@@ -186,6 +188,7 @@ flowchart LR
   n_candidate_floor -. 同端真素人数乘回对数可给直接真权。 .-> n_pointwise_choice
   n_polylog_wheel_classes -. 在已有小模类的提升中，用逐类上筛把真权总量转成达标类的比例。 .-> n_large_wheel_classes
   n_polylog_wheel_classes -. 对好下端和多对数范围内的公因数，每个既约类都有足量中央真权。 .-> n_half_classes
+  n_hexadecimal_window_coverage -. 好窗内的原窄带真权同时支付全部合法步长，两类旧窗之外仍有定量覆盖。 .-> n_pointwise_choice
   n_twelfth_power_windows -. 几乎所有十二次幂附近，前半段每个偶起点的全部合法步长均可直接用真权过门。 .-> n_pointwise_choice
   n_fermat_base -. 在原端点和原权下替换带外积分的系数。 .-> n_arc_floor
   n_finite_neighbor_interval -. 在六的十二次幂附近，每个合法点对的两个端点都取得了实际真素权。 .-> n_pointwise_choice
@@ -207,6 +210,7 @@ flowchart LR
   click n_coverage "https://github.com/alingse/goldbach-subproblems/blob/main/notes/proof-tree-mermaid.md#branch-coverage"
   click n_pointwise_choice "https://alingse.github.io/goldbach-subproblems/#proof-pointwise-choice"
   click n_perelli_wheel_boundary "https://alingse.github.io/goldbach-subproblems/#proof-perelli-wheel-boundary"
+  click n_hexadecimal_window_coverage "https://alingse.github.io/goldbach-subproblems/#proof-hexadecimal-window-coverage"
   click n_twelfth_power_windows "https://alingse.github.io/goldbach-subproblems/#proof-twelfth-power-windows"
   click n_fixed_start_wheel_steps "https://alingse.github.io/goldbach-subproblems/#proof-fixed-start-wheel-steps"
   click n_fixed_gcd_step_layers "https://alingse.github.io/goldbach-subproblems/#proof-fixed-gcd-step-layers"
